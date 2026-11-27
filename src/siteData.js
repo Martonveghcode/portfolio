@@ -61,7 +61,7 @@ export const translations = {
     },
     aboutTitle: "General information",
     aboutBlurb:
-      "Pentalingual student developer based in Mallorca, Spain, focused on geopolitics, finance, and mathematics. I build practical tools in Python, JavaScript, C, and C++, am in the process of publishing an independent research paper, and compete as a national-level athlete. In my free time, I mostly learn about art, watch the news, and play sports.",
+      "Pentalingual developer based in Mallorca, Spain, focused on geopolitics, finance, and mathematics. I build practical tools in Python, JavaScript, C, and C++, am in the process of publishing an independent research paper, and compete as a national-level athlete. In my free time, I mostly learn about art, watch the news, and play sports.",
     languagesTitle: "Languages",
     languagesList: [
       "Hungarian (native)",
@@ -114,7 +114,7 @@ export const translations = {
     },
     aboutTitle: "Quien soy",
     aboutBlurb:
-      "Estudiante desarrollador pentalingue basado en Mallorca, Espana, centrado en geopolitica, finanzas y matematicas. Construyo interfaces en React y herramientas practicas en Python, JavaScript, C y C++, he escrito varios papers independientes, estudio finanzas corporativas y probabilidad, y compito como atleta de nivel nacional.",
+      "Desarrollador pentalingue basado en Mallorca, Espana, centrado en geopolitica, finanzas y matematicas. Construyo interfaces en React y herramientas practicas en Python, JavaScript, C y C++, he escrito varios papers independientes, estudio finanzas corporativas y probabilidad, y compito como atleta de nivel nacional.",
     languagesTitle: "Idiomas",
     languagesList: ["Hungaro (nativo)", "Ingles (fluido)", "Espanol (fluido)", "Frances (fluido)", "Catalan (aprendiendo)"],
     stackTitle: "Que uso",
@@ -161,7 +161,7 @@ export const translations = {
     },
     aboutTitle: "Qui je suis",
     aboutBlurb:
-      "Etudiant developpeur pentalingue base a Majorque, en Espagne, centre sur la geopolitique, la finance et les mathematiques. Je construis des interfaces React et des outils pratiques en Python, JavaScript, C et C++, j'ai redige plusieurs articles independants, j'etudie la finance d'entreprise et les probabilites, et je compete comme athlete de niveau national.",
+      "Developpeur pentalingue base a Majorque, en Espagne, centre sur la geopolitique, la finance et les mathematiques. Je construis des interfaces React et des outils pratiques en Python, JavaScript, C et C++, j'ai redige plusieurs articles independants, j'etudie la finance d'entreprise et les probabilites, et je compete comme athlete de niveau national.",
     languagesTitle: "Langues",
     languagesList: ["Hongrois (natif)", "Anglais (courant)", "Espagnol (courant)", "Francais (courant)", "Catalan (en apprentissage)"],
     stackTitle: "Ce que j'utilise",
@@ -208,7 +208,7 @@ export const translations = {
     },
     aboutTitle: "Wer ich bin",
     aboutBlurb:
-      "Funfsprachiger studentischer Entwickler auf Mallorca, Spanien, mit Fokus auf Geopolitik, Finanzen und Mathematik. Ich baue React-Oberflachen und praktische Tools in Python, JavaScript, C und C++, habe mehrere unabhangige Papers verfasst, studiere Corporate Finance und Wahrscheinlichkeit, und trete als Athlet auf nationalem Niveau an.",
+      "Funfsprachiger Entwickler auf Mallorca, Spanien, mit Fokus auf Geopolitik, Finanzen und Mathematik. Ich baue React-Oberflachen und praktische Tools in Python, JavaScript, C und C++, habe mehrere unabhangige Papers verfasst, studiere Corporate Finance und Wahrscheinlichkeit, und trete als Athlet auf nationalem Niveau an.",
     languagesTitle: "Sprachen",
     languagesList: ["Ungarisch (Muttersprache)", "Englisch (fliessend)", "Spanisch (fliessend)", "Franzosisch (fliessend)", "Katalanisch (lernend)"],
     stackTitle: "Was ich nutze",
@@ -255,7 +255,7 @@ export const translations = {
     },
     aboutTitle: "Ki vagyok",
     aboutBlurb:
-      "Ot nyelven beszelo diak fejleszto vagyok Mallorcan, Spanyolorszagban, geopolitikai, penzugyi es matematikai fokusszal. React feluleteket es gyakorlati eszkozoket epitek Pythonban, JavaScriptben, C-ben es C++-ban, tobb fuggetlen tanulmanyt irtam, vallalati penzugyet es valoszinusegszamitast tanulok, es orszagos szintu sportolokent versenyzek.",
+      "Ot nyelven beszelo fejleszto vagyok Mallorcan, Spanyolorszagban, geopolitikai, penzugyi es matematikai fokusszal. React feluleteket es gyakorlati eszkozoket epitek Pythonban, JavaScriptben, C-ben es C++-ban, tobb fuggetlen tanulmanyt irtam, vallalati penzugyet es valoszinusegszamitast tanulok, es orszagos szintu sportolokent versenyzek.",
     languagesTitle: "Nyelvek",
     languagesList: ["Magyar (anyanyelv)", "Angol (folyekony)", "Spanyol (folyekony)", "Francia (folyekony)", "Katalan (tanulas alatt)"],
     stackTitle: "Amit hasznalok",

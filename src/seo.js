@@ -24,7 +24,7 @@ const BASE_PERSON_SCHEMA = {
   "@type": "Person",
   name: PROFILE.name,
   email: PROFILE.email,
-  jobTitle: "Student developer",
+  jobTitle: "Developer",
   image: "/profile/marton-vegh-portrait.jpg",
   homeLocation: {
     "@type": "Place",
@@ -69,7 +69,7 @@ const ROUTE_DEFINITIONS = [
     image: "/profile/marton-vegh-portrait.jpg",
     hiddenHeading: "Portfolio Marton: frontend, Python, and quantitative project portfolio",
     hiddenParagraphs: [
-      "Portfolio Marton is the personal portfolio site of Marton Vegh, a student developer based in Mallorca, Spain. The work shown here focuses on practical software projects in React, JavaScript, Python, automation, and quantitative analysis.",
+      "Portfolio Marton is the personal portfolio site of Marton Vegh, a developer based in Mallorca, Spain. The work shown here focuses on practical software projects in React, JavaScript, Python, automation, and quantitative analysis.",
       "The project case studies explain the problems behind each build, the tools used, and the decisions that shaped the result. They range from student planning and daily learning tools to document automation and portfolio analysis.",
     ],
     relatedPaths: [
@@ -128,14 +128,14 @@ const ROUTE_DEFINITIONS = [
     path: "/who-am-i/",
     page: "whoami",
     type: "profile",
-    title: "Who Is Marton Vegh | Student Developer Profile | Portfolio Marton",
+    title: "Who Is Marton Vegh | Developer Profile | Portfolio Marton",
     description:
       "Profile page for Marton Vegh covering education, languages, sports achievements, interests, and personal background behind the portfolio.",
     image: "/profile/marton-vegh-portrait.jpg",
     hiddenHeading: "Background profile for Marton Vegh",
     hiddenParagraphs: [
       "This profile page covers the person behind Portfolio Marton: education history, languages, interests, reading and art preferences, and long-term sports background. It gives context for the portfolio by connecting the work to firsthand interests in mathematics, finance, programming, sports, books, and politics.",
-      "Marton Vegh is a multilingual student developer based in Mallorca, Spain. The background shown here includes formal study, practical experimentation with software, and competitive canoe sprint experience with regional and national results.",
+      "Marton Vegh is a multilingual developer based in Mallorca, Spain. The background shown here includes formal study, practical experimentation with software, and competitive canoe sprint experience with regional and national results.",
     ],
     relatedPaths: ["/about/marton-vegh/", "/experience/", "/projects/"],
   },
@@ -144,13 +144,13 @@ const ROUTE_DEFINITIONS = [
     path: "/about/marton-vegh/",
     page: "profile",
     type: "profile",
-    title: "About Marton Vegh | Multilingual Student Developer Portfolio",
+    title: "About Marton Vegh | Multilingual Developer Portfolio",
     description:
-      "Professional profile of Marton Vegh, a multilingual student developer in Mallorca building practical software with React, Python, JavaScript, C, and C++.",
+      "Professional profile of Marton Vegh, a multilingual developer in Mallorca building practical software with React, Python, JavaScript, C, and C++.",
     image: "/profile/marton-vegh-portrait.jpg",
     hiddenHeading: "About Marton Vegh",
     hiddenParagraphs: [
-      "Marton Vegh is a student developer based in Mallorca, Spain. He builds practical software with React, JavaScript, Python, C, and C++, focusing on automation, education tools, and quantitative finance.",
+      "Marton Vegh is a developer based in Mallorca, Spain. He builds practical software with React, JavaScript, Python, C, and C++, focusing on automation, education tools, and quantitative finance.",
       "His independent work includes a student calendar, an individualized learning system, a handwriting-formatting pipeline, and a portfolio analytics tool. Across these projects he handles problem definition, implementation, testing, and documentation.",
       "He studies in an international environment and works across Hungarian, English, Spanish, French, and Catalan. GitHub, project case studies, and the experience timeline provide the supporting record for this professional profile.",
     ],
