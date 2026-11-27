@@ -6,7 +6,8 @@ import CookieConsentBanner from "./CookieConsentBanner";
 import { WHO_AM_I_CONTENT } from "./WHO_AM_I_CONTENT";
 import heatmapConfig from "./heatmap";
 import { getLocalizedCaseStudy, getLocalizedCaseStudyIntro } from "./caseStudyTranslations";
-import { PRIMARY_PAGE_PATHS, applyRouteMetadata, getLocalizedPath, getRouteSeoContent, getRuntimeSiteUrl, normalizePath, resolveRoute } from "./seo";
+import { GALLERY_IMAGE_SIZES, PROJECT_CARD_IMAGE_SIZES, getProjectImage } from "./projectMedia";
+import { PRIMARY_PAGE_PATHS, applyRouteMetadata, getFeaturedProjectLinks, getLocalizedPath, getRouteLanguageLinks, getRouteSeoContent, getRuntimeSiteUrl, normalizePath, resolveRoute } from "./seo";
 import { CV_LINKS, LANGUAGE_OPTIONS, PAGES, PROFILE, translations } from "./siteData";
 
 const PROJECT_DISPLAY_ORDER = ["dartvision", "ti-nspire-cxii-custom-keyboard-remap", "handwriting-pipeline", "chess-anki-maker", "portfolio-analytics-tool", "macro-recorder-plus", "marvella-design", "habitro", "calendar"];
@@ -135,7 +136,7 @@ function SlidingIndicator({ className, indicator }) {
   );
 }
 
-function LanguageSwitch({ language, onLanguageChange, label }) {
+function LanguageSwitch({ language, languageLinks, onLanguageChange, label }) {
   const activeLanguageIndex = LANGUAGE_OPTIONS.findIndex((option) => option.code === language);
 
   return (
@@ -146,17 +147,38 @@ function LanguageSwitch({ language, onLanguageChange, label }) {
       data-language-index={Math.max(0, activeLanguageIndex)}
     >
       <span className="language-switch__indicator" aria-hidden="true" />
-      {LANGUAGE_OPTIONS.map((option) => (
-        <button
-          type="button"
-          key={option.code}
-          className={`language-chip ${language === option.code ? "language-chip--active" : ""}`}
-          aria-pressed={language === option.code}
-          onClick={() => onLanguageChange(option.code)}
-        >
-          {option.label}
-        </button>
-      ))}
+      {LANGUAGE_OPTIONS.map(({ code, label: shortLabel, name }) => {
+        const link = languageLinks.find((option) => option.code === code);
+        const isActive = language === code;
+        const className = `language-chip ${isActive ? "language-chip--active" : ""}`;
+
+        if (!link) {
+          return (
+            <button type="button" key={code} className={className} aria-label={name} aria-pressed={isActive} onClick={() => onLanguageChange(code)}>
+              {shortLabel}
+            </button>
+          );
+        }
+
+        return (
+          <a
+            key={code}
+            className={className}
+            href={link.href}
+            hrefLang={code}
+            lang={code}
+            aria-label={name}
+            aria-current={isActive ? "page" : undefined}
+            onClick={(event) => {
+              if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              onLanguageChange(code);
+            }}
+          >
+            {shortLabel}
+          </a>
+        );
+      })}
     </div>
   );
 }
@@ -217,7 +239,7 @@ function PrimaryNavigation({ page, copy, label, language, onNavigate, onOpenCont
   );
 }
 
-function SiteNav({ page, onNavigate, onOpenContactPanel, language, onLanguageChange, theme, onToggleTheme, cvLink, copy, isMobile, backgroundAnimationsPaused, onToggleBackgroundAnimations }) {
+function SiteNav({ page, onNavigate, onOpenContactPanel, language, languageLinks, onLanguageChange, theme, onToggleTheme, cvLink, copy, isMobile, backgroundAnimationsPaused, onToggleBackgroundAnimations }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const ui = copy.ui ?? translations.en.ui;
 
@@ -329,7 +351,7 @@ function SiteNav({ page, onNavigate, onOpenContactPanel, language, onLanguageCha
           <button type="button" className="theme-toggle" onClick={onToggleTheme} aria-label={ui.themeToggleLabel}>
             {theme === "dark" ? ui.themeDark : ui.themeLight}
           </button>
-          <LanguageSwitch language={language} onLanguageChange={onLanguageChange} label={ui.languageLabel} />
+          <LanguageSwitch language={language} languageLinks={languageLinks} onLanguageChange={onLanguageChange} label={ui.languageLabel} />
         </div>
       </div>
     </header>
@@ -349,12 +371,15 @@ function SectionHeader({ eyebrow, title, action }) {
 }
 
 function ProjectCard({ project, copy, compact = false }) {
+  const image = getProjectImage(project.image.src);
   return (
     <article className={`project-card ${compact ? "project-card--compact" : ""}`}>
       <div className={`project-media ${project.image?.src ? "" : "project-media--empty"} ${project.image?.fit === "contain" ? "project-media--contain" : ""}`}>
         {project.image?.src ? (
           <img
-            src={project.image.src}
+            src={image.src}
+            srcSet={image.srcSet}
+            sizes={image.srcSet ? PROJECT_CARD_IMAGE_SIZES : undefined}
             alt={project.image.alt || project.title}
             width={project.image.width}
             height={project.image.height}
@@ -378,7 +403,7 @@ function ProjectCard({ project, copy, compact = false }) {
 
         <div className="card-actions">
           {project.caseStudyPath ? (
-            <a className="inline-link" href={project.caseStudyPath}>
+            <a className="inline-link" href={project.caseStudyPath} aria-label={`${copy.caseStudy.label}: ${project.title}`}>
               {copy.caseStudy.label}
             </a>
           ) : null}
@@ -581,7 +606,7 @@ function IndustryContributions() {
   );
 }
 
-function HomePage({ copy, heatmapProps }) {
+function HomePage({ copy, heatmapProps, language }) {
   return (
     <main className="site-main site-main--home">
       <section className="hero">
@@ -604,6 +629,8 @@ function HomePage({ copy, heatmapProps }) {
           <IndustryContributions />
         </div>
       </section>
+
+      <RelatedRouteLinks links={getFeaturedProjectLinks(language)} heading={copy.ui.featuredProjects} />
     </main>
   );
 }
@@ -745,12 +772,12 @@ const ROUTE_TYPE_LABELS = {
   webpage: "Site information",
 };
 
-function RelatedRouteLinks({ links }) {
+function RelatedRouteLinks({ links, heading }) {
   if (!links.length) return null;
 
   return (
-    <section className="route-page__related" aria-label="Related pages">
-      <h2>Related pages</h2>
+    <section className="route-page__related" aria-label={heading}>
+      <h2>{heading}</h2>
       <div className="route-link-grid">
         {links.map((link) => (
           <a className="route-link-card" href={link.href} key={link.href}>
@@ -770,22 +797,38 @@ function CaseStudyGallery({ items, heading, screenshotsLabel }) {
       className={`case-study-gallery ${items.length > 1 ? "case-study-gallery--split" : "case-study-gallery--single"}`}
       aria-label={`${heading} ${screenshotsLabel}`}
     >
-      {items.map((item) => (
-        <figure className="case-study-gallery__item" key={item.src}>
-          <div className="case-study-gallery__frame">
-            <img
-              src={item.src}
-              alt={item.alt}
-              width={item.width}
-              height={item.height}
-              loading="lazy"
-              decoding="async"
-              fetchPriority="low"
-            />
-          </div>
-          {item.caption ? <figcaption>{item.caption}</figcaption> : null}
-        </figure>
-      ))}
+      {items.map((item, index) => {
+        const image = getProjectImage(item.src);
+        const isLead = index === 0;
+        const sizes = items.length > 1
+          ? `(max-width: 760px) calc(100vw - 32px), (max-width: 1140px) 50vw, 540px`
+          : GALLERY_IMAGE_SIZES;
+
+        return (
+          <figure className="case-study-gallery__item" key={item.src}>
+            <div className="case-study-gallery__frame">
+              {item.videoSrc ? (
+                <video controls playsInline preload="none" poster={image.src} width={item.width} height={item.height} aria-label={item.alt}>
+                  <source src={item.videoSrc} type="video/mp4" />
+                </video>
+              ) : (
+                <img
+                  src={image.src}
+                  srcSet={image.srcSet}
+                  sizes={image.srcSet ? sizes : undefined}
+                  alt={item.alt}
+                  width={item.width}
+                  height={item.height}
+                  loading={isLead ? "eager" : "lazy"}
+                  decoding="async"
+                  fetchPriority={isLead ? "high" : "low"}
+                />
+              )}
+            </div>
+            {item.caption ? <figcaption>{item.caption}</figcaption> : null}
+          </figure>
+        );
+      })}
     </section>
   );
 }
@@ -874,13 +917,21 @@ function CaseStudyPage({ route, copy, content, caseStudy }) {
           ) : null}
         </aside>
       </div>
+      <RelatedRouteLinks links={content.links} heading={copy.ui.relatedPages} />
     </main>
   );
 }
 
-function SiteFooter() {
+function SiteFooter({ languageLinks, language, label }) {
   return (
     <footer className="site-footer">
+      {languageLinks.length > 1 ? (
+        <nav className="site-footer__languages" aria-label={label}>
+          {languageLinks.map(({ code, href, name }) => (
+            <a key={code} href={href} hrefLang={code} lang={code} aria-current={language === code ? "page" : undefined}>{name}</a>
+          ))}
+        </nav>
+      ) : null}
       <small>© 2026 MartonVegh. Some rights reserved.</small>
     </footer>
   );
@@ -913,11 +964,10 @@ function FrontendProjectsLandingPage({ route, copy, projects }) {
 
       <section className="surface-card frontend-projects-landing__handoff">
         <div>
-          <p className="eyebrow">Full portfolio</p>
-          <h2>See the rest of the projects</h2>
-          <p>{content.paragraphs[1]}</p>
+          <h2>Multilingual interfaces and client access</h2>
+          {content.paragraphs.slice(1).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
-        <a className="button button--primary" href="/projects/">Go to projects</a>
+        <a className="button button--primary" href="/projects/marvella-design/">Read the Marvella Design case study</a>
       </section>
     </main>
   );
@@ -1013,7 +1063,7 @@ function RouteDetailPage({ route, copy, projects, language }) {
         </div>
       </section>
 
-      <RelatedRouteLinks links={content.links} />
+      <RelatedRouteLinks links={content.links} heading={copy.ui.relatedPages} />
     </main>
   );
 }
@@ -1047,6 +1097,7 @@ export default function App() {
 
   const copy = translations[language] ?? translations.en;
   const cvLink = CV_LINKS[language] ?? CV_LINKS.en;
+  const languageLinks = getRouteLanguageLinks(route);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -1226,6 +1277,7 @@ export default function App() {
     <HomePage
       copy={copy}
       heatmapProps={heatmapProps}
+      language={language}
     />
   );
 
@@ -1244,6 +1296,7 @@ export default function App() {
         onNavigate={handlePrimaryPageNavigate}
         onOpenContactPanel={() => setContactPanelOpenSignal((current) => current + 1)}
         language={language}
+        languageLinks={languageLinks}
         onLanguageChange={handleLanguageChange}
         theme={theme}
         onToggleTheme={() => setTheme((currentTheme) => (currentTheme === "dark" ? "light" : "dark"))}
@@ -1254,7 +1307,7 @@ export default function App() {
         onToggleBackgroundAnimations={() => setBackgroundAnimationsPaused((current) => !current)}
       />
       {pageView}
-      <SiteFooter />
+      <SiteFooter languageLinks={languageLinks} language={language} label={copy.ui.languageLabel} />
       <CookieConsentBanner language={language} page={page} />
       <ContactPanel language={language} page={page} openSignal={contactPanelOpenSignal} isMobile={isMobile} copy={copy} />
     </div>

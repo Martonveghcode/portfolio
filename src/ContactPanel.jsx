@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { saveContactSubmission } from "./firebase";
 
 export default function ContactPanel({ language, page, openSignal, isMobile, copy }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -132,6 +131,7 @@ export default function ContactPanel({ language, page, openSignal, isMobile, cop
     setIsSubmitting(true);
 
     try {
+      const { saveContactSubmission } = await import("./firebase");
       await saveContactSubmission(buildPayload());
       setFormData({
         name: "",

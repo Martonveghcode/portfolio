@@ -6,7 +6,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Homework Calendar | React and Google Calendar Project | Marton Vegh</title>
+    <title>Homework Calendar | School Planner in React</title>
     <meta name="description" content="A React scheduling tool that turns recurring lessons, tests, and homework into Google Calendar events without maintaining a second isolated planner." />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <meta name="author" content="Marton Vegh" />
@@ -19,12 +19,12 @@
     <link rel="alternate" hreflang="x-default" href="https://marton.top/projects/homework-calendar/" />
     <meta property="og:site_name" content="Portfolio Marton" />
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="Homework Calendar | React and Google Calendar Project | Marton Vegh" />
+    <meta property="og:title" content="Homework Calendar | School Planner in React" />
     <meta property="og:description" content="A React scheduling tool that turns recurring lessons, tests, and homework into Google Calendar events without maintaining a second isolated planner." />
     <meta property="og:url" content="https://marton.top/projects/homework-calendar/" />
     <meta property="og:image" content="https://marton.top/projects/homework-calendar-dashboard.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Homework Calendar | React and Google Calendar Project | Marton Vegh" />
+    <meta name="twitter:title" content="Homework Calendar | School Planner in React" />
     <meta name="twitter:description" content="A React scheduling tool that turns recurring lessons, tests, and homework into Google Calendar events without maintaining a second isolated planner." />
     <meta name="twitter:image" content="https://marton.top/projects/homework-calendar-dashboard.png" />
     <style>
@@ -54,6 +54,14 @@
         color: #3251ae;
         font-weight: 600;
       }
+      .seo-prerender figure {
+        margin: 24px 0;
+      }
+      .seo-prerender figure img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
       .seo-site-footer {
         width: min(880px, calc(100vw - 48px));
         margin: 0 auto;
@@ -65,22 +73,33 @@
         flex-wrap: wrap;
         gap: 12px 24px;
       }
+      .seo-site-footer nav + nav {
+        margin-top: 12px;
+      }
       .seo-site-footer a {
         color: #3251ae;
         font-weight: 600;
       }
     </style>
-    <script id="route-structured-data" type="application/ld+json">[{"@context":"https://schema.org","@type":"Person","name":"Marton Vegh","email":"martonvegh2009@gmail.com","jobTitle":"Developer","image":"https://marton.top/profile/marton-vegh-portrait.jpg","homeLocation":{"@type":"Place","name":"Mallorca, Spain"},"knowsAbout":["React","JavaScript","HTML/CSS","Python","C++","Automation","Quantitative finance","Education software","Portfolio analysis"],"sameAs":["https://github.com/Martonveghcode","https://www.instagram.com/marton.alt","https://orcid.org/0009-0004-2687-8812"],"@id":"https://marton.top/about/marton-vegh/#person","url":"https://marton.top/about/marton-vegh/"},{"@context":"https://schema.org","@type":"WebSite","name":"Portfolio Marton","url":"https://marton.top","author":{"@type":"Person","@id":"https://marton.top/about/marton-vegh/#person","name":"Marton Vegh"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://marton.top"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://marton.top/projects/"},{"@type":"ListItem","position":3,"name":"Homework Calendar","item":"https://marton.top/projects/homework-calendar/"}]},{"@context":"https://schema.org","@type":"Article","headline":"Homework Calendar","description":"A React scheduling tool that turns recurring lessons, tests, and homework into Google Calendar events without maintaining a second isolated planner.","inLanguage":"en","image":["https://marton.top/projects/homework-calendar-dashboard.png"],"author":{"@type":"Person","name":"Marton Vegh","url":"https://marton.top/about/marton-vegh/"},"mainEntityOfPage":"https://marton.top/projects/homework-calendar/","about":[{"@type":"Thing","name":"React"},{"@type":"Thing","name":"Automation"}]},{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Homework Calendar","codeRepository":"https://github.com/Martonveghcode/calendar","programmingLanguage":"React, Automation","author":{"@type":"Person","name":"Marton Vegh","url":"https://marton.top/about/marton-vegh/"},"url":"https://marton.top/projects/homework-calendar/","image":"https://marton.top/projects/homework-calendar-dashboard.png","description":"A React scheduling tool that turns recurring lessons, tests, and homework into Google Calendar events without maintaining a second isolated planner."}]</script>
+    <script id="route-structured-data" type="application/ld+json">[{"@context":"https://schema.org","@type":"Person","name":"Marton Vegh","email":"martonvegh2009@gmail.com","jobTitle":"Developer","image":"https://marton.top/profile/marton-vegh-portrait.jpg","homeLocation":{"@type":"Place","name":"Mallorca, Spain"},"knowsAbout":["React","JavaScript","HTML/CSS","Python","C++","Automation","Quantitative finance","Education software","Portfolio analysis"],"sameAs":["https://github.com/Martonveghcode","https://www.instagram.com/marton.alt","https://orcid.org/0009-0004-2687-8812"],"@id":"https://marton.top/about/marton-vegh/#person","url":"https://marton.top/about/marton-vegh/"},{"@context":"https://schema.org","@type":"WebSite","name":"Portfolio Marton","url":"https://marton.top","author":{"@type":"Person","@id":"https://marton.top/about/marton-vegh/#person","name":"Marton Vegh"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://marton.top/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://marton.top/projects/"},{"@type":"ListItem","position":3,"name":"Homework Calendar","item":"https://marton.top/projects/homework-calendar/"}]},{"@context":"https://schema.org","@type":"Article","headline":"Homework Calendar","description":"A React scheduling tool that turns recurring lessons, tests, and homework into Google Calendar events without maintaining a second isolated planner.","inLanguage":"en","image":["https://marton.top/projects/homework-calendar-dashboard.png"],"author":{"@type":"Person","name":"Marton Vegh","url":"https://marton.top/about/marton-vegh/"},"mainEntityOfPage":"https://marton.top/projects/homework-calendar/","about":[{"@type":"Thing","name":"React"},{"@type":"Thing","name":"Automation"}]},{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Homework Calendar","codeRepository":"https://github.com/Martonveghcode/calendar","programmingLanguage":"React, Automation","author":{"@type":"Person","name":"Marton Vegh","url":"https://marton.top/about/marton-vegh/"},"url":"https://marton.top/projects/homework-calendar/","image":"https://marton.top/projects/homework-calendar-dashboard.png","description":"A React scheduling tool that turns recurring lessons, tests, and homework into Google Calendar events without maintaining a second isolated planner."}]</script>
   </head>
   <body>
     <div id="seo-content">
-      <main><section class="seo-prerender" data-seo-route="case-study-homework-calendar"><article><h1>Homework Calendar</h1><p>Homework Calendar treats recurring lessons as the stable part of a student&#39;s schedule. Each lesson keeps its weekly slots, so a class, test, or homework item can be created from information that is already structured.</p><p>The React interface combines the selected lesson, date, event type, topic, and notes in one view, then sends the finished event to Google Calendar. It uses an existing calendar as the destination instead of asking the student to maintain another planner.</p><p>Google Calendar access is configured explicitly through a user&#39;s own OAuth client and API key. Appearance settings are stored separately, keeping the scheduling workflow focused while still allowing the interface to be personalized.</p><p><a href="https://github.com/Martonveghcode/calendar">View source on GitHub</a></p><nav aria-label="Related pages"><ul><li><a href="/services/frontend-react-development/">Frontend projects built with React and JavaScript</a></li><li><a href="/services/education-software-tools/">Education software and student tool portfolio</a></li><li><a href="/projects/">Selected software projects and case studies by Marton Vegh</a></li></ul></nav></article></section></main>
+      <main><section class="seo-prerender" data-seo-route="case-study-homework-calendar"><article><h1>Homework Calendar</h1><p>A student calendar built around recurring lessons, with a focused flow for turning classes, tests, and homework into Google Calendar events.</p><figure><img src="/projects/responsive/homework-calendar-dashboard-1440.webp" srcset="/projects/responsive/homework-calendar-dashboard-480.webp 480w, /projects/responsive/homework-calendar-dashboard-960.webp 960w, /projects/responsive/homework-calendar-dashboard-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1140px) calc(100vw - 48px), 1080px" alt="Homework Calendar dashboard with recurring lessons and event controls" width="1505" height="940" fetchpriority="high"><figcaption>A lesson, weekly slot, event type, and notes come together in one calendar-export flow.</figcaption></figure><section><h2>Using Google Calendar as the final destination</h2><p>Schoolwork often ends up split between a timetable, a homework list, and a calendar. Homework Calendar keeps the recurring timetable as its source material, then uses Google Calendar as the final place for dated events.</p><p>That choice keeps the app focused: it prepares a well-structured event rather than trying to replace the rest of a student&#39;s planning system.</p></section><section><h2>Building events from recurring lesson data</h2><p>Lessons store their regular weekly slots. To create an event, the student chooses a lesson and date, marks it as a class, test, or homework item, and adds the topic and notes. The relevant context stays visible beside the lesson list before anything is sent.</p><p>The interface is state-driven, so changing the lesson or event type updates the same compact workflow instead of opening a chain of separate forms.</p></section><section><h2>Handling OAuth and saved preferences</h2><p>Calendar access uses the student&#39;s own Google Cloud OAuth client and API key. Setup is a deliberate first-run step, while connection details and appearance preferences can be remembered for later sessions.</p></section><dl><dt>Interface</dt><dd>React single-page app</dd><dt>Calendar</dt><dd>Google Calendar API</dd><dt>Event types</dt><dd>Class, test, homework</dd></dl><p><a href="https://github.com/Martonveghcode/calendar">View source on GitHub</a></p><nav aria-label="Related pages"><ul><li><a href="/services/frontend-react-development/">Frontend projects built with React and JavaScript</a></li><li><a href="/services/education-software-tools/">Education software and student tool portfolio</a></li><li><a href="/projects/">Selected software projects and case studies by Marton Vegh</a></li></ul></nav></article></section></main>
       <footer class="seo-site-footer">
       <nav aria-label="Portfolio pages">
+        <a href="/">Home</a>
         <a href="/projects/">Projects</a>
         <a href="/about/marton-vegh/">About</a>
         <a href="/experience/">Experience</a>
+        <a href="/who-am-i/">Who Am I</a>
+        <a href="/privacy/">Privacy</a>
       </nav>
+      <nav aria-label="Language"><a href="/projects/homework-calendar/" hreflang="en" lang="en" aria-current="page">English</a>
+        <a href="/es/projects/homework-calendar/" hreflang="es" lang="es">Español</a>
+        <a href="/fr/projects/homework-calendar/" hreflang="fr" lang="fr">Français</a>
+        <a href="/de/projects/homework-calendar/" hreflang="de" lang="de">Deutsch</a>
+        <a href="/hu/projects/homework-calendar/" hreflang="hu" lang="hu">Magyar</a></nav>
     </footer>
     </div>
     <div id="root"></div>

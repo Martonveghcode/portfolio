@@ -5,11 +5,13 @@ import {
   DEFAULT_SITE_URL,
   SEO_ROUTES,
   SITE_FOOTER_LINKS,
+  escapeHtml,
   getAbsoluteUrl,
   getHtmlEntryPath,
   getHtmlEntryPaths,
   getLanguageAlternates,
   getLocalizedPath,
+  getRouteLanguageLinks,
   getSiteUrl,
   getStructuredData,
 } from "../src/seo.js";
@@ -64,6 +66,7 @@ const filesToCheck = [
 ];
 
 const failures = [];
+const linksByPath = new Map();
 const siteUrl = getSiteUrl(process.env.VITE_SITE_URL || DEFAULT_SITE_URL);
 
 function checkLanguageMetadata(file, content, route) {
@@ -93,6 +96,23 @@ function checkLanguageMetadata(file, content, route) {
   }
 }
 
+function checkRouteContent(file, content, route) {
+  const anchors = [...content.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(([, href]) => href);
+  const variants = getRouteLanguageLinks(route);
+  if (variants.length > 1) {
+    for (const { href } of variants) {
+      if (!anchors.includes(href)) failures.push(`${file} is missing a visible language link to ${href}`);
+    }
+  }
+
+  for (const { title } of route.caseStudy?.sections ?? []) {
+    if (!content.includes(`<h2>${escapeHtml(title)}</h2>`)) {
+      failures.push(`${file} is missing case-study section ${title}`);
+    }
+  }
+  return anchors;
+}
+
 for (const file of filesToCheck) {
   const content = await readFile(file, "utf8");
   for (const blockedString of BLOCKED_STRINGS) {
@@ -113,10 +133,13 @@ for (const route of SEO_ROUTES) {
   const entryPath = getHtmlEntryPath(route.path);
   const content = await readFile(entryPath, "utf8");
   checkLanguageMetadata(entryPath, content, route);
+  checkRouteContent(entryPath, content, route);
 
   const builtPath = join("dist", entryPath);
   if (await fileExists(builtPath)) {
-    checkLanguageMetadata(builtPath, await readFile(builtPath, "utf8"), route);
+    const builtContent = await readFile(builtPath, "utf8");
+    checkLanguageMetadata(builtPath, builtContent, route);
+    linksByPath.set(route.path, checkRouteContent(builtPath, builtContent, route));
   } else {
     failures.push(`${builtPath} is missing from the production build`);
   }
@@ -137,9 +160,28 @@ for (const route of SEO_ROUTES) {
   }
 }
 
+const reachablePaths = new Set(["/"]);
+for (const path of reachablePaths) {
+  for (const href of linksByPath.get(path) ?? []) {
+    if (linksByPath.has(href)) reachablePaths.add(href);
+  }
+}
+for (const route of SEO_ROUTES) {
+  if (!reachablePaths.has(route.path)) failures.push(`${route.path} cannot be reached by HTML links from the homepage`);
+}
+
+for (const redirectsPath of ["public/_redirects", "dist/_redirects"]) {
+  const rules = new Set((await readFile(redirectsPath, "utf8")).trim().split(/\r?\n/));
+  for (const route of SEO_ROUTES) {
+    const expected = `/${getHtmlEntryPath(route.path)} ${route.path} 301!`;
+    if (!rules.has(expected)) failures.push(`${redirectsPath} is missing ${expected}`);
+  }
+}
+
 for (const sitemapPath of ["public/sitemap.xml", "dist/sitemap.xml"]) {
   const sitemap = await readFile(sitemapPath, "utf8");
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, location]) => location);
+  if (locations.length !== SEO_ROUTES.length) failures.push(`${sitemapPath} must list only the known canonical routes`);
   for (const route of SEO_ROUTES) {
     const url = getAbsoluteUrl(siteUrl, route.path);
     if (locations.filter((location) => location === url).length !== 1) {

@@ -6,7 +6,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chess Anki Maker | Interactive Chess Training Cards | Marton Vegh</title>
+    <title>Chess Anki Maker | Interactive Chess Flashcards</title>
     <meta name="description" content="A local React, TypeScript, and Python editor for building chess study cards and interactive move trainers, then exporting them as Anki packages." />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <meta name="author" content="Marton Vegh" />
@@ -19,12 +19,12 @@
     <link rel="alternate" hreflang="x-default" href="https://marton.top/projects/chess-anki-maker/" />
     <meta property="og:site_name" content="Portfolio Marton" />
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="Chess Anki Maker | Interactive Chess Training Cards | Marton Vegh" />
+    <meta property="og:title" content="Chess Anki Maker | Interactive Chess Flashcards" />
     <meta property="og:description" content="A local React, TypeScript, and Python editor for building chess study cards and interactive move trainers, then exporting them as Anki packages." />
     <meta property="og:url" content="https://marton.top/projects/chess-anki-maker/" />
     <meta property="og:image" content="https://marton.top/projects/chess-anki-maker.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Chess Anki Maker | Interactive Chess Training Cards | Marton Vegh" />
+    <meta name="twitter:title" content="Chess Anki Maker | Interactive Chess Flashcards" />
     <meta name="twitter:description" content="A local React, TypeScript, and Python editor for building chess study cards and interactive move trainers, then exporting them as Anki packages." />
     <meta name="twitter:image" content="https://marton.top/projects/chess-anki-maker.png" />
     <style>
@@ -54,6 +54,14 @@
         color: #3251ae;
         font-weight: 600;
       }
+      .seo-prerender figure {
+        margin: 24px 0;
+      }
+      .seo-prerender figure img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
       .seo-site-footer {
         width: min(880px, calc(100vw - 48px));
         margin: 0 auto;
@@ -65,22 +73,33 @@
         flex-wrap: wrap;
         gap: 12px 24px;
       }
+      .seo-site-footer nav + nav {
+        margin-top: 12px;
+      }
       .seo-site-footer a {
         color: #3251ae;
         font-weight: 600;
       }
     </style>
-    <script id="route-structured-data" type="application/ld+json">[{"@context":"https://schema.org","@type":"Person","name":"Marton Vegh","email":"martonvegh2009@gmail.com","jobTitle":"Developer","image":"https://marton.top/profile/marton-vegh-portrait.jpg","homeLocation":{"@type":"Place","name":"Mallorca, Spain"},"knowsAbout":["React","JavaScript","HTML/CSS","Python","C++","Automation","Quantitative finance","Education software","Portfolio analysis"],"sameAs":["https://github.com/Martonveghcode","https://www.instagram.com/marton.alt","https://orcid.org/0009-0004-2687-8812"],"@id":"https://marton.top/about/marton-vegh/#person","url":"https://marton.top/about/marton-vegh/"},{"@context":"https://schema.org","@type":"WebSite","name":"Portfolio Marton","url":"https://marton.top","author":{"@type":"Person","@id":"https://marton.top/about/marton-vegh/#person","name":"Marton Vegh"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://marton.top"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://marton.top/projects/"},{"@type":"ListItem","position":3,"name":"Chess Anki Maker","item":"https://marton.top/projects/chess-anki-maker/"}]},{"@context":"https://schema.org","@type":"Article","headline":"Chess Anki Maker","description":"A local React, TypeScript, and Python editor for building chess study cards and interactive move trainers, then exporting them as Anki packages.","inLanguage":"en","image":["https://marton.top/projects/chess-anki-maker.png"],"author":{"@type":"Person","name":"Marton Vegh","url":"https://marton.top/about/marton-vegh/"},"mainEntityOfPage":"https://marton.top/projects/chess-anki-maker/","about":[{"@type":"Thing","name":"React"},{"@type":"Thing","name":"TypeScript"},{"@type":"Thing","name":"Python"},{"@type":"Thing","name":"Anki"}]},{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Chess Anki Maker","codeRepository":"https://github.com/Martonveghcode/chess-anki-maker","programmingLanguage":"React, TypeScript, Python, Anki","author":{"@type":"Person","name":"Marton Vegh","url":"https://marton.top/about/marton-vegh/"},"url":"https://marton.top/projects/chess-anki-maker/","image":"https://marton.top/projects/chess-anki-maker.png","description":"A local React, TypeScript, and Python editor for building chess study cards and interactive move trainers, then exporting them as Anki packages."}]</script>
+    <script id="route-structured-data" type="application/ld+json">[{"@context":"https://schema.org","@type":"Person","name":"Marton Vegh","email":"martonvegh2009@gmail.com","jobTitle":"Developer","image":"https://marton.top/profile/marton-vegh-portrait.jpg","homeLocation":{"@type":"Place","name":"Mallorca, Spain"},"knowsAbout":["React","JavaScript","HTML/CSS","Python","C++","Automation","Quantitative finance","Education software","Portfolio analysis"],"sameAs":["https://github.com/Martonveghcode","https://www.instagram.com/marton.alt","https://orcid.org/0009-0004-2687-8812"],"@id":"https://marton.top/about/marton-vegh/#person","url":"https://marton.top/about/marton-vegh/"},{"@context":"https://schema.org","@type":"WebSite","name":"Portfolio Marton","url":"https://marton.top","author":{"@type":"Person","@id":"https://marton.top/about/marton-vegh/#person","name":"Marton Vegh"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://marton.top/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://marton.top/projects/"},{"@type":"ListItem","position":3,"name":"Chess Anki Maker","item":"https://marton.top/projects/chess-anki-maker/"}]},{"@context":"https://schema.org","@type":"Article","headline":"Chess Anki Maker","description":"A local React, TypeScript, and Python editor for building chess study cards and interactive move trainers, then exporting them as Anki packages.","inLanguage":"en","image":["https://marton.top/projects/chess-anki-maker.png"],"author":{"@type":"Person","name":"Marton Vegh","url":"https://marton.top/about/marton-vegh/"},"mainEntityOfPage":"https://marton.top/projects/chess-anki-maker/","about":[{"@type":"Thing","name":"React"},{"@type":"Thing","name":"TypeScript"},{"@type":"Thing","name":"Python"},{"@type":"Thing","name":"Anki"}]},{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Chess Anki Maker","codeRepository":"https://github.com/Martonveghcode/chess-anki-maker","programmingLanguage":"React, TypeScript, Python, Anki","author":{"@type":"Person","name":"Marton Vegh","url":"https://marton.top/about/marton-vegh/"},"url":"https://marton.top/projects/chess-anki-maker/","image":"https://marton.top/projects/chess-anki-maker.png","description":"A local React, TypeScript, and Python editor for building chess study cards and interactive move trainers, then exporting them as Anki packages."}]</script>
   </head>
   <body>
     <div id="seo-content">
-      <main><section class="seo-prerender" data-seo-route="case-study-chess-anki-maker"><article><h1>Chess Anki Maker</h1><p>Chess Anki Maker is a local editor for creating normal chess study cards and interactive move trainers. Its board tools record positions, arrows, and ordered move sequences for openings or other lines.</p><p>Study cards can use click-through diagrams, still images, or animated GIFs. Trainer cards check the learner&#39;s moves inside Anki, animate the opposing replies, and give immediate feedback before the line is reset or repeated.</p><p>The application creates the required Anki note type and exports an .apkg file that is ready to import. Normal and reversed study cards can be generated from the same project.</p><p><a href="https://github.com/Martonveghcode/chess-anki-maker">View source on GitHub</a></p><nav aria-label="Related pages"><ul><li><a href="/projects/">Selected software projects and case studies by Marton Vegh</a></li><li><a href="/services/education-software-tools/">Education software and student tool portfolio</a></li></ul></nav></article></section></main>
+      <main><section class="seo-prerender" data-seo-route="case-study-chess-anki-maker"><article><h1>Chess Anki Maker</h1><p>A local editor for building normal or interactive chess cards, recording move sequences, and exporting ready-to-import Anki decks.</p><figure><img src="/projects/responsive/chess-anki-maker-1127.webp" srcset="/projects/responsive/chess-anki-maker-480.webp 480w, /projects/responsive/chess-anki-maker-960.webp 960w, /projects/responsive/chess-anki-maker-1127.webp 1127w" sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1140px) calc(100vw - 48px), 1080px" alt="Chess Anki Maker board editor showing the initial chess position" width="1127" height="1088" fetchpriority="high"><figcaption>The board is used to build positions and record the moves that become Anki cards.</figcaption></figure><section><h2>Building positions and move sequences</h2><p>The board editor can place, move, or remove pieces, flip the board, draw arrows, and save an ordered sequence of positions for openings or other lines.</p></section><section><h2>Practising lines inside Anki</h2><p>Trainer mode records the side to play and the expected sequence. The exported card checks each move, animates the opponent&#39;s reply, and can reset the line for another attempt.</p></section><section><h2>Exporting a complete package</h2><p>Study cards can be normal or reversed and use a click-through diagram, still image, or GIF. The app creates the note type and downloads an import-ready .apkg file.</p></section><dl><dt>Format</dt><dd>Local editor</dd><dt>Card types</dt><dd>Study cards and interactive trainers</dd><dt>Export</dt><dd>Import-ready .apkg package</dd></dl><p><a href="https://github.com/Martonveghcode/chess-anki-maker">View source on GitHub</a></p><nav aria-label="Related pages"><ul><li><a href="/projects/">Selected software projects and case studies by Marton Vegh</a></li><li><a href="/services/education-software-tools/">Education software and student tool portfolio</a></li></ul></nav></article></section></main>
       <footer class="seo-site-footer">
       <nav aria-label="Portfolio pages">
+        <a href="/">Home</a>
         <a href="/projects/">Projects</a>
         <a href="/about/marton-vegh/">About</a>
         <a href="/experience/">Experience</a>
+        <a href="/who-am-i/">Who Am I</a>
+        <a href="/privacy/">Privacy</a>
       </nav>
+      <nav aria-label="Language"><a href="/projects/chess-anki-maker/" hreflang="en" lang="en" aria-current="page">English</a>
+        <a href="/es/projects/chess-anki-maker/" hreflang="es" lang="es">Español</a>
+        <a href="/fr/projects/chess-anki-maker/" hreflang="fr" lang="fr">Français</a>
+        <a href="/de/projects/chess-anki-maker/" hreflang="de" lang="de">Deutsch</a>
+        <a href="/hu/projects/chess-anki-maker/" hreflang="hu" lang="hu">Magyar</a></nav>
     </footer>
     </div>
     <div id="root"></div>

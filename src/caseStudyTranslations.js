@@ -73,6 +73,53 @@ const PROJECT_ID_BY_CASE_STUDY = {
   "case-study-habitro": "habitro",
 };
 
+const CASE_STUDY_DESCRIPTIONS = {
+  es: {
+    dartvision: "Prototipo para Windows que usa una cámara de 25 € y OpenCV para puntuar partidas de dardos 301/501.",
+    "ti-nspire-cxii-custom-keyboard-remap": "Aplicación en C que adapta las teclas alfabéticas de la TI-Nspire CX II CAS a QWERTY mediante Ndless.",
+    "macro-recorder-plus": "Graba, edita y reproduce acciones de Windows. Exporta las secuencias como scripts Python o archivos ejecutables.",
+    "marvella-design": "Caso práctico de una web de diseño con tres paquetes, cinco idiomas y un portal de clientes con Firebase.",
+    calendar: "Planificador en React que convierte un horario escolar recurrente en clases, exámenes y tareas de Google Calendar.",
+    "handwriting-pipeline": "Herramientas en Python para preparar muestras manuscritas y dar formato imprimible al texto generado.",
+    "chess-anki-maker": "Editor de posiciones y variantes de ajedrez para crear tarjetas interactivas y exportar mazos .apkg a Anki.",
+    "portfolio-analytics-tool": "Analiza carteras con Python. Compara rentabilidad, volatilidad, drawdown y asignaciones en la frontera eficiente.",
+    habitro: "Aplicación de práctica diaria que usa SQLite para registrar intentos y adaptar ejercicios de idiomas y matemáticas.",
+  },
+  fr: {
+    dartvision: "Prototype Windows qui utilise une caméra à 25 € et OpenCV pour compter les points aux fléchettes en 301/501.",
+    "ti-nspire-cxii-custom-keyboard-remap": "Application C qui remappe les touches alphabétiques de la TI-Nspire CX II CAS en QWERTY avec Ndless.",
+    "macro-recorder-plus": "Enregistrez, modifiez et rejouez des actions Windows. Exportez les séquences en scripts Python ou en exécutables.",
+    "marvella-design": "Étude de cas d’un site de création web avec trois offres, cinq langues et un portail client Firebase.",
+    calendar: "Application React qui transforme un emploi du temps scolaire récurrent en cours, devoirs et examens dans Google Agenda.",
+    "handwriting-pipeline": "Outils Python pour préparer des échantillons manuscrits et mettre en page l’écriture générée pour l’impression.",
+    "chess-anki-maker": "Créez des positions et variantes d’échecs, puis exportez des cartes interactives au format .apkg pour Anki.",
+    "portfolio-analytics-tool": "Analysez des portefeuilles avec Python et comparez rendement, volatilité, drawdown et allocations sur la frontière efficiente.",
+    habitro: "Application d’entraînement quotidien qui utilise SQLite pour suivre les essais en langues et en mathématiques.",
+  },
+  de: {
+    dartvision: "Windows-Prototyp für die 301/501-Dartwertung mit OpenCV und einer 25-Euro-Kamera.",
+    "ti-nspire-cxii-custom-keyboard-remap": "Eine C-Anwendung, die die Buchstabentasten des TI-Nspire CX II CAS mit Ndless auf QWERTY umlegt.",
+    "macro-recorder-plus": "Windows-Aktionen aufzeichnen, bearbeiten und abspielen. Abläufe als Python-Skript oder EXE exportieren.",
+    "marvella-design": "Fallstudie einer Webdesign-Website mit drei Paketen, fünf Sprachen und einem Firebase-Kundenportal.",
+    calendar: "Eine React-App, die aus einem wiederkehrenden Stundenplan Unterricht, Prüfungen und Aufgaben für Google Kalender erstellt.",
+    "handwriting-pipeline": "Python-Werkzeuge zur Vorbereitung von Handschriftproben und zur druckfertigen Formatierung erzeugter Handschrift.",
+    "chess-anki-maker": "Schachstellungen und Varianten erstellen und als interaktive .apkg-Lernkarten für Anki exportieren.",
+    "portfolio-analytics-tool": "Portfolios mit Python analysieren und Rendite, Volatilität, Drawdown und Allokationen auf der Effizienzgrenze vergleichen.",
+    habitro: "Eine App für tägliche Sprach- und Matheübungen, die frühere Lösungsversuche mit SQLite speichert.",
+  },
+  hu: {
+    dartvision: "Windowsos darts-pontozó prototípus 301/501-es játékhoz, OpenCV-vel és egy 25 eurós kamerával.",
+    "ti-nspire-cxii-custom-keyboard-remap": "C-ben írt Ndless-alkalmazás, amely QWERTY-kiosztásra váltja a TI-Nspire CX II CAS betűbillentyűit.",
+    "macro-recorder-plus": "Windows-műveletek rögzítése, szerkesztése és lejátszása. A makrók Python-szkriptként vagy EXE-ként exportálhatók.",
+    "marvella-design": "Esettanulmány egy webdesign-oldalról három csomaggal, öt nyelvvel és Firebase-alapú ügyfélportállal.",
+    calendar: "React-alkalmazás, amely az ismétlődő órarendből tanórákat, dolgozatokat és feladatokat készít a Google Naptárba.",
+    "handwriting-pipeline": "Python-eszközök kézírásminták előkészítésére és a generált kézírás nyomtatható formázására.",
+    "chess-anki-maker": "Sakkállások és változatok szerkesztése, majd interaktív Anki-kártyák exportálása .apkg formátumban.",
+    "portfolio-analytics-tool": "Portfólióelemzés Pythonban. Hozam, volatilitás, visszaesés és a hatékony határ allokációinak összehasonlítása.",
+    habitro: "Napi nyelvi és matematikai gyakorlóalkalmazás, amely SQLite-ban tárolja a korábbi próbálkozásokat.",
+  },
+};
+
 export function getLocalizedCaseStudyIntro(route, language, content) {
   const projectId = PROJECT_ID_BY_CASE_STUDY[route.id];
   const project = PROJECTS_CONTENT.find((item) => item.id === projectId);
@@ -83,5 +130,6 @@ export function getLocalizedCaseStudyIntro(route, language, content) {
     ...content,
     heading: translation.title,
     description: translation.summary,
+    metaDescription: CASE_STUDY_DESCRIPTIONS[language]?.[projectId],
   };
 }

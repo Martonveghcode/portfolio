@@ -6,8 +6,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TI-Nspire CX II Custom Keyboard Remap | Portfolio Marton</title>
-    <meta name="description" content="Reasigna la entrada alfabética en la TI-Nspire CX II CAS a una distribución de estilo QWERTY mediante un hook de RAM de Ndless en la cola de eventos del sistema, haciendo la escritura más familiar mientras conserva el comportamiento nativo del teclado de la calculadora." />
+    <title>TI-Nspire CX II Custom Keyboard Remap | Marton Vegh</title>
+    <meta name="description" content="Aplicación en C que adapta las teclas alfabéticas de la TI-Nspire CX II CAS a QWERTY mediante Ndless." />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <meta name="author" content="Marton Vegh" />
     <link rel="canonical" href="https://marton.top/es/projects/ti-nspire-keyboard-remap/" />
@@ -19,14 +19,14 @@
     <link rel="alternate" hreflang="x-default" href="https://marton.top/projects/ti-nspire-keyboard-remap/" />
     <meta property="og:site_name" content="Portfolio Marton" />
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="TI-Nspire CX II Custom Keyboard Remap | Portfolio Marton" />
-    <meta property="og:description" content="Reasigna la entrada alfabética en la TI-Nspire CX II CAS a una distribución de estilo QWERTY mediante un hook de RAM de Ndless en la cola de eventos del sistema, haciendo la escritura más familiar mientras conserva el comportamiento nativo del teclado de la calculadora." />
+    <meta property="og:title" content="TI-Nspire CX II Custom Keyboard Remap | Marton Vegh" />
+    <meta property="og:description" content="Aplicación en C que adapta las teclas alfabéticas de la TI-Nspire CX II CAS a QWERTY mediante Ndless." />
     <meta property="og:url" content="https://marton.top/es/projects/ti-nspire-keyboard-remap/" />
-    <meta property="og:image" content="https://marton.top/projects/ti-nspire-cxii-keyboard-remap.gif" />
+    <meta property="og:image" content="https://marton.top/projects/responsive/ti-nspire-keyboard-demo.webp" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="TI-Nspire CX II Custom Keyboard Remap | Portfolio Marton" />
-    <meta name="twitter:description" content="Reasigna la entrada alfabética en la TI-Nspire CX II CAS a una distribución de estilo QWERTY mediante un hook de RAM de Ndless en la cola de eventos del sistema, haciendo la escritura más familiar mientras conserva el comportamiento nativo del teclado de la calculadora." />
-    <meta name="twitter:image" content="https://marton.top/projects/ti-nspire-cxii-keyboard-remap.gif" />
+    <meta name="twitter:title" content="TI-Nspire CX II Custom Keyboard Remap | Marton Vegh" />
+    <meta name="twitter:description" content="Aplicación en C que adapta las teclas alfabéticas de la TI-Nspire CX II CAS a QWERTY mediante Ndless." />
+    <meta name="twitter:image" content="https://marton.top/projects/responsive/ti-nspire-keyboard-demo.webp" />
     <style>
       body {
         margin: 0;
@@ -54,6 +54,14 @@
         color: #3251ae;
         font-weight: 600;
       }
+      .seo-prerender figure {
+        margin: 24px 0;
+      }
+      .seo-prerender figure img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
       .seo-site-footer {
         width: min(880px, calc(100vw - 48px));
         margin: 0 auto;
@@ -65,22 +73,33 @@
         flex-wrap: wrap;
         gap: 12px 24px;
       }
+      .seo-site-footer nav + nav {
+        margin-top: 12px;
+      }
       .seo-site-footer a {
         color: #3251ae;
         font-weight: 600;
       }
     </style>
-    <script id="route-structured-data" type="application/ld+json">[{"@context":"https://schema.org","@type":"Person","name":"Marton Vegh","email":"martonvegh2009@gmail.com","jobTitle":"Developer","image":"https://marton.top/profile/marton-vegh-portrait.jpg","homeLocation":{"@type":"Place","name":"Mallorca, Spain"},"knowsAbout":["React","JavaScript","HTML/CSS","Python","C++","Automation","Quantitative finance","Education software","Portfolio analysis"],"sameAs":["https://github.com/Martonveghcode","https://www.instagram.com/marton.alt","https://orcid.org/0009-0004-2687-8812"],"@id":"https://marton.top/about/marton-vegh/#person","url":"https://marton.top/about/marton-vegh/"},{"@context":"https://schema.org","@type":"WebSite","name":"Portfolio Marton","url":"https://marton.top","author":{"@type":"Person","@id":"https://marton.top/about/marton-vegh/#person","name":"Marton Vegh"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://marton.top/es/"},{"@type":"ListItem","position":2,"name":"Proyectos","item":"https://marton.top/es/projects/"},{"@type":"ListItem","position":3,"name":"TI-Nspire CX II Custom Keyboard Remap","item":"https://marton.top/es/projects/ti-nspire-keyboard-remap/"}]},{"@context":"https://schema.org","@type":"Article","headline":"TI-Nspire CX II Custom Keyboard Remap","description":"Reasigna la entrada alfabética en la TI-Nspire CX II CAS a una distribución de estilo QWERTY mediante un hook de RAM de Ndless en la cola de eventos del sistema, haciendo la escritura más familiar mientras conserva el comportamiento nativo del teclado de la calculadora.","inLanguage":"es","image":["https://marton.top/projects/ti-nspire-cxii-keyboard-remap.gif"],"author":{"@type":"Person","name":"Marton Vegh","url":"https://marton.top/about/marton-vegh/"},"mainEntityOfPage":"https://marton.top/es/projects/ti-nspire-keyboard-remap/","about":[{"@type":"Thing","name":"C"},{"@type":"Thing","name":"Ndless"},{"@type":"Thing","name":"RAM Hooks"}]},{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"TI-Nspire CX II Custom Keyboard Remap","codeRepository":"https://github.com/Martonveghcode/tiNspire-CXii-keyboard-remap","programmingLanguage":"C, Ndless, RAM Hooks","author":{"@type":"Person","name":"Marton Vegh","url":"https://marton.top/about/marton-vegh/"},"url":"https://marton.top/es/projects/ti-nspire-keyboard-remap/","image":"https://marton.top/projects/ti-nspire-cxii-keyboard-remap.gif","description":"Reasigna la entrada alfabética en la TI-Nspire CX II CAS a una distribución de estilo QWERTY mediante un hook de RAM de Ndless en la cola de eventos del sistema, haciendo la escritura más familiar mientras conserva el comportamiento nativo del teclado de la calculadora."}]</script>
+    <script id="route-structured-data" type="application/ld+json">[{"@context":"https://schema.org","@type":"Person","name":"Marton Vegh","email":"martonvegh2009@gmail.com","jobTitle":"Developer","image":"https://marton.top/profile/marton-vegh-portrait.jpg","homeLocation":{"@type":"Place","name":"Mallorca, Spain"},"knowsAbout":["React","JavaScript","HTML/CSS","Python","C++","Automation","Quantitative finance","Education software","Portfolio analysis"],"sameAs":["https://github.com/Martonveghcode","https://www.instagram.com/marton.alt","https://orcid.org/0009-0004-2687-8812"],"@id":"https://marton.top/about/marton-vegh/#person","url":"https://marton.top/about/marton-vegh/"},{"@context":"https://schema.org","@type":"WebSite","name":"Portfolio Marton","url":"https://marton.top","author":{"@type":"Person","@id":"https://marton.top/about/marton-vegh/#person","name":"Marton Vegh"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://marton.top/es/"},{"@type":"ListItem","position":2,"name":"Proyectos","item":"https://marton.top/es/projects/"},{"@type":"ListItem","position":3,"name":"TI-Nspire CX II Custom Keyboard Remap","item":"https://marton.top/es/projects/ti-nspire-keyboard-remap/"}]},{"@context":"https://schema.org","@type":"Article","headline":"TI-Nspire CX II Custom Keyboard Remap","description":"Aplicación en C que adapta las teclas alfabéticas de la TI-Nspire CX II CAS a QWERTY mediante Ndless.","inLanguage":"es","image":["https://marton.top/projects/responsive/ti-nspire-keyboard-demo.webp"],"author":{"@type":"Person","name":"Marton Vegh","url":"https://marton.top/about/marton-vegh/"},"mainEntityOfPage":"https://marton.top/es/projects/ti-nspire-keyboard-remap/","about":[{"@type":"Thing","name":"C"},{"@type":"Thing","name":"Ndless"},{"@type":"Thing","name":"RAM Hooks"}]},{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"TI-Nspire CX II Custom Keyboard Remap","codeRepository":"https://github.com/Martonveghcode/tiNspire-CXii-keyboard-remap","programmingLanguage":"C, Ndless, RAM Hooks","author":{"@type":"Person","name":"Marton Vegh","url":"https://marton.top/about/marton-vegh/"},"url":"https://marton.top/es/projects/ti-nspire-keyboard-remap/","image":"https://marton.top/projects/responsive/ti-nspire-keyboard-demo.webp","description":"Aplicación en C que adapta las teclas alfabéticas de la TI-Nspire CX II CAS a QWERTY mediante Ndless."}]</script>
   </head>
   <body>
     <div id="seo-content">
-      <main><section class="seo-prerender" data-seo-route="case-study-keyboard-remap"><article><h1>TI-Nspire CX II Custom Keyboard Remap</h1><p>Reasigna la entrada alfabética en la TI-Nspire CX II CAS a una distribución de estilo QWERTY mediante un hook de RAM de Ndless en la cola de eventos del sistema, haciendo la escritura más familiar mientras conserva el comportamiento nativo del teclado de la calculadora.</p><p>La disposición alfabética original de la calculadora resulta lenta para quien escribe por memoria muscular con QWERTY. El remapeo conserva el hardware y cambia únicamente la letra que llega al campo de entrada, por lo que el resto del teclado sigue siendo familiar.</p><p>La aplicación instala un hook residente en la cola de eventos del sistema operativo. Examina los eventos A-Z y a-z, sustituye el byte ASCII mediante una pequeña tabla y deja intactos los modificadores, las teclas no alfabéticas y los demás datos del evento.</p><p>No es un parche universal: la versión actual se ha creado y probado para la CX II CAS con OS 6.2.0.333. Un modo de comprobación muestra el mapeo antes de instalar el hook.</p><p><a href="https://github.com/Martonveghcode/tiNspire-CXii-keyboard-remap">View source on GitHub</a></p><nav aria-label="Related pages"><ul><li><a href="/es/projects/">Proyectos personales</a></li><li><a href="/services/education-software-tools/">Education software and student tool portfolio</a></li></ul></nav></article></section></main>
+      <main><section class="seo-prerender" data-seo-route="case-study-keyboard-remap"><article><h1>TI-Nspire CX II Custom Keyboard Remap</h1><p>Reasigna la entrada alfabética en la TI-Nspire CX II CAS a una distribución de estilo QWERTY mediante un hook de RAM de Ndless en la cola de eventos del sistema, haciendo la escritura más familiar mientras conserva el comportamiento nativo del teclado de la calculadora.</p><figure><img src="/projects/responsive/ti-nspire-keyboard-demo.webp" alt="QWERTY keyboard remap typing in the TI-Nspire CX II emulator" width="892" height="652" fetchpriority="high"><figcaption>The remap running in the calculator emulator: the physical alpha keys now produce a QWERTY-style sequence.</figcaption></figure><section><h2>Reasignar la entrada alfabética a QWERTY</h2><p>La disposición alfabética original de la calculadora resulta lenta para quien escribe por memoria muscular con QWERTY. El remapeo conserva el hardware y cambia únicamente la letra que llega al campo de entrada, por lo que el resto del teclado sigue siendo familiar.</p></section><section><h2>Modificar solo los eventos de letras en la cola del sistema</h2><p>La aplicación instala un hook residente en la cola de eventos del sistema operativo. Examina los eventos A-Z y a-z, sustituye el byte ASCII mediante una pequeña tabla y deja intactos los modificadores, las teclas no alfabéticas y los demás datos del evento.</p></section><section><h2>Limitar la instalación a OS 6.2.0.333</h2><p>No es un parche universal: la versión actual se ha creado y probado para la CX II CAS con OS 6.2.0.333. Un modo de comprobación muestra el mapeo antes de instalar el hook.</p></section><dl><dt>Dispositivo</dt><dd>TI-Nspire CX II CAS</dd><dt>Objetivo</dt><dd>OS 6.2.0.333 con Ndless</dd><dt>Alcance</dt><dd>Solo eventos de teclas alfabéticas</dd></dl><p><a href="https://github.com/Martonveghcode/tiNspire-CXii-keyboard-remap">View source on GitHub</a></p><nav aria-label="Páginas relacionadas"><ul><li><a href="/es/projects/">Proyectos personales</a></li><li><a href="/services/education-software-tools/">Education software and student tool portfolio</a></li></ul></nav></article></section></main>
       <footer class="seo-site-footer">
       <nav aria-label="Portfolio pages">
+        <a href="/es/">Home</a>
         <a href="/es/projects/">Projects</a>
         <a href="/about/marton-vegh/">About</a>
         <a href="/es/experience/">Experience</a>
+        <a href="/es/who-am-i/">Who Am I</a>
+        <a href="/privacy/">Privacy</a>
       </nav>
+      <nav aria-label="Idioma"><a href="/projects/ti-nspire-keyboard-remap/" hreflang="en" lang="en">English</a>
+        <a href="/es/projects/ti-nspire-keyboard-remap/" hreflang="es" lang="es" aria-current="page">Español</a>
+        <a href="/fr/projects/ti-nspire-keyboard-remap/" hreflang="fr" lang="fr">Français</a>
+        <a href="/de/projects/ti-nspire-keyboard-remap/" hreflang="de" lang="de">Deutsch</a>
+        <a href="/hu/projects/ti-nspire-keyboard-remap/" hreflang="hu" lang="hu">Magyar</a></nav>
     </footer>
     </div>
     <div id="root"></div>

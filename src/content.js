@@ -1,6 +1,8 @@
 // Data hub for projects and experience with per-language fields.
 // Add/edit items here: each entry has translations for en, es, fr, de, hu.
 
+import { KEYBOARD_DEMO_POSTER } from "./projectMedia.js";
+
 export const PROJECTS_CONTENT = [
   {
     id: "dartvision",
@@ -49,7 +51,7 @@ export const PROJECTS_CONTENT = [
       github: "https://github.com/Martonveghcode/tiNspire-CXii-keyboard-remap",
     },
     image: {
-      src: "/projects/ti-nspire-cxii-keyboard-remap.gif",
+      src: KEYBOARD_DEMO_POSTER,
       alt: "TI Nspire CX II keyboard remap demo",
       width: 892,
       height: 652,

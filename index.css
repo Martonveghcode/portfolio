@@ -869,7 +869,8 @@ select:focus-visible {
   background: linear-gradient(180deg, var(--section-bg), rgba(127, 135, 149, 0.08));
 }
 
-.case-study-gallery__frame img {
+.case-study-gallery__frame img,
+.case-study-gallery__frame video {
   display: block;
   width: 100%;
   height: auto;
@@ -1599,6 +1600,19 @@ select:focus-visible {
   display: block;
   font-size: 12px;
   line-height: 1.5;
+}
+
+.site-footer__languages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+}
+
+.site-footer__languages [aria-current="page"] {
+  font-weight: 600;
 }
 
 .heatmap-shell {

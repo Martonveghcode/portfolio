@@ -2,6 +2,7 @@ import { EXPERIENCE_CONTENT, PROJECTS_CONTENT } from "./content.js";
 import { getLocalizedCaseStudy, getLocalizedCaseStudyIntro } from "./caseStudyTranslations.js";
 import { LANGUAGE_OPTIONS, PROFILE, STACK, translations } from "./siteData.js";
 import { WHO_AM_I_CONTENT } from "./WHO_AM_I_CONTENT.js";
+import { GALLERY_IMAGE_SIZES, KEYBOARD_DEMO_POSTER, KEYBOARD_DEMO_VIDEO, getProjectImage } from "./projectMedia.js";
 
 export const DEFAULT_SITE_URL = "https://marton.top";
 
@@ -13,10 +14,39 @@ export const PRIMARY_PAGE_PATHS = {
 };
 
 export const SITE_FOOTER_LINKS = [
+  { href: "/", label: "Home" },
   { href: "/projects/", label: "Projects" },
   { href: "/about/marton-vegh/", label: "About" },
   { href: "/experience/", label: "Experience" },
+  { href: "/who-am-i/", label: "Who Am I" },
+  { href: "/privacy/", label: "Privacy" },
 ];
+
+const FEATURED_PROJECT_PATHS = [
+  "/projects/dartvision/",
+  "/projects/chess-anki-maker/",
+  "/projects/macro-recorder-plus/",
+  "/projects/homework-calendar/",
+];
+
+const LOCALIZED_LANDING_METADATA = {
+  es: {
+    home: ["Marton Vegh | Desarrollador de software", "Portafolio de Marton Vegh en Mallorca. Proyectos de desarrollo web, automatización en Python y análisis cuantitativo."],
+    projects: ["Proyectos de software | Marton Vegh", "Casos prácticos de desarrollo web, automatización, visión artificial y herramientas educativas creadas por Marton Vegh."],
+  },
+  fr: {
+    home: ["Marton Vegh | Développeur logiciel", "Portfolio de Marton Vegh, développeur à Majorque. Projets web, automatisation en Python et analyse quantitative."],
+    projects: ["Projets logiciels | Marton Vegh", "Études de cas sur le développement web, l’automatisation, la vision par ordinateur et les outils éducatifs de Marton Vegh."],
+  },
+  de: {
+    home: ["Marton Vegh | Softwareentwickler", "Portfolio von Marton Vegh auf Mallorca mit Projekten zu Webentwicklung, Python-Automatisierung und quantitativer Analyse."],
+    projects: ["Softwareprojekte | Marton Vegh", "Fallstudien zu Webentwicklung, Automatisierung, Computer Vision und Lernsoftware von Marton Vegh."],
+  },
+  hu: {
+    home: ["Marton Vegh | Szoftverfejlesztő", "Marton Vegh mallorcai szoftverfejlesztő portfóliója. Webfejlesztés, Python-automatizálás és kvantitatív elemzés."],
+    projects: ["Szoftverprojektek | Marton Vegh", "Esettanulmányok webfejlesztésről, automatizálásról, gépi látásról és oktatási szoftverekről Marton Vegh portfóliójában."],
+  },
+};
 
 const projectById = Object.fromEntries(PROJECTS_CONTENT.map((project) => [project.id, project]));
 
@@ -63,9 +93,9 @@ const ROUTE_DEFINITIONS = [
     path: "/",
     page: "home",
     type: "website",
-    title: "Portfolio Marton | Frontend Developer, Python, Quant Projects",
+    title: "Marton Vegh | Software Developer Portfolio",
     description:
-      "Portfolio Marton showcases Marton Vegh's React, Python, education software, and quantitative finance projects through detailed case studies and technical context.",
+      "Marton Vegh is a software developer based in Mallorca. Explore projects in React, Python automation, computer vision, and quantitative analysis.",
     image: "/profile/marton-vegh-portrait.jpg",
     hiddenHeading: "Portfolio Marton: frontend, Python, and quantitative project portfolio",
     hiddenParagraphs: [
@@ -73,10 +103,11 @@ const ROUTE_DEFINITIONS = [
       "The project case studies explain the problems behind each build, the tools used, and the decisions that shaped the result. They range from student planning and daily learning tools to document automation and portfolio analysis.",
     ],
     relatedPaths: [
+      ...FEATURED_PROJECT_PATHS,
       "/services/frontend-react-development/",
       "/services/python-automation-analysis/",
       "/services/education-software-tools/",
-      "/projects/homework-calendar/",
+      "/projects/marvella-design/",
       "/projects/portfolio-analytics-tool/",
       "/about/marton-vegh/",
     ],
@@ -86,7 +117,7 @@ const ROUTE_DEFINITIONS = [
     path: "/projects/",
     page: "projects",
     type: "collection",
-    title: "Project Portfolio | React, Python, Automation Case Studies | Portfolio Marton",
+    title: "Software Projects & Case Studies | Marton Vegh",
     description:
       "Browse selected software projects by Marton Vegh, including React education tools, Python analysis workflows, and automation-focused experiments.",
     image: "/projects/homework-calendar-dashboard.png",
@@ -112,9 +143,9 @@ const ROUTE_DEFINITIONS = [
     path: "/experience/",
     page: "experience",
     type: "webpage",
-    title: "Experience | Operations, Coordination, Team Support | Portfolio Marton",
+    title: "Work & Volunteer Experience | Marton Vegh",
     description:
-      "Experience timeline for Marton Vegh, including internships, volunteer support, client coordination, event logistics, administrative workflows, and on-site team support.",
+      "Explore Marton Vegh’s internship and volunteer experience in client coordination, event logistics, administrative work, and team support.",
     image: "/profile/marton-vegh-canoe-sprint.jpg",
     hiddenHeading: "Experience background in coordination, logistics, and operational support",
     hiddenParagraphs: [
@@ -128,7 +159,7 @@ const ROUTE_DEFINITIONS = [
     path: "/who-am-i/",
     page: "whoami",
     type: "profile",
-    title: "Who Is Marton Vegh | Developer Profile | Portfolio Marton",
+    title: "Who Is Marton Vegh? | Education, Interests & Sport",
     description:
       "Profile page for Marton Vegh covering education, languages, sports achievements, interests, and personal background behind the portfolio.",
     image: "/profile/marton-vegh-portrait.jpg",
@@ -178,23 +209,24 @@ const ROUTE_DEFINITIONS = [
     path: "/services/frontend-react-development/",
     page: "service",
     type: "collection",
-    title: "Frontend Projects | React and JavaScript Portfolio | Marton Vegh",
+    title: "React & JavaScript Projects | Marton Vegh",
     description:
-      "Browse frontend projects by Marton Vegh, including Homework Calendar, a responsive React app for moving recurring school events into Google Calendar.",
+      "See how Marton Vegh used React to build a school calendar with Google Calendar integration and a multilingual web-design site with a client portal.",
     image: "/projects/homework-calendar-dashboard.png",
     hiddenHeading: "Frontend projects built with React and JavaScript",
     hiddenParagraphs: [
-      "I build interfaces around tasks I actually need to complete. Homework Calendar is the main React example: it turns a recurring school timetable into class, test, and homework events for Google Calendar.",
-      "Start with the case study for the interface and workflow decisions, or browse the full projects page for desktop automation, Python tooling, education software, and more.",
+      "My React projects tackle two different interface problems. Homework Calendar turns a recurring school timetable into class, test, and homework events for Google Calendar. Its interface keeps the timetable, event type, and date selection in one workflow.",
+      "Marvella Design is my first web design startup project. Its pricing page puts three one-time packages side by side, and a Firebase-backed portal gives clients a separate place to sign in.",
+      "The public site supports five languages. It keeps package scope and pricing visible on mobile, with hosting and maintenance shown as separate options.",
     ],
-    relatedPaths: ["/projects/", "/projects/homework-calendar/"],
+    relatedPaths: ["/projects/homework-calendar/", "/projects/marvella-design/", "/projects/"],
   },
   {
     id: "service-python",
     path: "/services/python-automation-analysis/",
     page: "service",
     type: "service",
-    title: "Python Developer Portfolio | Automation, Analysis, Workflow Tools | Portfolio Marton",
+    title: "Python Automation & Analysis Projects | Marton Vegh",
     description:
       "Python portfolio page featuring automation workflows, document pipelines, portfolio analytics, and data-focused project work by Marton Vegh.",
     image: "/projects/portfolio-analytics-tool.png",
@@ -215,15 +247,15 @@ const ROUTE_DEFINITIONS = [
     path: "/services/education-software-tools/",
     page: "service",
     type: "service",
-    title: "Education Software Portfolio | Student Tools and Language Learning | Portfolio Marton",
+    title: "Education Software & Learning Tools | Marton Vegh",
     description:
-      "Education software portfolio featuring student planning and language-learning tools built with React, Python, SQLite, and LLM-assisted workflows.",
+      "Explore three tools for school planning and practice: Homework Calendar, Habitro’s SQLite practice history, and Chess Anki Maker’s interactive decks.",
     image: "/projects/habitro.png",
     hiddenHeading: "Education software and student tool portfolio",
     hiddenParagraphs: [
-      "The education projects address student planning, daily practice, language learning, and chess study. They are built around concrete tasks such as organizing recurring lessons, exporting schedules, adapting exercises to an individual learning record, and turning move sequences into Anki cards.",
-      "Homework Calendar helps students manage recurring school structures in a browser-based interface and push the output into Google Calendar. Habitro uses SQLite-based performance tracking and a daily workflow to support retained learning across school material.",
-      "Together, the projects explore two connected needs: keeping school commitments organized and making daily practice responsive to past performance. Their case studies explain the different technology choices behind the browser-based planner and the SQLite-backed learning system.",
+      "Homework Calendar starts with a recurring school timetable and turns it into events in Google Calendar. Lessons can repeat while homework and test reminders remain separate, so a change to one assignment does not require rebuilding the timetable.",
+      "Habitro addresses what happens during study time. It records attempts by exercise type in SQLite, builds small practice batches, and reveals solutions on demand. Its case study uses derivative exercises to show how the history feeds a daily practice session.",
+      "Chess Anki Maker turns a set of board positions into a reusable deck. Its editor records moves and annotations, and an interactive card can validate the next move and animate the opponent’s response. The exported .apkg contains the deck and the note type Anki needs to run it.",
     ],
     relatedPaths: ["/projects/homework-calendar/", "/projects/chess-anki-maker/", "/projects/habitro/", "/projects/"],
   },
@@ -232,7 +264,7 @@ const ROUTE_DEFINITIONS = [
     path: "/projects/dartvision/",
     page: "case-study",
     type: "case-study",
-    title: "DartVision | Camera-Assisted Dart Scoring with Python and OpenCV | Marton Vegh",
+    title: "DartVision | Dart Scoring with a €25 Camera",
     description: "A Windows dart-scoring prototype built around a €25 RTSP camera and OpenCV, with automatic 301/501 scoring and individual manual corrections.",
     image: "/projects/dartvision.png",
     media: [{
@@ -278,13 +310,14 @@ const ROUTE_DEFINITIONS = [
     path: "/projects/ti-nspire-keyboard-remap/",
     page: "case-study",
     type: "case-study",
-    title: "TI-Nspire QWERTY Keyboard Remap | Ndless C Project | Marton Vegh",
+    title: "TI-Nspire CX II QWERTY Remap | Marton Vegh",
     description:
       "A C and Ndless project that gives the TI-Nspire CX II CAS a QWERTY-style alphabet layout by rewriting selected OS key events in memory.",
-    image: "/projects/ti-nspire-cxii-keyboard-remap.gif",
+    image: KEYBOARD_DEMO_POSTER,
     media: [
       {
-        src: "/projects/ti-nspire-cxii-keyboard-remap.gif",
+        src: KEYBOARD_DEMO_POSTER,
+        videoSrc: KEYBOARD_DEMO_VIDEO,
         alt: "QWERTY keyboard remap typing in the TI-Nspire CX II emulator",
         width: 892,
         height: 652,
@@ -342,7 +375,7 @@ const ROUTE_DEFINITIONS = [
     path: "/projects/macro-recorder-plus/",
     page: "case-study",
     type: "case-study",
-    title: "Macro Recorder Plus | Editable Python Desktop Automation | Marton Vegh",
+    title: "Macro Recorder Plus | Windows Automation",
     description:
       "A Windows desktop macro editor built with Python and PySide6 for recording, refining, replaying, and exporting keyboard and mouse workflows.",
     image: "/projects/macro-recorder-plus.png",
@@ -399,7 +432,7 @@ const ROUTE_DEFINITIONS = [
     path: "/projects/marvella-design/",
     page: "case-study",
     type: "case-study",
-    title: "Marvella Design | Multilingual Web Design Startup | Marton Vegh",
+    title: "Marvella Design | Multilingual Web Design Startup",
     description:
       "Marvella Design is Marton Vegh's first startup concept: a responsive, multilingual web-design service with clear one-time packages and a Firebase client portal.",
     image: "/projects/marvella-design.png",
@@ -455,7 +488,7 @@ const ROUTE_DEFINITIONS = [
     path: "/projects/homework-calendar/",
     page: "case-study",
     type: "case-study",
-    title: "Homework Calendar | React and Google Calendar Project | Marton Vegh",
+    title: "Homework Calendar | School Planner in React",
     description:
       "A React scheduling tool that turns recurring lessons, tests, and homework into Google Calendar events without maintaining a second isolated planner.",
     image: "/projects/homework-calendar-dashboard.png",
@@ -516,7 +549,7 @@ const ROUTE_DEFINITIONS = [
     path: "/projects/handwriting-formatting-pipeline/",
     page: "case-study",
     type: "case-study",
-    title: "Handwriting generation pipeline | Python Print Workflow | Marton Vegh",
+    title: "Handwriting Generation & Print Formatting | Marton Vegh",
     description:
       "A modernized Python handwriting-synthesis pipeline for Ubuntu 24.04 that accelerates line generation and export while adding training-data and printable-PDF tools.",
     image: "/projects/handwriting-formatting-pipeline.png",
@@ -586,7 +619,7 @@ const ROUTE_DEFINITIONS = [
     path: "/projects/chess-anki-maker/",
     page: "case-study",
     type: "case-study",
-    title: "Chess Anki Maker | Interactive Chess Training Cards | Marton Vegh",
+    title: "Chess Anki Maker | Interactive Chess Flashcards",
     description:
       "A local React, TypeScript, and Python editor for building chess study cards and interactive move trainers, then exporting them as Anki packages.",
     image: "/projects/chess-anki-maker.png",
@@ -765,6 +798,7 @@ function getTranslatedRoute(route, language) {
   let heading;
   let paragraphs;
   let caseStudy;
+  let caseStudyDescription;
 
   if (route.type === "case-study") {
     const original = { heading: route.hiddenHeading, description: route.description };
@@ -773,6 +807,7 @@ function getTranslatedRoute(route, language) {
     if (intro === original || caseStudy.sections === route.caseStudy?.sections) return null;
     heading = intro.heading;
     paragraphs = [intro.description, ...caseStudy.sections.flatMap((section) => section.paragraphs)];
+    caseStudyDescription = intro.metaDescription;
   } else if (route.page === "home") {
     heading = `${PROFILE.name} | ${copy.heroTagline}`;
     paragraphs = [copy.aboutBlurb];
@@ -795,11 +830,13 @@ function getTranslatedRoute(route, language) {
 
   if (!paragraphs?.length || paragraphs.some((paragraph) => !paragraph)) return null;
 
+  const [title, description] = LOCALIZED_LANDING_METADATA[language]?.[route.page]
+    ?? [`${heading} | Marton Vegh`, caseStudyDescription ?? paragraphs[0]];
   return {
     ...route,
     path: `/${language}${route.path}`,
-    title: `${heading} | Portfolio Marton`,
-    description: paragraphs[0],
+    title,
+    description,
     hiddenHeading: heading,
     hiddenParagraphs: paragraphs,
     ...(caseStudy ? { caseStudy, media: caseStudy.media } : {}),
@@ -852,6 +889,13 @@ export function getLanguageAlternates(route, siteUrl) {
   ];
 }
 
+export function getRouteLanguageLinks(route) {
+  return LANGUAGE_OPTIONS.flatMap((option) => {
+    const variant = SEO_ROUTES.find((candidate) => candidate.basePath === route.basePath && candidate.language === option.code);
+    return variant ? [{ ...option, href: variant.path }] : [];
+  });
+}
+
 export function getSiteUrl(explicitSiteUrl) {
   return `${(explicitSiteUrl || DEFAULT_SITE_URL).trim().replace(/\/$/, "")}`;
 }
@@ -867,7 +911,7 @@ export function getRuntimeSiteUrl() {
 }
 
 export function getAbsoluteUrl(siteUrl, routePath) {
-  return `${getSiteUrl(siteUrl)}${normalizePath(routePath) === "/" ? "" : normalizePath(routePath)}`;
+  return `${getSiteUrl(siteUrl)}${normalizePath(routePath)}`;
 }
 
 export function getImageUrl(siteUrl, imagePath) {
@@ -1036,14 +1080,22 @@ export function getRouteLinkLabel(path) {
   return resolveRoute(path).hiddenHeading;
 }
 
+function getRouteLinks(paths, language) {
+  return paths.map((path) => {
+    const href = getLocalizedPath(path, language);
+    return { href, label: getRouteLinkLabel(href) };
+  });
+}
+
+export function getFeaturedProjectLinks(language) {
+  return getRouteLinks(FEATURED_PROJECT_PATHS, language);
+}
+
 export function getRouteSeoContent(route) {
   return {
     heading: route.hiddenHeading,
     paragraphs: route.hiddenParagraphs,
-    links: (route.relatedPaths ?? []).map((path) => ({
-      href: getLocalizedPath(path, route.language),
-      label: getRouteLinkLabel(getLocalizedPath(path, route.language)),
-    })),
+    links: getRouteLinks(route.relatedPaths ?? [], route.language),
     externalLink: route.repo
       ? {
           href: route.repo,
@@ -1068,9 +1120,28 @@ export function escapeHtml(value = "") {
 }
 
 export function renderSeoContentHtml(route) {
-  const content = getRouteSeoContent(route);
+  const isCaseStudy = route.type === "case-study";
+  const summary = getRouteSeoContent(route);
+  const content = isCaseStudy ? getLocalizedCaseStudyIntro(route, route.language, summary) : summary;
+  const caseStudy = isCaseStudy ? getLocalizedCaseStudy(route, route.language) : null;
+  const firstMedia = caseStudy?.media?.[0];
+  const image = firstMedia ? getProjectImage(firstMedia.src) : null;
+  const imageVariants = image?.srcSet
+    ? ` srcset="${escapeHtml(image.srcSet)}" sizes="${escapeHtml(GALLERY_IMAGE_SIZES)}"`
+    : "";
+  const media = firstMedia
+    ? `<figure><img src="${escapeHtml(image.src)}"${imageVariants} alt="${escapeHtml(firstMedia.alt)}" width="${firstMedia.width}" height="${firstMedia.height}" fetchpriority="high">${firstMedia.caption ? `<figcaption>${escapeHtml(firstMedia.caption)}</figcaption>` : ""}</figure>`
+    : "";
+  const facts = caseStudy?.facts?.length
+    ? `<dl>${caseStudy.facts.map(({ label, value }) => `<dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd>`).join("")}</dl>`
+    : "";
+  const sections = (caseStudy?.sections ?? []).map(({ title, paragraphs }) =>
+    `<section><h2>${escapeHtml(title)}</h2>${paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}</section>`
+  ).join("");
+  const paragraphs = isCaseStudy ? [content.description ?? route.description] : content.paragraphs;
+  const relatedLabel = translations[route.language].ui.relatedPages;
   const links = content.links.length
-    ? `<nav aria-label="Related pages"><ul>${content.links
+    ? `<nav aria-label="${escapeHtml(relatedLabel)}"><ul>${content.links
         .map((link) => `<li><a href="${escapeHtml(link.href)}">${escapeHtml(link.label)}</a></li>`)
         .join("")}</ul></nav>`
     : "";
@@ -1078,9 +1149,9 @@ export function renderSeoContentHtml(route) {
     ? `<p><a href="${escapeHtml(content.externalLink.href)}">${escapeHtml(content.externalLink.label)}</a></p>`
     : "";
 
-  return `<section class="seo-prerender" data-seo-route="${escapeHtml(route.id)}"><article><h1>${escapeHtml(content.heading)}</h1>${content.paragraphs
+  return `<section class="seo-prerender" data-seo-route="${escapeHtml(route.id)}"><article><h1>${escapeHtml(content.heading)}</h1>${paragraphs
     .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
-    .join("")}${externalLink}${links}</article></section>`;
+    .join("")}${media}${sections}${facts}${externalLink}${links}</article></section>`;
 }
 
 export function getDefaultStructuredData(siteUrl) {

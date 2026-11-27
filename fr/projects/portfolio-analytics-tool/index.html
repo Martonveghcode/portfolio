@@ -6,8 +6,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio Analytics Tool | Portfolio Marton</title>
-    <meta name="description" content="Portfolio Analytics Tool est un script Python utilisant yfinance, NumPy, Pandas et SciPy qui construit des portefeuilles a partir de positions en actions et analyse la performance avec Sharpe, Sortino, drawdown maximal, etc., tout en generant une frontiere efficiente et des portefeuilles optimises avec des visualisations matplotlib. Mon meilleur portefeuille actuel affiche un Sharpe de 1.74 et un Sortino de 2.52." />
+    <title>Portfolio Analytics Tool | Marton Vegh</title>
+    <meta name="description" content="Analysez des portefeuilles avec Python et comparez rendement, volatilité, drawdown et allocations sur la frontière efficiente." />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <meta name="author" content="Marton Vegh" />
     <link rel="canonical" href="https://marton.top/fr/projects/portfolio-analytics-tool/" />
@@ -19,13 +19,13 @@
     <link rel="alternate" hreflang="x-default" href="https://marton.top/projects/portfolio-analytics-tool/" />
     <meta property="og:site_name" content="Portfolio Marton" />
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="Portfolio Analytics Tool | Portfolio Marton" />
-    <meta property="og:description" content="Portfolio Analytics Tool est un script Python utilisant yfinance, NumPy, Pandas et SciPy qui construit des portefeuilles a partir de positions en actions et analyse la performance avec Sharpe, Sortino, drawdown maximal, etc., tout en generant une frontiere efficiente et des portefeuilles optimises avec des visualisations matplotlib. Mon meilleur portefeuille actuel affiche un Sharpe de 1.74 et un Sortino de 2.52." />
+    <meta property="og:title" content="Portfolio Analytics Tool | Marton Vegh" />
+    <meta property="og:description" content="Analysez des portefeuilles avec Python et comparez rendement, volatilité, drawdown et allocations sur la frontière efficiente." />
     <meta property="og:url" content="https://marton.top/fr/projects/portfolio-analytics-tool/" />
     <meta property="og:image" content="https://marton.top/projects/portfolio-analytics-tool.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Portfolio Analytics Tool | Portfolio Marton" />
-    <meta name="twitter:description" content="Portfolio Analytics Tool est un script Python utilisant yfinance, NumPy, Pandas et SciPy qui construit des portefeuilles a partir de positions en actions et analyse la performance avec Sharpe, Sortino, drawdown maximal, etc., tout en generant une frontiere efficiente et des portefeuilles optimises avec des visualisations matplotlib. Mon meilleur portefeuille actuel affiche un Sharpe de 1.74 et un Sortino de 2.52." />
+    <meta name="twitter:title" content="Portfolio Analytics Tool | Marton Vegh" />
+    <meta name="twitter:description" content="Analysez des portefeuilles avec Python et comparez rendement, volatilité, drawdown et allocations sur la frontière efficiente." />
     <meta name="twitter:image" content="https://marton.top/projects/portfolio-analytics-tool.png" />
     <style>
       body {
@@ -54,6 +54,14 @@
         color: #3251ae;
         font-weight: 600;
       }
+      .seo-prerender figure {
+        margin: 24px 0;
+      }
+      .seo-prerender figure img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
       .seo-site-footer {
         width: min(880px, calc(100vw - 48px));
         margin: 0 auto;
@@ -65,22 +73,33 @@
         flex-wrap: wrap;
         gap: 12px 24px;
       }
+      .seo-site-footer nav + nav {
+        margin-top: 12px;
+      }
       .seo-site-footer a {
         color: #3251ae;
         font-weight: 600;
       }
     </style>
-    <script id="route-structured-data" type="application/ld+json">[{"@context":"https://schema.org","@type":"Person","name":"Marton Vegh","email":"martonvegh2009@gmail.com","jobTitle":"Developer","image":"https://marton.top/profile/marton-vegh-portrait.jpg","homeLocation":{"@type":"Place","name":"Mallorca, Spain"},"knowsAbout":["React","JavaScript","HTML/CSS","Python","C++","Automation","Quantitative finance","Education software","Portfolio analysis"],"sameAs":["https://github.com/Martonveghcode","https://www.instagram.com/marton.alt","https://orcid.org/0009-0004-2687-8812"],"@id":"https://marton.top/about/marton-vegh/#person","url":"https://marton.top/about/marton-vegh/"},{"@context":"https://schema.org","@type":"WebSite","name":"Portfolio Marton","url":"https://marton.top","author":{"@type":"Person","@id":"https://marton.top/about/marton-vegh/#person","name":"Marton Vegh"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://marton.top/fr/"},{"@type":"ListItem","position":2,"name":"Projets","item":"https://marton.top/fr/projects/"},{"@type":"ListItem","position":3,"name":"Portfolio Analytics Tool","item":"https://marton.top/fr/projects/portfolio-analytics-tool/"}]},{"@context":"https://schema.org","@type":"Article","headline":"Portfolio Analytics Tool","description":"Portfolio Analytics Tool est un script Python utilisant yfinance, NumPy, Pandas et SciPy qui construit des portefeuilles a partir de positions en actions et analyse la performance avec Sharpe, Sortino, drawdown maximal, etc., tout en generant une frontiere efficiente et des portefeuilles optimises avec des visualisations matplotlib. Mon meilleur portefeuille actuel affiche un Sharpe de 1.74 et un Sortino de 2.52.","inLanguage":"fr","image":["https://marton.top/projects/portfolio-analytics-tool.png"],"author":{"@type":"Person","name":"Marton Vegh","url":"https://marton.top/about/marton-vegh/"},"mainEntityOfPage":"https://marton.top/fr/projects/portfolio-analytics-tool/","about":[{"@type":"Thing","name":"Python"},{"@type":"Thing","name":"yfinance"},{"@type":"Thing","name":"NumPy"},{"@type":"Thing","name":"Pandas"},{"@type":"Thing","name":"SciPy"},{"@type":"Thing","name":"Matplotlib"}]},{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Portfolio Analytics Tool","programmingLanguage":"Python, yfinance, NumPy, Pandas, SciPy, Matplotlib","author":{"@type":"Person","name":"Marton Vegh","url":"https://marton.top/about/marton-vegh/"},"url":"https://marton.top/fr/projects/portfolio-analytics-tool/","image":"https://marton.top/projects/portfolio-analytics-tool.png","description":"Portfolio Analytics Tool est un script Python utilisant yfinance, NumPy, Pandas et SciPy qui construit des portefeuilles a partir de positions en actions et analyse la performance avec Sharpe, Sortino, drawdown maximal, etc., tout en generant une frontiere efficiente et des portefeuilles optimises avec des visualisations matplotlib. Mon meilleur portefeuille actuel affiche un Sharpe de 1.74 et un Sortino de 2.52."}]</script>
+    <script id="route-structured-data" type="application/ld+json">[{"@context":"https://schema.org","@type":"Person","name":"Marton Vegh","email":"martonvegh2009@gmail.com","jobTitle":"Developer","image":"https://marton.top/profile/marton-vegh-portrait.jpg","homeLocation":{"@type":"Place","name":"Mallorca, Spain"},"knowsAbout":["React","JavaScript","HTML/CSS","Python","C++","Automation","Quantitative finance","Education software","Portfolio analysis"],"sameAs":["https://github.com/Martonveghcode","https://www.instagram.com/marton.alt","https://orcid.org/0009-0004-2687-8812"],"@id":"https://marton.top/about/marton-vegh/#person","url":"https://marton.top/about/marton-vegh/"},{"@context":"https://schema.org","@type":"WebSite","name":"Portfolio Marton","url":"https://marton.top","author":{"@type":"Person","@id":"https://marton.top/about/marton-vegh/#person","name":"Marton Vegh"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://marton.top/fr/"},{"@type":"ListItem","position":2,"name":"Projets","item":"https://marton.top/fr/projects/"},{"@type":"ListItem","position":3,"name":"Portfolio Analytics Tool","item":"https://marton.top/fr/projects/portfolio-analytics-tool/"}]},{"@context":"https://schema.org","@type":"Article","headline":"Portfolio Analytics Tool","description":"Analysez des portefeuilles avec Python et comparez rendement, volatilité, drawdown et allocations sur la frontière efficiente.","inLanguage":"fr","image":["https://marton.top/projects/portfolio-analytics-tool.png"],"author":{"@type":"Person","name":"Marton Vegh","url":"https://marton.top/about/marton-vegh/"},"mainEntityOfPage":"https://marton.top/fr/projects/portfolio-analytics-tool/","about":[{"@type":"Thing","name":"Python"},{"@type":"Thing","name":"yfinance"},{"@type":"Thing","name":"NumPy"},{"@type":"Thing","name":"Pandas"},{"@type":"Thing","name":"SciPy"},{"@type":"Thing","name":"Matplotlib"}]},{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Portfolio Analytics Tool","programmingLanguage":"Python, yfinance, NumPy, Pandas, SciPy, Matplotlib","author":{"@type":"Person","name":"Marton Vegh","url":"https://marton.top/about/marton-vegh/"},"url":"https://marton.top/fr/projects/portfolio-analytics-tool/","image":"https://marton.top/projects/portfolio-analytics-tool.png","description":"Analysez des portefeuilles avec Python et comparez rendement, volatilité, drawdown et allocations sur la frontière efficiente."}]</script>
   </head>
   <body>
     <div id="seo-content">
-      <main><section class="seo-prerender" data-seo-route="case-study-portfolio-analytics"><article><h1>Portfolio Analytics Tool</h1><p>Portfolio Analytics Tool est un script Python utilisant yfinance, NumPy, Pandas et SciPy qui construit des portefeuilles a partir de positions en actions et analyse la performance avec Sharpe, Sortino, drawdown maximal, etc., tout en generant une frontiere efficiente et des portefeuilles optimises avec des visualisations matplotlib. Mon meilleur portefeuille actuel affiche un Sharpe de 1.74 et un Sortino de 2.52.</p><p>Une liste de positions ne dit pas comment elles se comportent ensemble. L&#39;outil récupère les prix, reconstitue le portefeuille pondéré et rapproche rendement, volatilité, risque baissier et drawdown maximal.</p><p>Au lieu de présenter une réponse optimisée isolée, la vue représente des milliers d&#39;allocations candidates. La couleur encode le ratio de Sharpe et les portefeuilles de Sharpe maximal et de volatilité minimale servent de repères.</p><p>L&#39;optimisation dépend de la période historique, des hypothèses et des contraintes. Les portefeuilles générés sont des cas de comparaison et de recherche, pas des consignes automatiques d&#39;investissement.</p><nav aria-label="Related pages"><ul><li><a href="/services/python-automation-analysis/">Python automation and analytics portfolio</a></li><li><a href="/fr/projects/handwriting-formatting-pipeline/">Handwriting generation pipeline</a></li><li><a href="/fr/projects/">Projets personels</a></li></ul></nav></article></section></main>
+      <main><section class="seo-prerender" data-seo-route="case-study-portfolio-analytics"><article><h1>Portfolio Analytics Tool</h1><p>Portfolio Analytics Tool est un script Python utilisant yfinance, NumPy, Pandas et SciPy qui construit des portefeuilles a partir de positions en actions et analyse la performance avec Sharpe, Sortino, drawdown maximal, etc., tout en generant une frontiere efficiente et des portefeuilles optimises avec des visualisations matplotlib. Mon meilleur portefeuille actuel affiche un Sharpe de 1.74 et un Sortino de 2.52.</p><figure><img src="/projects/responsive/portfolio-analytics-tool-1250.webp" srcset="/projects/responsive/portfolio-analytics-tool-480.webp 480w, /projects/responsive/portfolio-analytics-tool-960.webp 960w, /projects/responsive/portfolio-analytics-tool-1250.webp 1250w" sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1140px) calc(100vw - 48px), 1080px" alt="Efficient-frontier simulation with maximum-Sharpe and minimum-volatility portfolios marked" width="1250" height="750" fetchpriority="high"><figcaption>Simulated portfolios make the return, volatility, and Sharpe trade-off visible; the two reference portfolios are called out directly.</figcaption></figure><section><h2>Calculer une performance ajustée du risque</h2><p>Une liste de positions ne dit pas comment elles se comportent ensemble. L&#39;outil récupère les prix, reconstitue le portefeuille pondéré et rapproche rendement, volatilité, risque baissier et drawdown maximal.</p></section><section><h2>Comparer les allocations sur la frontière efficiente</h2><p>Au lieu de présenter une réponse optimisée isolée, la vue représente des milliers d&#39;allocations candidates. La couleur encode le ratio de Sharpe et les portefeuilles de Sharpe maximal et de volatilité minimale servent de repères.</p></section><section><h2>Garder l&#39;optimisation dans un cadre de recherche</h2><p>L&#39;optimisation dépend de la période historique, des hypothèses et des contraintes. Les portefeuilles générés sont des cas de comparaison et de recherche, pas des consignes automatiques d&#39;investissement.</p></section><dl><dt>Entrée</dt><dd>Positions et historique de marché</dd><dt>Mesures</dt><dd>Sharpe, Sortino et drawdown</dd><dt>Sortie</dt><dd>Comparaisons de frontière efficiente</dd></dl><nav aria-label="Pages associées"><ul><li><a href="/services/python-automation-analysis/">Python automation and analytics portfolio</a></li><li><a href="/fr/projects/handwriting-formatting-pipeline/">Handwriting generation pipeline</a></li><li><a href="/fr/projects/">Projets personels</a></li></ul></nav></article></section></main>
       <footer class="seo-site-footer">
       <nav aria-label="Portfolio pages">
+        <a href="/fr/">Home</a>
         <a href="/fr/projects/">Projects</a>
         <a href="/about/marton-vegh/">About</a>
         <a href="/fr/experience/">Experience</a>
+        <a href="/fr/who-am-i/">Who Am I</a>
+        <a href="/privacy/">Privacy</a>
       </nav>
+      <nav aria-label="Langue"><a href="/projects/portfolio-analytics-tool/" hreflang="en" lang="en">English</a>
+        <a href="/es/projects/portfolio-analytics-tool/" hreflang="es" lang="es">Español</a>
+        <a href="/fr/projects/portfolio-analytics-tool/" hreflang="fr" lang="fr" aria-current="page">Français</a>
+        <a href="/de/projects/portfolio-analytics-tool/" hreflang="de" lang="de">Deutsch</a>
+        <a href="/hu/projects/portfolio-analytics-tool/" hreflang="hu" lang="hu">Magyar</a></nav>
     </footer>
     </div>
     <div id="root"></div>

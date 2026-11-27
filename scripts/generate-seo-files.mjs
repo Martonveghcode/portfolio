@@ -12,13 +12,14 @@ import {
   getImageUrl,
   getLanguageAlternates,
   getLocalizedPath,
+  getRouteLanguageLinks,
   getSiteUrl,
   getStructuredData,
   renderSeoContentHtml,
 } from "../src/seo.js";
+import { translations } from "../src/siteData.js";
 
 const siteUrl = getSiteUrl(process.env.VITE_SITE_URL || DEFAULT_SITE_URL);
-const today = new Date().toISOString().slice(0, 10);
 
 function getScriptPath(entryPath) {
   const scriptFile = `${relative(dirname(entryPath), "index.jsx").replaceAll("\\", "/")}`;
@@ -35,11 +36,17 @@ function getStaticFooterHtml(route) {
   const links = SITE_FOOTER_LINKS
     .map((link) => `<a href="${getLocalizedPath(link.href, route.language)}">${link.label}</a>`)
     .join("\n        ");
+  const languages = getRouteLanguageLinks(route);
+  const languageLinks = languages.length > 1
+    ? `\n      <nav aria-label="${escapeHtml(translations[route.language].ui.languageLabel)}">${languages.map(({ code, href, name }) =>
+      `<a href="${escapeHtml(href)}" hreflang="${code}" lang="${code}"${code === route.language ? ' aria-current="page"' : ""}>${escapeHtml(name)}</a>`
+    ).join("\n        ")}</nav>`
+    : "";
 
   return `<footer class="seo-site-footer">
       <nav aria-label="Portfolio pages">
         ${links}
-      </nav>
+      </nav>${languageLinks}
     </footer>`;
 }
 
@@ -104,6 +111,14 @@ function getHtmlDocument(route) {
         color: #3251ae;
         font-weight: 600;
       }
+      .seo-prerender figure {
+        margin: 24px 0;
+      }
+      .seo-prerender figure img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
       .seo-site-footer {
         width: min(880px, calc(100vw - 48px));
         margin: 0 auto;
@@ -114,6 +129,9 @@ function getHtmlDocument(route) {
         display: flex;
         flex-wrap: wrap;
         gap: 12px 24px;
+      }
+      .seo-site-footer nav + nav {
+        margin-top: 12px;
       }
       .seo-site-footer a {
         color: #3251ae;
@@ -152,12 +170,17 @@ async function writeRoutePages() {
 
 async function writeSitemap() {
   const urls = SEO_ROUTES.map(
-    (route) => `  <url>\n    <loc>${getAbsoluteUrl(siteUrl, route.path)}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`
+    (route) => `  <url><loc>${escapeHtml(getAbsoluteUrl(siteUrl, route.path))}</loc></url>`
   ).join("\n");
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 
   await writeFile(new URL("../public/sitemap.xml", import.meta.url), sitemap, "utf8");
+}
+
+async function writeRedirects() {
+  const rules = SEO_ROUTES.map((route) => `/${getHtmlEntryPath(route.path)} ${route.path} 301!`);
+  await writeFile(new URL("../public/_redirects", import.meta.url), `${rules.join("\n")}\n`, "utf8");
 }
 
 async function writeRobots() {
@@ -169,3 +192,4 @@ await mkdir(new URL("../public", import.meta.url), { recursive: true });
 await writeRoutePages();
 await writeSitemap();
 await writeRobots();
+await writeRedirects();

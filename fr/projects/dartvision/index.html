@@ -6,8 +6,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DartVision | Portfolio Marton</title>
-    <meta name="description" content="Un prototype Windows de comptage des points aux fléchettes basé sur une caméra à 25 €, visant un comptage automatique en 301/501 comparable à celui de systèmes bien plus coûteux." />
+    <title>DartVision | Marton Vegh</title>
+    <meta name="description" content="Prototype Windows qui utilise une caméra à 25 € et OpenCV pour compter les points aux fléchettes en 301/501." />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <meta name="author" content="Marton Vegh" />
     <link rel="canonical" href="https://marton.top/fr/projects/dartvision/" />
@@ -19,13 +19,13 @@
     <link rel="alternate" hreflang="x-default" href="https://marton.top/projects/dartvision/" />
     <meta property="og:site_name" content="Portfolio Marton" />
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="DartVision | Portfolio Marton" />
-    <meta property="og:description" content="Un prototype Windows de comptage des points aux fléchettes basé sur une caméra à 25 €, visant un comptage automatique en 301/501 comparable à celui de systèmes bien plus coûteux." />
+    <meta property="og:title" content="DartVision | Marton Vegh" />
+    <meta property="og:description" content="Prototype Windows qui utilise une caméra à 25 € et OpenCV pour compter les points aux fléchettes en 301/501." />
     <meta property="og:url" content="https://marton.top/fr/projects/dartvision/" />
     <meta property="og:image" content="https://marton.top/projects/dartvision.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="DartVision | Portfolio Marton" />
-    <meta name="twitter:description" content="Un prototype Windows de comptage des points aux fléchettes basé sur une caméra à 25 €, visant un comptage automatique en 301/501 comparable à celui de systèmes bien plus coûteux." />
+    <meta name="twitter:title" content="DartVision | Marton Vegh" />
+    <meta name="twitter:description" content="Prototype Windows qui utilise une caméra à 25 € et OpenCV pour compter les points aux fléchettes en 301/501." />
     <meta name="twitter:image" content="https://marton.top/projects/dartvision.png" />
     <style>
       body {
@@ -54,6 +54,14 @@
         color: #3251ae;
         font-weight: 600;
       }
+      .seo-prerender figure {
+        margin: 24px 0;
+      }
+      .seo-prerender figure img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
       .seo-site-footer {
         width: min(880px, calc(100vw - 48px));
         margin: 0 auto;
@@ -65,22 +73,33 @@
         flex-wrap: wrap;
         gap: 12px 24px;
       }
+      .seo-site-footer nav + nav {
+        margin-top: 12px;
+      }
       .seo-site-footer a {
         color: #3251ae;
         font-weight: 600;
       }
     </style>
-    <script id="route-structured-data" type="application/ld+json">[{"@context":"https://schema.org","@type":"Person","name":"Marton Vegh","email":"martonvegh2009@gmail.com","jobTitle":"Developer","image":"https://marton.top/profile/marton-vegh-portrait.jpg","homeLocation":{"@type":"Place","name":"Mallorca, Spain"},"knowsAbout":["React","JavaScript","HTML/CSS","Python","C++","Automation","Quantitative finance","Education software","Portfolio analysis"],"sameAs":["https://github.com/Martonveghcode","https://www.instagram.com/marton.alt","https://orcid.org/0009-0004-2687-8812"],"@id":"https://marton.top/about/marton-vegh/#person","url":"https://marton.top/about/marton-vegh/"},{"@context":"https://schema.org","@type":"WebSite","name":"Portfolio Marton","url":"https://marton.top","author":{"@type":"Person","@id":"https://marton.top/about/marton-vegh/#person","name":"Marton Vegh"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://marton.top/fr/"},{"@type":"ListItem","position":2,"name":"Projets","item":"https://marton.top/fr/projects/"},{"@type":"ListItem","position":3,"name":"DartVision","item":"https://marton.top/fr/projects/dartvision/"}]},{"@context":"https://schema.org","@type":"Article","headline":"DartVision","description":"Un prototype Windows de comptage des points aux fléchettes basé sur une caméra à 25 €, visant un comptage automatique en 301/501 comparable à celui de systèmes bien plus coûteux.","inLanguage":"fr","image":["https://marton.top/projects/dartvision.png"],"author":{"@type":"Person","name":"Marton Vegh","url":"https://marton.top/about/marton-vegh/"},"mainEntityOfPage":"https://marton.top/fr/projects/dartvision/","about":[{"@type":"Thing","name":"Python"},{"@type":"Thing","name":"OpenCV"},{"@type":"Thing","name":"Computer Vision"}]},{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"DartVision","codeRepository":"https://github.com/Martonveghcode/DartVision","programmingLanguage":"Python, OpenCV, Computer Vision","author":{"@type":"Person","name":"Marton Vegh","url":"https://marton.top/about/marton-vegh/"},"url":"https://marton.top/fr/projects/dartvision/","image":"https://marton.top/projects/dartvision.png","description":"Un prototype Windows de comptage des points aux fléchettes basé sur une caméra à 25 €, visant un comptage automatique en 301/501 comparable à celui de systèmes bien plus coûteux."}]</script>
+    <script id="route-structured-data" type="application/ld+json">[{"@context":"https://schema.org","@type":"Person","name":"Marton Vegh","email":"martonvegh2009@gmail.com","jobTitle":"Developer","image":"https://marton.top/profile/marton-vegh-portrait.jpg","homeLocation":{"@type":"Place","name":"Mallorca, Spain"},"knowsAbout":["React","JavaScript","HTML/CSS","Python","C++","Automation","Quantitative finance","Education software","Portfolio analysis"],"sameAs":["https://github.com/Martonveghcode","https://www.instagram.com/marton.alt","https://orcid.org/0009-0004-2687-8812"],"@id":"https://marton.top/about/marton-vegh/#person","url":"https://marton.top/about/marton-vegh/"},{"@context":"https://schema.org","@type":"WebSite","name":"Portfolio Marton","url":"https://marton.top","author":{"@type":"Person","@id":"https://marton.top/about/marton-vegh/#person","name":"Marton Vegh"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://marton.top/fr/"},{"@type":"ListItem","position":2,"name":"Projets","item":"https://marton.top/fr/projects/"},{"@type":"ListItem","position":3,"name":"DartVision","item":"https://marton.top/fr/projects/dartvision/"}]},{"@context":"https://schema.org","@type":"Article","headline":"DartVision","description":"Prototype Windows qui utilise une caméra à 25 € et OpenCV pour compter les points aux fléchettes en 301/501.","inLanguage":"fr","image":["https://marton.top/projects/dartvision.png"],"author":{"@type":"Person","name":"Marton Vegh","url":"https://marton.top/about/marton-vegh/"},"mainEntityOfPage":"https://marton.top/fr/projects/dartvision/","about":[{"@type":"Thing","name":"Python"},{"@type":"Thing","name":"OpenCV"},{"@type":"Thing","name":"Computer Vision"}]},{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"DartVision","codeRepository":"https://github.com/Martonveghcode/DartVision","programmingLanguage":"Python, OpenCV, Computer Vision","author":{"@type":"Person","name":"Marton Vegh","url":"https://marton.top/about/marton-vegh/"},"url":"https://marton.top/fr/projects/dartvision/","image":"https://marton.top/projects/dartvision.png","description":"Prototype Windows qui utilise une caméra à 25 € et OpenCV pour compter les points aux fléchettes en 301/501."}]</script>
   </head>
   <body>
     <div id="seo-content">
-      <main><section class="seo-prerender" data-seo-route="case-study-dartvision"><article><h1>DartVision</h1><p>Un prototype Windows de comptage des points aux fléchettes basé sur une caméra à 25 €, visant un comptage automatique en 301/501 comparable à celui de systèmes bien plus coûteux.</p><p>DartVision affiche le score à côté de la cible en direct. Chaque fléchette garde son emplacement dans la volée : une fléchette suivante qui la masque ne supprime pas ses points. L&#39;interface calcule le total restant, permet une finition sur un double et passe à la volée suivante après le retrait des fléchettes.</p><p>OpenCV compare les images à une référence de la cible vide, détecte des bandes de ruban claires avec des indices du corps de la fléchette et estime le contact à partir de la géométrie calibrée. Un profil empirique compatible affine l&#39;estimation. L&#39;accord entre plusieurs images et les vérifications près des fils encadrent l&#39;acceptation automatique. Un déplacement important exige une référence vérifiée ou un nouvel étalonnage ; la cible doit être vide pour établir la référence de jeu.</p><p>Le joueur peut corriger chaque lancer, saisir les ratés hors champ et continuer à compter manuellement. Les rapports locaux conservent les images et décisions. Le dépôt public fournit les instructions et tests ; les identifiants, captures personnelles et profils entraînés restent locaux. Ce prototype dépend d&#39;une configuration précise : sa précision physique indépendante et sa fiabilité sur d&#39;autres équipements ne sont pas encore validées.</p><p><a href="https://github.com/Martonveghcode/DartVision">View source on GitHub</a></p><nav aria-label="Related pages"><ul><li><a href="/fr/projects/">Projets personels</a></li><li><a href="/services/python-automation-analysis/">Python automation and analytics portfolio</a></li></ul></nav></article></section></main>
+      <main><section class="seo-prerender" data-seo-route="case-study-dartvision"><article><h1>DartVision</h1><p>Un prototype Windows de comptage des points aux fléchettes basé sur une caméra à 25 €, visant un comptage automatique en 301/501 comparable à celui de systèmes bien plus coûteux.</p><figure><img src="/projects/responsive/dartvision-1225.webp" srcset="/projects/responsive/dartvision-480.webp 480w, /projects/responsive/dartvision-960.webp 960w, /projects/responsive/dartvision-1225.webp 1225w" sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1140px) calc(100vw - 48px), 1080px" alt="DartVision avec trois fléchettes détectées et 267 points restants" width="1225" height="825" fetchpriority="high"><figcaption>Une volée réelle : simple 3, simple 11 et simple 20 font passer le score de 301 à 267. Chaque fléchette est repérée sur la cible.</figcaption></figure><section><h2>Suivre une volée de trois fléchettes</h2><p>DartVision affiche le score à côté de la cible en direct. Chaque fléchette garde son emplacement dans la volée : une fléchette suivante qui la masque ne supprime pas ses points. L&#39;interface calcule le total restant, permet une finition sur un double et passe à la volée suivante après le retrait des fléchettes.</p></section><section><h2>Relier l&#39;image aux zones de score</h2><p>OpenCV compare les images à une référence de la cible vide, détecte des bandes de ruban claires avec des indices du corps de la fléchette et estime le contact à partir de la géométrie calibrée. Un profil empirique compatible affine l&#39;estimation. L&#39;accord entre plusieurs images et les vérifications près des fils encadrent l&#39;acceptation automatique. Un déplacement important exige une référence vérifiée ou un nouvel étalonnage ; la cible doit être vide pour établir la référence de jeu.</p></section><section><h2>Corriger les résultats incertains</h2><p>Le joueur peut corriger chaque lancer, saisir les ratés hors champ et continuer à compter manuellement. Les rapports locaux conservent les images et décisions. Le dépôt public fournit les instructions et tests ; les identifiants, captures personnelles et profils entraînés restent locaux. Ce prototype dépend d&#39;une configuration précise : sa précision physique indépendante et sa fiabilité sur d&#39;autres équipements ne sont pas encore validées.</p></section><dl><dt>Plateforme</dt><dd>Application Windows · Python et OpenCV</dd><dt>Modes de jeu</dt><dd>301/501 solo · finition sur un double</dd><dt>Entrée</dt><dd>Caméra RTSP · fléchettes marquées</dd></dl><p><a href="https://github.com/Martonveghcode/DartVision">View source on GitHub</a></p><nav aria-label="Pages associées"><ul><li><a href="/fr/projects/">Projets personels</a></li><li><a href="/services/python-automation-analysis/">Python automation and analytics portfolio</a></li></ul></nav></article></section></main>
       <footer class="seo-site-footer">
       <nav aria-label="Portfolio pages">
+        <a href="/fr/">Home</a>
         <a href="/fr/projects/">Projects</a>
         <a href="/about/marton-vegh/">About</a>
         <a href="/fr/experience/">Experience</a>
+        <a href="/fr/who-am-i/">Who Am I</a>
+        <a href="/privacy/">Privacy</a>
       </nav>
+      <nav aria-label="Langue"><a href="/projects/dartvision/" hreflang="en" lang="en">English</a>
+        <a href="/es/projects/dartvision/" hreflang="es" lang="es">Español</a>
+        <a href="/fr/projects/dartvision/" hreflang="fr" lang="fr" aria-current="page">Français</a>
+        <a href="/de/projects/dartvision/" hreflang="de" lang="de">Deutsch</a>
+        <a href="/hu/projects/dartvision/" hreflang="hu" lang="hu">Magyar</a></nav>
     </footer>
     </div>
     <div id="root"></div>

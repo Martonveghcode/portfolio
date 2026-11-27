@@ -6,8 +6,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Handwriting generation pipeline | Portfolio Marton</title>
-    <meta name="description" content="Egy kiegeszites/pipeline a Thaines-fele &quot;My Text in Your Handwriting&quot; projekthez. Tartalmaz szovegformazast, korlatozott Unicode-&gt;ASCII tamogatast, egy nyomtatasra optimalizalt formazasi pipeline-t, valamint tanitoadat-feldolgozo makrokat/eszkozoket, plusz egy ajanlott gyakorlolapot." />
+    <title>Handwriting generation pipeline | Marton Vegh</title>
+    <meta name="description" content="Python-eszközök kézírásminták előkészítésére és a generált kézírás nyomtatható formázására." />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <meta name="author" content="Marton Vegh" />
     <link rel="canonical" href="https://marton.top/hu/projects/handwriting-formatting-pipeline/" />
@@ -19,13 +19,13 @@
     <link rel="alternate" hreflang="x-default" href="https://marton.top/projects/handwriting-formatting-pipeline/" />
     <meta property="og:site_name" content="Portfolio Marton" />
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="Handwriting generation pipeline | Portfolio Marton" />
-    <meta property="og:description" content="Egy kiegeszites/pipeline a Thaines-fele &quot;My Text in Your Handwriting&quot; projekthez. Tartalmaz szovegformazast, korlatozott Unicode-&gt;ASCII tamogatast, egy nyomtatasra optimalizalt formazasi pipeline-t, valamint tanitoadat-feldolgozo makrokat/eszkozoket, plusz egy ajanlott gyakorlolapot." />
+    <meta property="og:title" content="Handwriting generation pipeline | Marton Vegh" />
+    <meta property="og:description" content="Python-eszközök kézírásminták előkészítésére és a generált kézírás nyomtatható formázására." />
     <meta property="og:url" content="https://marton.top/hu/projects/handwriting-formatting-pipeline/" />
     <meta property="og:image" content="https://marton.top/projects/handwriting-formatting-pipeline.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Handwriting generation pipeline | Portfolio Marton" />
-    <meta name="twitter:description" content="Egy kiegeszites/pipeline a Thaines-fele &quot;My Text in Your Handwriting&quot; projekthez. Tartalmaz szovegformazast, korlatozott Unicode-&gt;ASCII tamogatast, egy nyomtatasra optimalizalt formazasi pipeline-t, valamint tanitoadat-feldolgozo makrokat/eszkozoket, plusz egy ajanlott gyakorlolapot." />
+    <meta name="twitter:title" content="Handwriting generation pipeline | Marton Vegh" />
+    <meta name="twitter:description" content="Python-eszközök kézírásminták előkészítésére és a generált kézírás nyomtatható formázására." />
     <meta name="twitter:image" content="https://marton.top/projects/handwriting-formatting-pipeline.png" />
     <style>
       body {
@@ -54,6 +54,14 @@
         color: #3251ae;
         font-weight: 600;
       }
+      .seo-prerender figure {
+        margin: 24px 0;
+      }
+      .seo-prerender figure img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
       .seo-site-footer {
         width: min(880px, calc(100vw - 48px));
         margin: 0 auto;
@@ -65,22 +73,33 @@
         flex-wrap: wrap;
         gap: 12px 24px;
       }
+      .seo-site-footer nav + nav {
+        margin-top: 12px;
+      }
       .seo-site-footer a {
         color: #3251ae;
         font-weight: 600;
       }
     </style>
-    <script id="route-structured-data" type="application/ld+json">[{"@context":"https://schema.org","@type":"Person","name":"Marton Vegh","email":"martonvegh2009@gmail.com","jobTitle":"Developer","image":"https://marton.top/profile/marton-vegh-portrait.jpg","homeLocation":{"@type":"Place","name":"Mallorca, Spain"},"knowsAbout":["React","JavaScript","HTML/CSS","Python","C++","Automation","Quantitative finance","Education software","Portfolio analysis"],"sameAs":["https://github.com/Martonveghcode","https://www.instagram.com/marton.alt","https://orcid.org/0009-0004-2687-8812"],"@id":"https://marton.top/about/marton-vegh/#person","url":"https://marton.top/about/marton-vegh/"},{"@context":"https://schema.org","@type":"WebSite","name":"Portfolio Marton","url":"https://marton.top","author":{"@type":"Person","@id":"https://marton.top/about/marton-vegh/#person","name":"Marton Vegh"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kezdolap","item":"https://marton.top/hu/"},{"@type":"ListItem","position":2,"name":"Projektek","item":"https://marton.top/hu/projects/"},{"@type":"ListItem","position":3,"name":"Handwriting generation pipeline","item":"https://marton.top/hu/projects/handwriting-formatting-pipeline/"}]},{"@context":"https://schema.org","@type":"Article","headline":"Handwriting generation pipeline","description":"Egy kiegeszites/pipeline a Thaines-fele \"My Text in Your Handwriting\" projekthez. Tartalmaz szovegformazast, korlatozott Unicode->ASCII tamogatast, egy nyomtatasra optimalizalt formazasi pipeline-t, valamint tanitoadat-feldolgozo makrokat/eszkozoket, plusz egy ajanlott gyakorlolapot.","inLanguage":"hu","image":["https://marton.top/projects/handwriting-formatting-pipeline.png"],"author":{"@type":"Person","name":"Marton Vegh","url":"https://marton.top/about/marton-vegh/"},"mainEntityOfPage":"https://marton.top/hu/projects/handwriting-formatting-pipeline/","about":[{"@type":"Thing","name":"Python"},{"@type":"Thing","name":"Imaging"}]},{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Handwriting generation pipeline","codeRepository":"https://github.com/Martonveghcode/Handwriting-formatting-pipeline","programmingLanguage":"Python, Imaging","author":{"@type":"Person","name":"Marton Vegh","url":"https://marton.top/about/marton-vegh/"},"url":"https://marton.top/hu/projects/handwriting-formatting-pipeline/","image":"https://marton.top/projects/handwriting-formatting-pipeline.png","description":"Egy kiegeszites/pipeline a Thaines-fele \"My Text in Your Handwriting\" projekthez. Tartalmaz szovegformazast, korlatozott Unicode->ASCII tamogatast, egy nyomtatasra optimalizalt formazasi pipeline-t, valamint tanitoadat-feldolgozo makrokat/eszkozoket, plusz egy ajanlott gyakorlolapot."}]</script>
+    <script id="route-structured-data" type="application/ld+json">[{"@context":"https://schema.org","@type":"Person","name":"Marton Vegh","email":"martonvegh2009@gmail.com","jobTitle":"Developer","image":"https://marton.top/profile/marton-vegh-portrait.jpg","homeLocation":{"@type":"Place","name":"Mallorca, Spain"},"knowsAbout":["React","JavaScript","HTML/CSS","Python","C++","Automation","Quantitative finance","Education software","Portfolio analysis"],"sameAs":["https://github.com/Martonveghcode","https://www.instagram.com/marton.alt","https://orcid.org/0009-0004-2687-8812"],"@id":"https://marton.top/about/marton-vegh/#person","url":"https://marton.top/about/marton-vegh/"},{"@context":"https://schema.org","@type":"WebSite","name":"Portfolio Marton","url":"https://marton.top","author":{"@type":"Person","@id":"https://marton.top/about/marton-vegh/#person","name":"Marton Vegh"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kezdolap","item":"https://marton.top/hu/"},{"@type":"ListItem","position":2,"name":"Projektek","item":"https://marton.top/hu/projects/"},{"@type":"ListItem","position":3,"name":"Handwriting generation pipeline","item":"https://marton.top/hu/projects/handwriting-formatting-pipeline/"}]},{"@context":"https://schema.org","@type":"Article","headline":"Handwriting generation pipeline","description":"Python-eszközök kézírásminták előkészítésére és a generált kézírás nyomtatható formázására.","inLanguage":"hu","image":["https://marton.top/projects/handwriting-formatting-pipeline.png"],"author":{"@type":"Person","name":"Marton Vegh","url":"https://marton.top/about/marton-vegh/"},"mainEntityOfPage":"https://marton.top/hu/projects/handwriting-formatting-pipeline/","about":[{"@type":"Thing","name":"Python"},{"@type":"Thing","name":"Imaging"}]},{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Handwriting generation pipeline","codeRepository":"https://github.com/Martonveghcode/Handwriting-formatting-pipeline","programmingLanguage":"Python, Imaging","author":{"@type":"Person","name":"Marton Vegh","url":"https://marton.top/about/marton-vegh/"},"url":"https://marton.top/hu/projects/handwriting-formatting-pipeline/","image":"https://marton.top/projects/handwriting-formatting-pipeline.png","description":"Python-eszközök kézírásminták előkészítésére és a generált kézírás nyomtatható formázására."}]</script>
   </head>
   <body>
     <div id="seo-content">
-      <main><section class="seo-prerender" data-seo-route="case-study-handwriting"><article><h1>Handwriting generation pipeline</h1><p>Egy kiegeszites/pipeline a Thaines-fele &quot;My Text in Your Handwriting&quot; projekthez. Tartalmaz szovegformazast, korlatozott Unicode-&gt;ASCII tamogatast, egy nyomtatasra optimalizalt formazasi pipeline-t, valamint tanitoadat-feldolgozo makrokat/eszkozoket, plusz egy ajanlott gyakorlolapot.</p><p>A beszkennelt kézírásmintákat tanítás előtt tisztítani és szétválasztani kell, a célszövegnek pedig illeszkednie kell az elérhető karakterkészlethez. A tároló ezeket az eszközöket a formázási folyamattal együtt őrzi meg.</p><p>A szintézis kézírást készít, de még nem nyomtatható lapot. A formázási szakasz oldalra helyezi a sorokat, beállítja a térközöket, és néhány ékezetes karaktert korlátozott ASCII-kompatibilitással kezel.</p><p>A modell és az alapvető szintézis az upstream projektben marad. Ez a tároló adat-előkészítést, szövegkompatibilitást, megismételhető formázást, nyomtatási kimenetet és régebbi Python 2-es eszközökhöz környezeti jegyzeteket ad hozzá.</p><p><a href="https://github.com/Martonveghcode/Handwriting-formatting-pipeline">View source on GitHub</a></p><nav aria-label="Related pages"><ul><li><a href="/services/python-automation-analysis/">Python automation and analytics portfolio</a></li><li><a href="/hu/projects/portfolio-analytics-tool/">Portfolio Analytics Tool</a></li><li><a href="/hu/projects/">személyes projektek</a></li></ul></nav></article></section></main>
+      <main><section class="seo-prerender" data-seo-route="case-study-handwriting"><article><h1>Handwriting generation pipeline</h1><p>Egy kiegeszites/pipeline a Thaines-fele &quot;My Text in Your Handwriting&quot; projekthez. Tartalmaz szovegformazast, korlatozott Unicode-&gt;ASCII tamogatast, egy nyomtatasra optimalizalt formazasi pipeline-t, valamint tanitoadat-feldolgozo makrokat/eszkozoket, plusz egy ajanlott gyakorlolapot.</p><figure><img src="/projects/responsive/handwriting-before-1326.webp" srcset="/projects/responsive/handwriting-before-480.webp 480w, /projects/responsive/handwriting-before-960.webp 960w, /projects/responsive/handwriting-before-1326.webp 1326w" sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1140px) calc(100vw - 48px), 1080px" alt="Generated handwriting before printable page formatting" width="1326" height="984" fetchpriority="high"><figcaption>Synthesis output before page formatting: the handwriting is present, but it is not yet laid out as a printable sheet.</figcaption></figure><section><h2>Minták és szöveg előkészítése szintézishez</h2><p>A beszkennelt kézírásmintákat tanítás előtt tisztítani és szétválasztani kell, a célszövegnek pedig illeszkednie kell az elérhető karakterkészlethez. A tároló ezeket az eszközöket a formázási folyamattal együtt őrzi meg.</p></section><section><h2>A generált sorok nyomtatható formázása</h2><p>A szintézis kézírást készít, de még nem nyomtatható lapot. A formázási szakasz oldalra helyezi a sorokat, beállítja a térközöket, és néhány ékezetes karaktert korlátozott ASCII-kompatibilitással kezel.</p></section><section><h2>Az upstream modell körüli folyamat bővítése</h2><p>A modell és az alapvető szintézis az upstream projektben marad. Ez a tároló adat-előkészítést, szövegkompatibilitást, megismételhető formázást, nyomtatási kimenetet és régebbi Python 2-es eszközökhöz környezeti jegyzeteket ad hozzá.</p></section><dl><dt>Alapprojekt</dt><dd>My Text in Your Handwriting</dd><dt>Projekt típusa</dt><dd>Munkafolyamat-bővítés és asztali eszközök</dd><dt>Használat</dt><dd>Személyes, oktatási és kutatási</dd></dl><p><a href="https://github.com/Martonveghcode/Handwriting-formatting-pipeline">View source on GitHub</a></p><nav aria-label="Kapcsolódó oldalak"><ul><li><a href="/services/python-automation-analysis/">Python automation and analytics portfolio</a></li><li><a href="/hu/projects/portfolio-analytics-tool/">Portfolio Analytics Tool</a></li><li><a href="/hu/projects/">személyes projektek</a></li></ul></nav></article></section></main>
       <footer class="seo-site-footer">
       <nav aria-label="Portfolio pages">
+        <a href="/hu/">Home</a>
         <a href="/hu/projects/">Projects</a>
         <a href="/about/marton-vegh/">About</a>
         <a href="/hu/experience/">Experience</a>
+        <a href="/hu/who-am-i/">Who Am I</a>
+        <a href="/privacy/">Privacy</a>
       </nav>
+      <nav aria-label="Nyelv"><a href="/projects/handwriting-formatting-pipeline/" hreflang="en" lang="en">English</a>
+        <a href="/es/projects/handwriting-formatting-pipeline/" hreflang="es" lang="es">Español</a>
+        <a href="/fr/projects/handwriting-formatting-pipeline/" hreflang="fr" lang="fr">Français</a>
+        <a href="/de/projects/handwriting-formatting-pipeline/" hreflang="de" lang="de">Deutsch</a>
+        <a href="/hu/projects/handwriting-formatting-pipeline/" hreflang="hu" lang="hu" aria-current="page">Magyar</a></nav>
     </footer>
     </div>
     <div id="root"></div>

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { saveCookieConsent } from "./firebase";
 
 const STORAGE_KEY = "portfolio-cookie-consent";
 
@@ -37,6 +36,7 @@ export default function CookieConsentBanner({ language, page }) {
     setIsSubmitting(true);
 
     try {
+      const { saveCookieConsent } = await import("./firebase");
       await saveCookieConsent(buildPayload(consent));
       if (typeof window !== "undefined") {
         window.localStorage.setItem(STORAGE_KEY, consent);
