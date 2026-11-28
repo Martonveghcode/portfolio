@@ -7,7 +7,7 @@ import { WHO_AM_I_CONTENT } from "./WHO_AM_I_CONTENT";
 import heatmapConfig from "./heatmap";
 import { getLocalizedCaseStudy, getLocalizedCaseStudyIntro } from "./caseStudyTranslations";
 import { GALLERY_IMAGE_SIZES, PROJECT_CARD_IMAGE_SIZES, getProjectImage } from "./projectMedia";
-import { PRIMARY_PAGE_PATHS, applyRouteMetadata, getFeaturedProjectLinks, getLocalizedPath, getRouteLanguageLinks, getRouteSeoContent, getRuntimeSiteUrl, normalizePath, resolveRoute } from "./seo";
+import { PRIMARY_PAGE_PATHS, applyRouteMetadata, getLocalizedPath, getRouteLanguageLinks, getRouteSeoContent, getRuntimeSiteUrl, normalizePath, resolveRoute } from "./seo";
 import { CV_LINKS, LANGUAGE_OPTIONS, PAGES, PROFILE, translations } from "./siteData";
 
 const PROJECT_DISPLAY_ORDER = ["dartvision", "ti-nspire-cxii-custom-keyboard-remap", "handwriting-pipeline", "chess-anki-maker", "portfolio-analytics-tool", "macro-recorder-plus", "marvella-design", "habitro", "calendar"];
@@ -370,12 +370,50 @@ function SectionHeader({ eyebrow, title, action }) {
   );
 }
 
+function ProjectDemo({ media }) {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function updatePlayback({ matches }) {
+      video.autoplay = !matches;
+      if (matches) video.pause();
+      else video.play().catch(() => {});
+    }
+
+    updatePlayback(reducedMotion);
+    reducedMotion.addEventListener("change", updatePlayback);
+    return () => reducedMotion.removeEventListener("change", updatePlayback);
+  }, []);
+
+  return (
+    <video
+      ref={videoRef}
+      controls
+      loop
+      muted
+      playsInline
+      preload="none"
+      poster={media.src}
+      width={media.width}
+      height={media.height}
+      aria-label={media.alt}
+    >
+      <source src={media.videoSrc} type="video/mp4" />
+    </video>
+  );
+}
+
 function ProjectCard({ project, copy, compact = false }) {
   const image = getProjectImage(project.image.src);
   return (
     <article className={`project-card ${compact ? "project-card--compact" : ""}`}>
       <div className={`project-media ${project.image?.src ? "" : "project-media--empty"} ${project.image?.fit === "contain" ? "project-media--contain" : ""}`}>
-        {project.image?.src ? (
+        {project.image.videoSrc ? (
+          <ProjectDemo media={project.image} />
+        ) : project.image.src ? (
           <img
             src={image.src}
             srcSet={image.srcSet}
@@ -606,7 +644,7 @@ function IndustryContributions() {
   );
 }
 
-function HomePage({ copy, heatmapProps, language }) {
+function HomePage({ copy, heatmapProps }) {
   return (
     <main className="site-main site-main--home">
       <section className="hero">
@@ -629,8 +667,6 @@ function HomePage({ copy, heatmapProps, language }) {
           <IndustryContributions />
         </div>
       </section>
-
-      <RelatedRouteLinks links={getFeaturedProjectLinks(language)} heading={copy.ui.featuredProjects} />
     </main>
   );
 }
@@ -808,9 +844,7 @@ function CaseStudyGallery({ items, heading, screenshotsLabel }) {
           <figure className="case-study-gallery__item" key={item.src}>
             <div className="case-study-gallery__frame">
               {item.videoSrc ? (
-                <video controls playsInline preload="none" poster={image.src} width={item.width} height={item.height} aria-label={item.alt}>
-                  <source src={item.videoSrc} type="video/mp4" />
-                </video>
+                <ProjectDemo media={item} />
               ) : (
                 <img
                   src={image.src}
@@ -1277,7 +1311,6 @@ export default function App() {
     <HomePage
       copy={copy}
       heatmapProps={heatmapProps}
-      language={language}
     />
   );
 

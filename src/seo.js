@@ -22,13 +22,6 @@ export const SITE_FOOTER_LINKS = [
   { href: "/privacy/", label: "Privacy" },
 ];
 
-const FEATURED_PROJECT_PATHS = [
-  "/projects/dartvision/",
-  "/projects/chess-anki-maker/",
-  "/projects/macro-recorder-plus/",
-  "/projects/homework-calendar/",
-];
-
 const LOCALIZED_LANDING_METADATA = {
   es: {
     home: ["Marton Vegh | Desarrollador de software", "Portafolio de Marton Vegh en Mallorca. Proyectos de desarrollo web, automatización en Python y análisis cuantitativo."],
@@ -103,11 +96,10 @@ const ROUTE_DEFINITIONS = [
       "The project case studies explain the problems behind each build, the tools used, and the decisions that shaped the result. They range from student planning and daily learning tools to document automation and portfolio analysis.",
     ],
     relatedPaths: [
-      ...FEATURED_PROJECT_PATHS,
       "/services/frontend-react-development/",
       "/services/python-automation-analysis/",
       "/services/education-software-tools/",
-      "/projects/marvella-design/",
+      "/projects/homework-calendar/",
       "/projects/portfolio-analytics-tool/",
       "/about/marton-vegh/",
     ],
@@ -1080,22 +1072,14 @@ export function getRouteLinkLabel(path) {
   return resolveRoute(path).hiddenHeading;
 }
 
-function getRouteLinks(paths, language) {
-  return paths.map((path) => {
-    const href = getLocalizedPath(path, language);
-    return { href, label: getRouteLinkLabel(href) };
-  });
-}
-
-export function getFeaturedProjectLinks(language) {
-  return getRouteLinks(FEATURED_PROJECT_PATHS, language);
-}
-
 export function getRouteSeoContent(route) {
   return {
     heading: route.hiddenHeading,
     paragraphs: route.hiddenParagraphs,
-    links: getRouteLinks(route.relatedPaths ?? [], route.language),
+    links: (route.relatedPaths ?? []).map((path) => {
+      const href = getLocalizedPath(path, route.language);
+      return { href, label: getRouteLinkLabel(href) };
+    }),
     externalLink: route.repo
       ? {
           href: route.repo,

@@ -1,7 +1,7 @@
 // Data hub for projects and experience with per-language fields.
 // Add/edit items here: each entry has translations for en, es, fr, de, hu.
 
-import { KEYBOARD_DEMO_POSTER } from "./projectMedia.js";
+import { KEYBOARD_DEMO_POSTER, KEYBOARD_DEMO_VIDEO } from "./projectMedia.js";
 
 export const PROJECTS_CONTENT = [
   {
@@ -52,6 +52,7 @@ export const PROJECTS_CONTENT = [
     },
     image: {
       src: KEYBOARD_DEMO_POSTER,
+      videoSrc: KEYBOARD_DEMO_VIDEO,
       alt: "TI Nspire CX II keyboard remap demo",
       width: 892,
       height: 652,
