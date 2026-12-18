@@ -299,44 +299,6 @@ export const PROJECTS_CONTENT = [
     },
   },
   {
-    id: "portfolio-analytics-tool",
-    tech: ["Python", "yfinance", "NumPy", "Pandas", "SciPy", "Matplotlib"],
-    links: {},
-    image: {
-      src: "/projects/portfolio-analytics-tool.png",
-      alt: "Preview of Portfolio Analytics Tool",
-      width: 1250,
-      height: 750,
-    },
-    translations: {
-      en: {
-        title: "Portfolio Analytics Tool",
-        summary:
-          "A Python research tool for comparing a real portfolio with efficient-frontier scenarios through risk-adjusted returns, drawdown, and optimization plots.",
-      },
-      es: {
-        title: "Portfolio Analytics Tool",
-        summary:
-          "Portfolio Analytics Tool es un script en Python con yfinance, NumPy, Pandas y SciPy que construye carteras a partir de posiciones en acciones y analiza el rendimiento con Sharpe, Sortino, maximo drawdown, etc., ademas de generar una frontera eficiente y carteras optimizadas con visualizaciones en matplotlib. Mi mejor cartera actual tiene 1.74 de Sharpe y 2.52 de Sortino.",
-      },
-      fr: {
-        title: "Portfolio Analytics Tool",
-        summary:
-          "Portfolio Analytics Tool est un script Python utilisant yfinance, NumPy, Pandas et SciPy qui construit des portefeuilles a partir de positions en actions et analyse la performance avec Sharpe, Sortino, drawdown maximal, etc., tout en generant une frontiere efficiente et des portefeuilles optimises avec des visualisations matplotlib. Mon meilleur portefeuille actuel affiche un Sharpe de 1.74 et un Sortino de 2.52.",
-      },
-      de: {
-        title: "Portfolio Analytics Tool",
-        summary:
-          "Portfolio Analytics Tool ist ein Python-Skript mit yfinance, NumPy, Pandas und SciPy, das Portfolios aus Aktienbestanden aufbaut und die Performance mit Sharpe, Sortino, maximalem Drawdown usw. analysiert, wahrend es zugleich eine effiziente Frontier und optimierte Portfolios mit matplotlib-Visualisierungen erzeugt. Mein aktuell bestes Portfolio hat 1.74 Sharpe und 2.52 Sortino.",
-      },
-      hu: {
-        title: "Portfolio Analytics Tool",
-        summary:
-          "Portfolio Analytics Tool egy Python szkript yfinance, NumPy, Pandas es SciPy csomagokkal, amely reszvenyallomanybol epiti fel a portfoliokat, majd Sharpe, Sortino, maximalis visszaeses stb. mutatokkal elemzi a teljesitmenyt, mikozben hatekony hatarvonalat es optimalizalt portfoliokat general matplotlib vizualizaciokkal. A jelenlegi legjobb portfoliom 1.74 Sharpe es 2.52 Sortino.",
-      },
-    },
-  },
-  {
     id: "habitro",
     tech: ["Python", "SQLite", "Education"],
     links: {

@@ -96,11 +96,14 @@ const ROUTE_DEFINITIONS = [
       "The project case studies explain the problems behind each build, the tools used, and the decisions that shaped the result. They range from student planning and daily learning tools to document automation and portfolio analysis.",
     ],
     relatedPaths: [
+      "/projects/ti-nspire-keyboard-remap/",
+      "/projects/handwriting-formatting-pipeline/",
+      "/projects/chess-anki-maker/",
+      "/projects/marvella-design/",
       "/services/frontend-react-development/",
       "/services/python-automation-analysis/",
       "/services/education-software-tools/",
       "/projects/homework-calendar/",
-      "/projects/portfolio-analytics-tool/",
       "/about/marton-vegh/",
     ],
   },
@@ -116,14 +119,13 @@ const ROUTE_DEFINITIONS = [
     hiddenHeading: "Selected software projects and case studies by Marton Vegh",
     hiddenParagraphs: [
       "This collection spans frontend development, automation, data analysis, and education-focused tooling. Each case study expands on the problem, implementation choices, and practical use of the project beyond the summary shown in the gallery.",
-      "The React work concentrates on clear, state-driven interfaces for recurring tasks. The Python projects cover document pipelines, individualized learning records, and quantitative portfolio analysis, with an emphasis on replacing repetitive work with maintainable workflows.",
+      "The React work concentrates on clear, state-driven interfaces for recurring tasks. The Python projects cover document pipelines, individualized learning records, and desktop automation, with an emphasis on replacing repetitive work with maintainable workflows.",
     ],
     relatedPaths: [
       "/projects/dartvision/",
       "/projects/ti-nspire-keyboard-remap/",
       "/projects/handwriting-formatting-pipeline/",
       "/projects/chess-anki-maker/",
-      "/projects/portfolio-analytics-tool/",
       "/projects/macro-recorder-plus/",
       "/projects/marvella-design/",
       "/projects/habitro/",
@@ -220,17 +222,17 @@ const ROUTE_DEFINITIONS = [
     type: "service",
     title: "Python Automation & Analysis Projects | Marton Vegh",
     description:
-      "Python portfolio page featuring automation workflows, document pipelines, portfolio analytics, and data-focused project work by Marton Vegh.",
-    image: "/projects/portfolio-analytics-tool.png",
+      "Python portfolio page featuring automation workflows, document pipelines, and data-focused project work by Marton Vegh.",
+    image: "/projects/handwriting-before.png",
     hiddenHeading: "Python automation and analytics portfolio",
     hiddenParagraphs: [
       "The Python work covers automation, analysis, and workflow tooling. These projects use reusable components to structure data, reduce repetitive processing, and turn technical output into information that is easier to act on.",
-      "The Handwriting generation pipeline extends an existing handwriting-generation workflow with formatting, print preparation, limited Unicode-to-ASCII support, and training-data utilities. Portfolio Analytics Tool focuses on financial analysis, using market data and portfolio metrics to examine performance, drawdowns, and efficient-frontier scenarios.",
-      "Together, these projects show two sides of the same Python skill set: operational tooling for documents and training workflows, and analytical tooling for finance and decision support. Each related case-study page adds context about the constraints, process, and technical stack involved.",
+      "The Handwriting generation pipeline extends an existing handwriting-generation workflow with formatting, print preparation, limited Unicode-to-ASCII support, and training-data utilities. Macro Recorder + turns recorded keyboard and mouse actions into a Python script that can be run again outside the recorder.",
+      "Together, these projects show how Python can automate document preparation and repeatable desktop workflows. Each related case-study page adds context about the constraints, process, and technical stack involved.",
     ],
     relatedPaths: [
       "/projects/handwriting-formatting-pipeline/",
-      "/projects/portfolio-analytics-tool/",
+      "/projects/macro-recorder-plus/",
       "/projects/",
     ],
   },
@@ -569,7 +571,6 @@ const ROUTE_DEFINITIONS = [
     ],
     relatedPaths: [
       "/services/python-automation-analysis/",
-      "/projects/portfolio-analytics-tool/",
       "/projects/",
     ],
     repo: getProjectRepo("handwriting-pipeline"),
@@ -657,66 +658,6 @@ const ROUTE_DEFINITIONS = [
           title: "Exporting a complete package",
           paragraphs: [
             "Study cards can be normal or reversed and use a click-through diagram, still image, or GIF. The app creates the note type and downloads an import-ready .apkg file.",
-          ],
-        },
-      ],
-    },
-  },
-  {
-    id: "case-study-portfolio-analytics",
-    path: "/projects/portfolio-analytics-tool/",
-    page: "case-study",
-    type: "case-study",
-    title: "Portfolio Analytics Tool | Python Risk and Optimization Project | Marton Vegh",
-    description:
-      "A Python research tool for comparing real holdings with risk-adjusted performance, drawdown, efficient-frontier, and optimized portfolio scenarios.",
-    image: "/projects/portfolio-analytics-tool.png",
-    media: [
-      {
-        src: "/projects/portfolio-analytics-tool.png",
-        alt: "Efficient-frontier simulation with maximum-Sharpe and minimum-volatility portfolios marked",
-        width: 1250,
-        height: 750,
-        caption: "Simulated portfolios make the return, volatility, and Sharpe trade-off visible; the two reference portfolios are called out directly.",
-      },
-    ],
-    hiddenHeading: getProjectTitle("portfolio-analytics-tool"),
-    hiddenParagraphs: [
-      "Portfolio Analytics Tool turns share holdings and market data into a comparable set of return, volatility, drawdown, Sharpe, and Sortino measures.",
-      "The Python workflow uses yfinance, NumPy, Pandas, SciPy, and Matplotlib to evaluate the current allocation beside simulated and optimized portfolios. The efficient-frontier plot highlights maximum-Sharpe and minimum-volatility reference points without hiding the rest of the distribution.",
-      "The output is designed for research rather than automatic investment advice. Data windows, market assumptions, and optimization constraints remain part of the interpretation; one current analyzed portfolio records a 1.74 Sharpe ratio and 2.52 Sortino ratio.",
-    ],
-    relatedPaths: [
-      "/services/python-automation-analysis/",
-      "/projects/handwriting-formatting-pipeline/",
-      "/projects/",
-    ],
-    tech: getProjectTech("portfolio-analytics-tool"),
-    caseStudy: {
-      facts: [
-        { label: "Input", value: "Share holdings and market history" },
-        { label: "Measures", value: "Sharpe, Sortino, drawdown" },
-        { label: "Output", value: "Efficient-frontier comparisons" },
-      ],
-      sections: [
-        {
-          title: "Calculating risk-adjusted performance from holdings",
-          paragraphs: [
-            "A holdings list can show what is owned, but it says little about how the positions behave together. This tool pulls price history, rebuilds the weighted portfolio, and places return beside volatility, downside risk, and maximum drawdown.",
-            "Sharpe and Sortino ratios provide two different views of risk-adjusted performance: one counts all volatility, while the other concentrates on harmful downside variation.",
-          ],
-        },
-        {
-          title: "Comparing allocations on the efficient frontier",
-          paragraphs: [
-            "The efficient-frontier view plots thousands of candidate allocations rather than presenting a single optimized answer without context. Color encodes Sharpe ratio, while the maximum-Sharpe and minimum-volatility portfolios are marked as reference points.",
-            "That makes the current allocation easier to discuss in terms of trade-offs. One portfolio analyzed with the tool currently records a Sharpe ratio of 1.74 and a Sortino ratio of 2.52.",
-          ],
-        },
-        {
-          title: "Keeping optimized portfolios in research context",
-          paragraphs: [
-            "Optimization is sensitive to its historical window, assumptions, and constraints. The generated portfolios are comparison cases for further research, not instructions to trade.",
           ],
         },
       ],

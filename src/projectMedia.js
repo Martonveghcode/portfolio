@@ -7,7 +7,6 @@ const RESPONSIVE_WIDTHS = {
   "handwriting-before": 1326,
   "handwriting-after": 901,
   "chess-anki-maker": 1127,
-  "portfolio-analytics-tool": 1250,
   "habitro": 1379,
 };
 

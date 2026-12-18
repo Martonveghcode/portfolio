@@ -1,8 +1,10 @@
 import { Fragment, startTransition, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import ContributionHeatmap from "./ContributionHeatmap";
 import ContactPanel from "./ContactPanel";
 import { EXPERIENCE_CONTENT, PROJECTS_CONTENT } from "./content";
 import CookieConsentBanner from "./CookieConsentBanner";
+import PortfolioSnapshot from "./PortfolioSnapshot";
 import { WHO_AM_I_CONTENT } from "./WHO_AM_I_CONTENT";
 import heatmapConfig from "./heatmap";
 import { getLocalizedCaseStudy, getLocalizedCaseStudyIntro } from "./caseStudyTranslations";
@@ -10,7 +12,7 @@ import { GALLERY_IMAGE_SIZES, PROJECT_CARD_IMAGE_SIZES, getProjectImage } from "
 import { PRIMARY_PAGE_PATHS, applyRouteMetadata, getLocalizedPath, getRouteLanguageLinks, getRouteSeoContent, getRuntimeSiteUrl, normalizePath, resolveRoute } from "./seo";
 import { CV_LINKS, LANGUAGE_OPTIONS, PAGES, PROFILE, translations } from "./siteData";
 
-const PROJECT_DISPLAY_ORDER = ["dartvision", "ti-nspire-cxii-custom-keyboard-remap", "handwriting-pipeline", "chess-anki-maker", "portfolio-analytics-tool", "macro-recorder-plus", "marvella-design", "habitro", "calendar"];
+const PROJECT_DISPLAY_ORDER = ["dartvision", "ti-nspire-cxii-custom-keyboard-remap", "handwriting-pipeline", "chess-anki-maker", "macro-recorder-plus", "marvella-design", "habitro", "calendar"];
 const PROJECT_DISPLAY_RANK = new Map(PROJECT_DISPLAY_ORDER.map((id, index) => [id, index]));
 const CASE_STUDY_PATHS = {
   dartvision: "/projects/dartvision/",
@@ -20,7 +22,6 @@ const CASE_STUDY_PATHS = {
   "marvella-design": "/projects/marvella-design/",
   calendar: "/projects/homework-calendar/",
   "handwriting-pipeline": "/projects/handwriting-formatting-pipeline/",
-  "portfolio-analytics-tool": "/projects/portfolio-analytics-tool/",
   habitro: "/projects/habitro/",
 };
 const GMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PROFILE.email)}`;
@@ -484,7 +485,7 @@ function MediaCard({ item, detailKey, mediaOrientation = "portrait" }) {
     : "(max-width: 760px) 100vw, 320px";
 
   return (
-    <article className={`book-card ${mediaOrientation === "landscape" ? "book-card--landscape" : ""}`}>
+    <article className="book-card">
       <div className={`book-card__cover ${mediaOrientation === "landscape" ? "book-card__cover--landscape" : ""}`}>
         {item.cover?.src ? (
           <img
@@ -513,51 +514,102 @@ function MediaCard({ item, detailKey, mediaOrientation = "portrait" }) {
 function FavoriteCollectionAccordion({ title, items, detailKey, mediaOrientation = "portrait" }) {
   const previewItems = items.slice(0, 3);
   const [isOpen, setIsOpen] = useState(false);
+  const bodyRef = useRef(null);
+  const frameRef = useRef(0);
   const isLandscape = mediaOrientation === "landscape";
   const previewSizes = isLandscape
     ? "(max-width: 520px) 100vw, (max-width: 760px) 33vw, 280px"
     : "(max-width: 520px) 100vw, (max-width: 760px) 33vw, 220px";
 
+  useEffect(() => () => cancelAnimationFrame(frameRef.current), []);
+
+  function toggleCollection() {
+    cancelAnimationFrame(frameRef.current);
+    const body = bodyRef.current;
+    const nextOpen = !isOpen;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      body.style.height = "";
+      body.removeAttribute("data-resizing");
+      flushSync(() => setIsOpen(nextOpen));
+      return;
+    }
+
+    const startHeight = body.getBoundingClientRect().height;
+    body.style.height = `${startHeight}px`;
+    body.setAttribute("data-resizing", "");
+    const startScroll = window.scrollY;
+    const scrollRoot = document.scrollingElement;
+
+    flushSync(() => setIsOpen(nextOpen));
+
+    const endHeight = body.querySelector(":scope > :not([hidden])").getBoundingClientRect().height;
+    const endScroll = Math.min(startScroll, Math.max(0, scrollRoot.scrollHeight - scrollRoot.clientHeight + endHeight - startHeight));
+    const scrollDistance = startScroll - endScroll;
+    const duration = Math.min(840, Math.max(380, scrollDistance * 2.35));
+    let keepScrollInBounds = scrollDistance > 0;
+    let lastScroll = startScroll;
+    const started = performance.now();
+
+    function resize(now) {
+      const progress = Math.max(0, Math.min(1, (now - started) / duration));
+      const eased = progress * progress * (3 - 2 * progress);
+      keepScrollInBounds &&= Math.abs(window.scrollY - lastScroll) <= 1;
+      body.style.height = `${startHeight + (endHeight - startHeight) * eased}px`;
+
+      // Move toward the final scroll limit alongside the collapse at the bottom of the page.
+      if (keepScrollInBounds) {
+        window.scrollTo({ top: startScroll - scrollDistance * eased, behavior: "instant" });
+        lastScroll = window.scrollY;
+      }
+
+      if (progress < 1) {
+        frameRef.current = requestAnimationFrame(resize);
+      } else {
+        body.style.height = "";
+        body.removeAttribute("data-resizing");
+      }
+    }
+
+    frameRef.current = requestAnimationFrame(resize);
+  }
+
   return (
-    <section className={`favorite-books-module ${isOpen ? "is-open" : ""} ${isLandscape ? "favorite-books-module--landscape" : ""}`}>
+    <section className={`favorite-books-module favorite-books-module--collection ${isOpen ? "is-open" : ""} ${isLandscape ? "favorite-books-module--landscape" : ""}`}>
       <button
         type="button"
         className="favorite-books-module__summary"
         aria-expanded={isOpen}
-        onClick={() => setIsOpen((current) => !current)}
+        onClick={toggleCollection}
       >
         <div className="favorite-books-module__header">
           <h2>{title}</h2>
         </div>
+      </button>
 
-        <div className="favorite-books-module__preview-shell">
+      <div className="favorite-books-module__body" ref={bodyRef}>
+        <div className="favorite-books-module__view" hidden={isOpen} aria-hidden="true">
           <div className="favorite-books-module__preview">
             {previewItems.map((item) => (
-              <div key={item.id} className="favorite-books-module__preview-item">
-                <div className={`favorite-books-module__preview-frame ${mediaOrientation === "landscape" ? "favorite-books-module__preview-frame--landscape" : ""}`}>
-                  {item.cover?.src ? (
-                    <img
-                      src={item.cover.src}
-                      srcSet={item.cover.srcSet}
-                      sizes={previewSizes}
-                      alt={item.cover.alt || item.title}
-                      loading="lazy"
-                      decoding="async"
-                      fetchPriority="low"
-                    />
-                  ) : (
-                    <div className="book-card__fallback">{item.title}</div>
-                  )}
-                  <span className="favorite-books-module__preview-rank">#{item.rank}</span>
-                </div>
+              <div key={item.id} className={`favorite-books-module__preview-frame ${isLandscape ? "favorite-books-module__preview-frame--landscape" : ""}`}>
+                {item.cover?.src ? (
+                  <img
+                    src={item.cover.src}
+                    srcSet={item.cover.srcSet}
+                    sizes={previewSizes}
+                    alt={item.cover.alt || item.title}
+                    loading="lazy"
+                    decoding="async"
+                    fetchPriority="low"
+                  />
+                ) : (
+                  <div className="book-card__fallback">{item.title}</div>
+                )}
+                <span className="favorite-books-module__preview-rank">#{item.rank}</span>
               </div>
             ))}
           </div>
         </div>
-      </button>
-
-      <div className="favorite-books-module__content">
-        <div className="favorite-books-module__inner">
+        <div className="favorite-books-module__view" hidden={!isOpen}>
           <div className={`books-grid books-grid--favorite ${mediaOrientation === "landscape" ? "books-grid--landscape" : ""}`}>
             {items.map((item) => (
               <MediaCard
@@ -671,7 +723,7 @@ function HomePage({ copy, heatmapProps }) {
   );
 }
 
-function ProjectsPage({ copy, projects }) {
+function ProjectsPage({ copy, projects, language }) {
   return (
     <main className="site-main">
       <section className="page-intro page-intro--curved">
@@ -679,7 +731,12 @@ function ProjectsPage({ copy, projects }) {
       </section>
 
       <div className="project-grid project-grid--full">
-        {projects.map((project) => <ProjectCard key={project.id} project={project} copy={copy} />)}
+        {projects.map((project) => (
+          <Fragment key={project.id}>
+            <ProjectCard project={project} copy={copy} />
+            {project.id === "chess-anki-maker" && <PortfolioSnapshot language={language} />}
+          </Fragment>
+        ))}
       </div>
     </main>
   );
@@ -1314,7 +1371,7 @@ export default function App() {
     />
   );
 
-  if (page === "projects") pageView = <ProjectsPage copy={copy} projects={localizedProjects} />;
+  if (page === "projects") pageView = <ProjectsPage copy={copy} projects={localizedProjects} language={language} />;
   if (page === "experience") pageView = <ExperiencePage copy={copy} experience={localizedExperience} />;
   if (page === "whoami") pageView = <WhoAmIPage copy={copy} whoAmI={localizedWhoAmI} />;
   if (["service", "case-study", "profile", "privacy"].includes(page)) {

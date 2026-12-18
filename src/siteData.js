@@ -62,7 +62,7 @@ export const translations = {
     },
     aboutTitle: "General information",
     aboutBlurb:
-      "Pentalingual developer based in Mallorca, Spain, focused on geopolitics, finance, and mathematics. I build practical tools in Python, JavaScript, C, and C++, am in the process of publishing an independent research paper, and compete as a national-level athlete. In my free time, I mostly learn about art, watch the news, and play sports.",
+      "Pentalingual developer based in Mallorca, Spain, focused on geopolitics, finance, and mathematics. I build practical tools in Python, JavaScript, C, and C++ and compete as a national-level athlete. I'm publishing two independent research papers, one in mathematics and one in finance. In my free time, I mostly learn about art, watch the news, and play sports.",
     languagesTitle: "Languages",
     languagesList: [
       "Hungarian (native)",
@@ -116,7 +116,7 @@ export const translations = {
     },
     aboutTitle: "Quien soy",
     aboutBlurb:
-      "Desarrollador pentalingue basado en Mallorca, Espana, centrado en geopolitica, finanzas y matematicas. Construyo interfaces en React y herramientas practicas en Python, JavaScript, C y C++, he escrito varios papers independientes, estudio finanzas corporativas y probabilidad, y compito como atleta de nivel nacional.",
+      "Soy desarrollador, hablo cinco idiomas y vivo en Mallorca, España. Me centro en la geopolítica, las finanzas y las matemáticas. Creo herramientas prácticas en Python, JavaScript, C y C++, y compito a nivel nacional como deportista. Estoy publicando dos artículos de investigación independientes, uno de matemáticas y otro de finanzas. En mi tiempo libre, suelo aprender sobre arte, ver las noticias y practicar deporte.",
     languagesTitle: "Idiomas",
     languagesList: ["Hungaro (nativo)", "Ingles (fluido)", "Espanol (fluido)", "Frances (fluido)", "Catalan (aprendiendo)"],
     stackTitle: "Que uso",
@@ -164,7 +164,7 @@ export const translations = {
     },
     aboutTitle: "Qui je suis",
     aboutBlurb:
-      "Developpeur pentalingue base a Majorque, en Espagne, centre sur la geopolitique, la finance et les mathematiques. Je construis des interfaces React et des outils pratiques en Python, JavaScript, C et C++, j'ai redige plusieurs articles independants, j'etudie la finance d'entreprise et les probabilites, et je compete comme athlete de niveau national.",
+      "Je suis développeur, je parle cinq langues et je vis à Majorque, en Espagne. Je m’intéresse à la géopolitique, à la finance et aux mathématiques. Je développe des outils pratiques en Python, JavaScript, C et C++, et je participe à des compétitions sportives de niveau national. Je suis en train de publier deux articles de recherche indépendants, l’un en mathématiques et l’autre en finance. Pendant mon temps libre, je me renseigne surtout sur l’art, je regarde les actualités et je fais du sport.",
     languagesTitle: "Langues",
     languagesList: ["Hongrois (natif)", "Anglais (courant)", "Espagnol (courant)", "Francais (courant)", "Catalan (en apprentissage)"],
     stackTitle: "Ce que j'utilise",
@@ -212,7 +212,7 @@ export const translations = {
     },
     aboutTitle: "Wer ich bin",
     aboutBlurb:
-      "Funfsprachiger Entwickler auf Mallorca, Spanien, mit Fokus auf Geopolitik, Finanzen und Mathematik. Ich baue React-Oberflachen und praktische Tools in Python, JavaScript, C und C++, habe mehrere unabhangige Papers verfasst, studiere Corporate Finance und Wahrscheinlichkeit, und trete als Athlet auf nationalem Niveau an.",
+      "Ich bin Entwickler, spreche fünf Sprachen und lebe auf Mallorca, Spanien. Meine Schwerpunkte sind Geopolitik, Finanzen und Mathematik. Ich entwickle praktische Werkzeuge in Python, JavaScript, C und C++ und nehme als Sportler an Wettkämpfen auf nationaler Ebene teil. Ich bin dabei, zwei unabhängige Forschungsarbeiten zu veröffentlichen, eine in Mathematik und eine im Finanzwesen. In meiner Freizeit beschäftige ich mich vor allem mit Kunst, schaue Nachrichten und treibe Sport.",
     languagesTitle: "Sprachen",
     languagesList: ["Ungarisch (Muttersprache)", "Englisch (fliessend)", "Spanisch (fliessend)", "Franzosisch (fliessend)", "Katalanisch (lernend)"],
     stackTitle: "Was ich nutze",
@@ -260,7 +260,7 @@ export const translations = {
     },
     aboutTitle: "Ki vagyok",
     aboutBlurb:
-      "Ot nyelven beszelo fejleszto vagyok Mallorcan, Spanyolorszagban, geopolitikai, penzugyi es matematikai fokusszal. React feluleteket es gyakorlati eszkozoket epitek Pythonban, JavaScriptben, C-ben es C++-ban, tobb fuggetlen tanulmanyt irtam, vallalati penzugyet es valoszinusegszamitast tanulok, es orszagos szintu sportolokent versenyzek.",
+      "Öt nyelven beszélő fejlesztő vagyok, és a spanyolországi Mallorcán élek. Elsősorban a geopolitika, a pénzügyek és a matematika érdekel. Gyakorlati eszközöket fejlesztek Pythonban, JavaScriptben, C-ben és C++-ban, és országos szinten versenyzem sportolóként. Jelenleg két független kutatási tanulmányt publikálok, az egyiket matematikai, a másikat pénzügyi témában. Szabadidőmben főleg művészetről tanulok, híreket nézek és sportolok.",
     languagesTitle: "Nyelvek",
     languagesList: ["Magyar (anyanyelv)", "Angol (folyekony)", "Spanyol (folyekony)", "Francia (folyekony)", "Katalan (tanulas alatt)"],
     stackTitle: "Amit hasznalok",
