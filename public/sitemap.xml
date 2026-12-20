@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://marton.top/</loc></url>
-  <url><loc>https://marton.top/es/</loc></url>
-  <url><loc>https://marton.top/fr/</loc></url>
-  <url><loc>https://marton.top/de/</loc></url>
-  <url><loc>https://marton.top/hu/</loc></url>
-  <url><loc>https://marton.top/projects/</loc></url>
-  <url><loc>https://marton.top/es/projects/</loc></url>
-  <url><loc>https://marton.top/fr/projects/</loc></url>
-  <url><loc>https://marton.top/de/projects/</loc></url>
-  <url><loc>https://marton.top/hu/projects/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url><loc>https://marton.top/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://marton.top/es/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://marton.top/fr/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://marton.top/de/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://marton.top/hu/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://marton.top/projects/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://marton.top/es/projects/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://marton.top/fr/projects/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://marton.top/de/projects/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://marton.top/hu/projects/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://marton.top/experience/</loc></url>
   <url><loc>https://marton.top/es/experience/</loc></url>
   <url><loc>https://marton.top/fr/experience/</loc></url>
@@ -23,18 +23,27 @@
   <url><loc>https://marton.top/about/marton-vegh/</loc></url>
   <url><loc>https://marton.top/privacy/</loc></url>
   <url><loc>https://marton.top/services/frontend-react-development/</loc></url>
-  <url><loc>https://marton.top/services/python-automation-analysis/</loc></url>
+  <url><loc>https://marton.top/services/python-automation-analysis/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://marton.top/services/education-software-tools/</loc></url>
   <url><loc>https://marton.top/projects/dartvision/</loc></url>
   <url><loc>https://marton.top/es/projects/dartvision/</loc></url>
   <url><loc>https://marton.top/fr/projects/dartvision/</loc></url>
   <url><loc>https://marton.top/de/projects/dartvision/</loc></url>
   <url><loc>https://marton.top/hu/projects/dartvision/</loc></url>
-  <url><loc>https://marton.top/projects/ti-nspire-keyboard-remap/</loc></url>
-  <url><loc>https://marton.top/es/projects/ti-nspire-keyboard-remap/</loc></url>
-  <url><loc>https://marton.top/fr/projects/ti-nspire-keyboard-remap/</loc></url>
-  <url><loc>https://marton.top/de/projects/ti-nspire-keyboard-remap/</loc></url>
-  <url><loc>https://marton.top/hu/projects/ti-nspire-keyboard-remap/</loc></url>
+  <url><loc>https://marton.top/projects/ti-nspire-keyboard-remap/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://marton.top/es/projects/ti-nspire-keyboard-remap/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://marton.top/fr/projects/ti-nspire-keyboard-remap/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://marton.top/de/projects/ti-nspire-keyboard-remap/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://marton.top/hu/projects/ti-nspire-keyboard-remap/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://marton.top/projects/ti-nspire-keyboard-remap/demo/</loc><lastmod>2026-12-02</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://marton.top/projects/responsive/ti-nspire-keyboard-demo.webp</video:thumbnail_loc>
+      <video:title>TI-Nspire CX II QWERTY typing demo</video:title>
+      <video:description>Watch a short TI-Nspire CX II CAS emulator demo showing a QWERTY-style remap of the calculator&#39;s alphabet keys.</video:description>
+      <video:content_loc>https://marton.top/projects/responsive/ti-nspire-keyboard-demo.mp4</video:content_loc>
+      <video:publication_date>2026-11-27</video:publication_date>
+    </video:video>
+  </url>
   <url><loc>https://marton.top/projects/macro-recorder-plus/</loc></url>
   <url><loc>https://marton.top/es/projects/macro-recorder-plus/</loc></url>
   <url><loc>https://marton.top/fr/projects/macro-recorder-plus/</loc></url>

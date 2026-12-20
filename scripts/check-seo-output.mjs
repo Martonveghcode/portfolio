@@ -110,6 +110,22 @@ function checkRouteContent(file, content, route) {
       failures.push(`${file} is missing case-study section ${title}`);
     }
   }
+  if (route.video) {
+    const video = content.match(/<h1>[^<]+<\/h1>\s*<video\b[\s\S]*?<\/video>/i)?.[0] ?? "";
+    if (!video.includes(`src="${route.video.src}"`) || !video.includes(`poster="${route.image}"`) || !video.includes("controls")) {
+      failures.push(`${file} must render the watch-page player immediately after its heading`);
+    }
+    const schemaText = content.match(/<script id="route-structured-data"[^>]*>([\s\S]+?)<\/script>/)?.[1];
+    const schema = JSON.parse(schemaText ?? "[]").find((item) => item.mainEntity?.["@type"] === "VideoObject")?.mainEntity;
+    if (schema?.contentUrl !== new URL(route.video.src, siteUrl).href || schema?.thumbnailUrl !== new URL(route.image, siteUrl).href) {
+      failures.push(`${file} must identify the watch-page video and thumbnail in structured data`);
+    }
+  } else if (/<video\b/i.test(content)) {
+    failures.push(`${file} must link to the watch page for video playback`);
+  }
+  for (const { demoPath } of route.media ?? []) {
+    if (demoPath && !anchors.includes(demoPath)) failures.push(`${file} is missing the watch-page link to ${demoPath}`);
+  }
   return anchors;
 }
 
@@ -186,6 +202,14 @@ for (const sitemapPath of ["public/sitemap.xml", "dist/sitemap.xml"]) {
     const url = getAbsoluteUrl(siteUrl, route.path);
     if (locations.filter((location) => location === url).length !== 1) {
       failures.push(`${sitemapPath} must list ${url} exactly once`);
+    }
+    if (route.video) {
+      const entry = sitemap.split("</url>").find((item) => item.includes(`<loc>${url}</loc>`)) ?? "";
+      for (const [tag, asset] of [["content_loc", route.video.src], ["thumbnail_loc", route.image]]) {
+        if (!entry.includes(`<video:${tag}>${new URL(asset, siteUrl).href}</video:${tag}>`) || !(await fileExists(join("dist", asset)))) {
+          failures.push(`${sitemapPath} must reference a built video asset at ${asset} for ${url}`);
+        }
+      }
     }
   }
 }

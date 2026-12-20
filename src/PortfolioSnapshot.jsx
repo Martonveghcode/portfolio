@@ -1,4 +1,4 @@
-const snapshotTimestamp = "2026-12-18T15:30:00+01:00";
+const snapshotTimestamp = "2026-12-18T16:30:00+01:00";
 
 const portfolios = [
   {
@@ -28,11 +28,11 @@ const tradeLabels = {
 };
 
 const labels = {
-  en: { title: "Trading portfolios (paper)", portfolio: "Portfolio", updated: "Updated", time: "3:30 p.m.", localTime: "Mallorca time", accountValue: "Account value", dailyChange: "Today's change", annualReturn: "Annual return", cash: "Cash" },
-  es: { title: "Carteras de trading (simulación)", portfolio: "Cartera", updated: "Actualizado a las", time: "15:30", localTime: "hora de Mallorca", accountValue: "Valor de la cuenta", dailyChange: "Variación de hoy", annualReturn: "Rentabilidad anual", cash: "Efectivo" },
-  fr: { title: "Portefeuilles de trading (simulation)", portfolio: "Portefeuille", updated: "Mis à jour à", time: "15 h 30", localTime: "heure de Majorque", accountValue: "Valeur du compte", dailyChange: "Variation du jour", annualReturn: "Rendement annuel", cash: "Liquidités" },
-  de: { title: "Handelsportfolios (simulierter Handel)", portfolio: "Portfolio", updated: "Aktualisiert um", time: "15:30", localTime: "Ortszeit Mallorca", accountValue: "Kontowert", dailyChange: "Tagesänderung", annualReturn: "Jahresrendite", cash: "Barbestand" },
-  hu: { title: "Kereskedési portfóliók (szimuláció)", portfolio: "Portfólió", updated: "Frissítve", time: "15:30", localTime: "mallorcai idő szerint", accountValue: "Számlaérték", dailyChange: "Mai változás", annualReturn: "Éves hozam", cash: "Készpénz" },
+  en: { title: "Trading portfolios (paper)", portfolio: "Portfolio", updated: "Updated", time: "4:30 p.m.", localTime: "Mallorca time", accountValue: "Account value", dailyChange: "Today's change", annualReturn: "Annual return", cash: "Cash" },
+  es: { title: "Carteras de trading (simulación)", portfolio: "Cartera", updated: "Actualizado a las", time: "16:30", localTime: "hora de Mallorca", accountValue: "Valor de la cuenta", dailyChange: "Variación de hoy", annualReturn: "Rentabilidad anual", cash: "Efectivo" },
+  fr: { title: "Portefeuilles de trading (simulation)", portfolio: "Portefeuille", updated: "Mis à jour à", time: "16 h 30", localTime: "heure de Majorque", accountValue: "Valeur du compte", dailyChange: "Variation du jour", annualReturn: "Rendement annuel", cash: "Liquidités" },
+  de: { title: "Handelsportfolios (simulierter Handel)", portfolio: "Portfolio", updated: "Aktualisiert um", time: "16:30", localTime: "Ortszeit Mallorca", accountValue: "Kontowert", dailyChange: "Tagesänderung", annualReturn: "Jahresrendite", cash: "Barbestand" },
+  hu: { title: "Kereskedési portfóliók (szimuláció)", portfolio: "Portfólió", updated: "Frissítve", time: "16:30", localTime: "mallorcai idő szerint", accountValue: "Számlaérték", dailyChange: "Mai változás", annualReturn: "Éves hozam", cash: "Készpénz" },
 };
 
 function TradeBreakdown({ executions, language }) {

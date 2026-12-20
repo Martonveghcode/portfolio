@@ -1,0 +1,141 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "contactSubmissions": {
+      "$submissionId": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['name', 'email', 'message', 'language', 'page', 'referrer', 'submittedAtClient', 'timezone', 'url', 'createdAt'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length <= 512"
+        },
+        "email": {
+          ".validate": "newData.isString() && newData.val().length <= 512 && newData.val().matches(/^[A-Za-z0-9.!#$%&'*+\\/=?^_`{|}~-]+@[A-Za-z0-9.-]+$/)"
+        },
+        "message": {
+          ".validate": "newData.isString() && newData.val().length <= 20000"
+        },
+        "language": {
+          ".validate": "newData.isString() && newData.val().length <= 256"
+        },
+        "page": {
+          ".validate": "newData.isString() && newData.val().length <= 1024"
+        },
+        "referrer": {
+          ".validate": "newData.isString() && newData.val().length <= 32768"
+        },
+        "submittedAtClient": {
+          ".validate": "newData.isString() && newData.val().length <= 64"
+        },
+        "timezone": {
+          ".validate": "newData.isString() && newData.val().length <= 256"
+        },
+        "url": {
+          ".validate": "newData.isString() && newData.val().length <= 32768"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "cookieConsents": {
+      "$consentId": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['consent', 'browserLanguage', 'cookieEnabled', 'language', 'page', 'referrer', 'screen', 'submittedAtClient', 'timezone', 'url', 'userAgent', 'viewport', 'createdAt'])",
+        "consent": {
+          ".validate": "newData.val() === 'accepted' || newData.val() === 'declined'"
+        },
+        "browserLanguage": {
+          ".validate": "newData.isString() && newData.val().length <= 256"
+        },
+        "cookieEnabled": {
+          ".validate": "newData.isBoolean()"
+        },
+        "language": {
+          ".validate": "newData.isString() && newData.val().length <= 256"
+        },
+        "page": {
+          ".validate": "newData.isString() && newData.val().length <= 1024"
+        },
+        "referrer": {
+          ".validate": "newData.isString() && newData.val().length <= 32768"
+        },
+        "screen": {
+          ".validate": "newData.isString() && newData.val().length <= 64"
+        },
+        "submittedAtClient": {
+          ".validate": "newData.isString() && newData.val().length <= 64"
+        },
+        "timezone": {
+          ".validate": "newData.isString() && newData.val().length <= 256"
+        },
+        "url": {
+          ".validate": "newData.isString() && newData.val().length <= 32768"
+        },
+        "userAgent": {
+          ".validate": "newData.isString() && newData.val().length <= 8192"
+        },
+        "viewport": {
+          ".validate": "newData.isString() && newData.val().length <= 64"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "marvela2CookieConsents": {
+      "$consentId": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['consent', 'browserLanguage', 'cookieEnabled', 'language', 'page', 'referrer', 'screen', 'submittedAtClient', 'timezone', 'url', 'userAgent', 'viewport', 'createdAt'])",
+        "consent": {
+          ".validate": "newData.val() === 'accepted' || newData.val() === 'declined'"
+        },
+        "browserLanguage": {
+          ".validate": "newData.isString() && newData.val().length <= 256"
+        },
+        "cookieEnabled": {
+          ".validate": "newData.isBoolean()"
+        },
+        "language": {
+          ".validate": "newData.isString() && newData.val().length <= 256"
+        },
+        "page": {
+          ".validate": "newData.isString() && newData.val().length <= 1024"
+        },
+        "referrer": {
+          ".validate": "newData.isString() && newData.val().length <= 32768"
+        },
+        "screen": {
+          ".validate": "newData.isString() && newData.val().length <= 64"
+        },
+        "submittedAtClient": {
+          ".validate": "newData.isString() && newData.val().length <= 64"
+        },
+        "timezone": {
+          ".validate": "newData.isString() && newData.val().length <= 256"
+        },
+        "url": {
+          ".validate": "newData.isString() && newData.val().length <= 32768"
+        },
+        "userAgent": {
+          ".validate": "newData.isString() && newData.val().length <= 8192"
+        },
+        "viewport": {
+          ".validate": "newData.isString() && newData.val().length <= 64"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}

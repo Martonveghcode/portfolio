@@ -12,6 +12,7 @@ const RESPONSIVE_WIDTHS = {
 
 export const KEYBOARD_DEMO_POSTER = "/projects/responsive/ti-nspire-keyboard-demo.webp";
 export const KEYBOARD_DEMO_VIDEO = "/projects/responsive/ti-nspire-keyboard-demo.mp4";
+export const KEYBOARD_DEMO_PATH = "/projects/ti-nspire-keyboard-remap/demo/";
 
 export const GALLERY_IMAGE_SIZES = "(max-width: 760px) calc(100vw - 32px), (max-width: 1140px) calc(100vw - 48px), 1080px";
 export const PROJECT_CARD_IMAGE_SIZES = "(max-width: 760px) calc(100vw - 32px), (max-width: 1248px) 50vw, 600px";

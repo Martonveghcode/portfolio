@@ -1,7 +1,7 @@
 // Data hub for projects and experience with per-language fields.
 // Add/edit items here: each entry has translations for en, es, fr, de, hu.
 
-import { KEYBOARD_DEMO_POSTER, KEYBOARD_DEMO_VIDEO } from "./projectMedia.js";
+import { KEYBOARD_DEMO_PATH, KEYBOARD_DEMO_POSTER } from "./projectMedia.js";
 
 export const PROJECTS_CONTENT = [
   {
@@ -52,7 +52,7 @@ export const PROJECTS_CONTENT = [
     },
     image: {
       src: KEYBOARD_DEMO_POSTER,
-      videoSrc: KEYBOARD_DEMO_VIDEO,
+      demoPath: KEYBOARD_DEMO_PATH,
       alt: "TI Nspire CX II keyboard remap demo",
       width: 892,
       height: 652,
@@ -101,7 +101,7 @@ export const PROJECTS_CONTENT = [
       en: {
         title: "Macro Recorder +",
         summary:
-          "A Windows desktop app for recording keyboard and mouse input, editing each action, and exporting the finished workflow as a Python script or executable.",
+          "A Windows desktop app for recording keyboard and mouse input, editing each action, and exporting the finished workflow as a Python script or executable. It handles complex sequences and records input at native speed.",
       },
       es: {
         title: "Macro Recorder +",
@@ -148,7 +148,7 @@ export const PROJECTS_CONTENT = [
       en: {
         title: "Marvella Design",
         summary:
-          "My first startup idea: a multilingual web-design service with clear one-time packages, a client portal, and a responsive customer journey.",
+          "My startup idea is a multilingual web design service with clearly priced one-time packages, optional paid add-ons, and monthly plans. Pricing is roughly 50–70% below the industry standard.",
       },
       es: {
         title: "Marvella Design",
@@ -188,7 +188,7 @@ export const PROJECTS_CONTENT = [
       en: {
         title: "Homework Calendar",
         summary:
-          "A student calendar built around recurring lessons, with a focused flow for turning classes, tests, and homework into Google Calendar events.",
+          "One of my first projects, this tool helped me add homework to my calendar. I now use AI agents to create homework and test entries automatically.",
       },
       es: {
         title: "Homework Calendar",
@@ -228,7 +228,7 @@ export const PROJECTS_CONTENT = [
       en: {
         title: "Handwriting generation pipeline",
         summary:
-          "A modernized Ubuntu 24.04/Python toolchain for faster handwriting synthesis, training-data preparation, and printable PDF export.",
+          "A full rewrite of MTYH for Windows, with added features that make it easier to create PDFs in bulk. The pipeline converts text into the user’s handwriting and lays it out neatly in a PDF.",
       },
       es: {
         title: "Handwriting generation pipeline",
@@ -274,7 +274,7 @@ export const PROJECTS_CONTENT = [
       en: {
         title: "Chess Anki Maker",
         summary:
-          "A local editor for building normal or interactive chess cards, recording move sequences, and exporting ready-to-import Anki decks.",
+          "A local tool for building interactive chess decks in Anki. Play through move sequences and solve puzzles directly on the cards. It’s great for learning openings and practicing engine-recommended lines.",
       },
       es: {
         title: "Chess Anki Maker",
@@ -314,7 +314,7 @@ export const PROJECTS_CONTENT = [
       en: {
         title: "Habitro",
         summary:
-          "A daily practice system that uses SQLite history to keep mistakes, previous attempts, and subject-specific exercises in one repeatable learning workflow.",
+          "A daily practice system I use to study Catalan vocabulary and syntax and memorise other material through repetition.",
       },
       es: {
         title: "Habitro",

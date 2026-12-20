@@ -324,10 +324,6 @@ function SiteNav({ page, onNavigate, onOpenContactPanel, language, languageLinks
   return (
     <header className="site-nav">
       <div className="site-nav__inner">
-        <div className="brand">
-          <span className="brand__name">{PROFILE.name}</span>
-          <span className="brand__meta">{PROFILE.location}</span>
-        </div>
 
         <PrimaryNavigation
           page={page}
@@ -371,7 +367,8 @@ function SectionHeader({ eyebrow, title, action }) {
   );
 }
 
-function ProjectDemo({ media }) {
+function VideoWatchPage({ route, copy }) {
+  const { heading, paragraphs, links } = getRouteSeoContent(route);
   const videoRef = useRef(null);
 
   useEffect(() => {
@@ -390,20 +387,29 @@ function ProjectDemo({ media }) {
   }, []);
 
   return (
-    <video
-      ref={videoRef}
-      controls
-      loop
-      muted
-      playsInline
-      preload="none"
-      poster={media.src}
-      width={media.width}
-      height={media.height}
-      aria-label={media.alt}
-    >
-      <source src={media.videoSrc} type="video/mp4" />
-    </video>
+    <main className="site-main route-page watch-page">
+      <header className="page-intro watch-page__intro">
+        <h1>{heading}</h1>
+      </header>
+      <video
+        ref={videoRef}
+        controls
+        loop
+        muted
+        playsInline
+        preload="metadata"
+        poster={route.image}
+        width={route.video.width}
+        height={route.video.height}
+        aria-label={heading}
+      >
+        <source src={route.video.src} type="video/mp4" />
+      </video>
+      <div className="route-page__copy">
+        {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      </div>
+      <RelatedRouteLinks links={links} heading={copy.ui.relatedPages} />
+    </main>
   );
 }
 
@@ -412,9 +418,7 @@ function ProjectCard({ project, copy, compact = false }) {
   return (
     <article className={`project-card ${compact ? "project-card--compact" : ""}`}>
       <div className={`project-media ${project.image?.src ? "" : "project-media--empty"} ${project.image?.fit === "contain" ? "project-media--contain" : ""}`}>
-        {project.image.videoSrc ? (
-          <ProjectDemo media={project.image} />
-        ) : project.image.src ? (
+        {project.image.src ? (
           <img
             src={image.src}
             srcSet={image.srcSet}
@@ -442,9 +446,12 @@ function ProjectCard({ project, copy, compact = false }) {
 
         <div className="card-actions">
           {project.caseStudyPath ? (
-            <a className="inline-link" href={project.caseStudyPath} aria-label={`${copy.caseStudy.label}: ${project.title}`}>
-              {copy.caseStudy.label}
+            <a className="inline-link" href={project.caseStudyPath} aria-label={`${copy.caseStudy.label === "Case study" ? "Info" : copy.caseStudy.label}: ${project.title}`}>
+              {copy.caseStudy.label === "Case study" ? "Info" : copy.caseStudy.label}
             </a>
+          ) : null}
+          {project.image.demoPath ? (
+            <a className="inline-link" href={project.image.demoPath} hrefLang="en">{copy.ui.watchDemo}</a>
           ) : null}
           {project.links.live ? (
             <a className="inline-link" href={project.links.live} target="_blank" rel="noreferrer">
@@ -706,6 +713,10 @@ function HomePage({ copy, heatmapProps }) {
           <p className="hero-description">{copy.aboutBlurb}</p>
         </div>
 
+        <div className="hero-photo">
+          <img src="/hero-mountain.webp" width="1200" height="1600" alt="Hiker beside prayer flags in front of snow-covered mountains" />
+        </div>
+
         <div className="hero-rail">
           <article className="surface-card heatmap-card">
             <ContributionHeatmap
@@ -726,9 +737,7 @@ function HomePage({ copy, heatmapProps }) {
 function ProjectsPage({ copy, projects, language }) {
   return (
     <main className="site-main">
-      <section className="page-intro page-intro--curved">
-        <h1>{copy.projectsTitle}</h1>
-      </section>
+      <h1 className="sr-only">{copy.projectsTitle}</h1>
 
       <div className="project-grid project-grid--full">
         {projects.map((project) => (
@@ -882,7 +891,7 @@ function RelatedRouteLinks({ links, heading }) {
   );
 }
 
-function CaseStudyGallery({ items, heading, screenshotsLabel }) {
+function CaseStudyGallery({ items, heading, screenshotsLabel, watchDemoLabel }) {
   if (!items?.length) return null;
 
   return (
@@ -900,23 +909,26 @@ function CaseStudyGallery({ items, heading, screenshotsLabel }) {
         return (
           <figure className="case-study-gallery__item" key={item.src}>
             <div className="case-study-gallery__frame">
-              {item.videoSrc ? (
-                <ProjectDemo media={item} />
-              ) : (
-                <img
-                  src={image.src}
-                  srcSet={image.srcSet}
-                  sizes={image.srcSet ? sizes : undefined}
-                  alt={item.alt}
-                  width={item.width}
-                  height={item.height}
-                  loading={isLead ? "eager" : "lazy"}
-                  decoding="async"
-                  fetchPriority={isLead ? "high" : "low"}
-                />
-              )}
+              <img
+                src={image.src}
+                srcSet={image.srcSet}
+                sizes={image.srcSet ? sizes : undefined}
+                alt={item.alt}
+                width={item.width}
+                height={item.height}
+                loading={isLead ? "eager" : "lazy"}
+                decoding="async"
+                fetchPriority={isLead ? "high" : "low"}
+              />
             </div>
-            {item.caption ? <figcaption>{item.caption}</figcaption> : null}
+            {item.caption || item.demoPath ? (
+              <figcaption>
+                {item.caption}
+                {item.demoPath ? (
+                  <a className="inline-link case-study-gallery__demo" href={item.demoPath} hrefLang="en">{watchDemoLabel}</a>
+                ) : null}
+              </figcaption>
+            ) : null}
           </figure>
         );
       })}
@@ -936,7 +948,6 @@ function CaseStudyPage({ route, copy, content, caseStudy }) {
   return (
     <main className="site-main route-page case-study-page">
       <section className="page-intro route-page__intro case-study-page__intro">
-        {!route.hideCaseStudyEyebrows ? <p className="eyebrow">{copy.caseStudy.label}</p> : null}
         <h1>{content.heading}</h1>
         <p>{content.description ?? route.description}</p>
         {route.live || route.repo ? (
@@ -960,7 +971,12 @@ function CaseStudyPage({ route, copy, content, caseStudy }) {
         ) : null}
       </section>
 
-      <CaseStudyGallery items={media} heading={content.heading} screenshotsLabel={copy.caseStudy.screenshots} />
+      <CaseStudyGallery
+        items={media}
+        heading={content.heading}
+        screenshotsLabel={copy.caseStudy.screenshots}
+        watchDemoLabel={copy.ui.watchDemo}
+      />
 
       <div className="case-study-layout">
         <article className="surface-card case-study-story">
@@ -1374,6 +1390,7 @@ export default function App() {
   if (page === "projects") pageView = <ProjectsPage copy={copy} projects={localizedProjects} language={language} />;
   if (page === "experience") pageView = <ExperiencePage copy={copy} experience={localizedExperience} />;
   if (page === "whoami") pageView = <WhoAmIPage copy={copy} whoAmI={localizedWhoAmI} />;
+  if (page === "video") pageView = <VideoWatchPage route={route} copy={copy} />;
   if (["service", "case-study", "profile", "privacy"].includes(page)) {
     pageView = <RouteDetailPage route={route} copy={copy} projects={localizedProjects} language={language} />;
   }
@@ -1382,7 +1399,7 @@ export default function App() {
     <div className="page-shell">
       <AppBackground paused={backgroundAnimationsPaused} />
       <SiteNav
-        page={route.id === "service-frontend" ? "projects" : page}
+        page={route.id === "service-frontend" || page === "video" ? "projects" : page}
         onNavigate={handlePrimaryPageNavigate}
         onOpenContactPanel={() => setContactPanelOpenSignal((current) => current + 1)}
         language={language}

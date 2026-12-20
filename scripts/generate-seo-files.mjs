@@ -114,7 +114,7 @@ function getHtmlDocument(route) {
       .seo-prerender figure {
         margin: 24px 0;
       }
-      .seo-prerender figure img {
+      .seo-prerender figure img${route.video ? ",\n      .seo-prerender video" : ""} {
         display: block;
         max-width: 100%;
         height: auto;
@@ -169,11 +169,24 @@ async function writeRoutePages() {
 }
 
 async function writeSitemap() {
-  const urls = SEO_ROUTES.map(
-    (route) => `  <url><loc>${escapeHtml(getAbsoluteUrl(siteUrl, route.path))}</loc></url>`
-  ).join("\n");
+  const urls = SEO_ROUTES.map((route) => {
+    const loc = escapeHtml(getAbsoluteUrl(siteUrl, route.path));
+    const lastmod = route.lastModified ? `<lastmod>${route.lastModified}</lastmod>` : "";
+    if (!route.video) return `  <url><loc>${loc}</loc>${lastmod}</url>`;
 
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+    const video = getStructuredData(route, siteUrl).find((item) => item.mainEntity?.["@type"] === "VideoObject").mainEntity;
+    return `  <url><loc>${loc}</loc>${lastmod}
+    <video:video>
+      <video:thumbnail_loc>${escapeHtml(video.thumbnailUrl)}</video:thumbnail_loc>
+      <video:title>${escapeHtml(video.name)}</video:title>
+      <video:description>${escapeHtml(video.description)}</video:description>
+      <video:content_loc>${escapeHtml(video.contentUrl)}</video:content_loc>
+      <video:publication_date>${video.uploadDate}</video:publication_date>
+    </video:video>
+  </url>`;
+  }).join("\n");
+
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n${urls}\n</urlset>\n`;
 
   await writeFile(new URL("../public/sitemap.xml", import.meta.url), sitemap, "utf8");
 }

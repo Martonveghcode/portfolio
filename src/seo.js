@@ -2,7 +2,7 @@ import { EXPERIENCE_CONTENT, PROJECTS_CONTENT } from "./content.js";
 import { getLocalizedCaseStudy, getLocalizedCaseStudyIntro } from "./caseStudyTranslations.js";
 import { LANGUAGE_OPTIONS, PROFILE, STACK, translations } from "./siteData.js";
 import { WHO_AM_I_CONTENT } from "./WHO_AM_I_CONTENT.js";
-import { GALLERY_IMAGE_SIZES, KEYBOARD_DEMO_POSTER, KEYBOARD_DEMO_VIDEO, getProjectImage } from "./projectMedia.js";
+import { GALLERY_IMAGE_SIZES, KEYBOARD_DEMO_PATH, KEYBOARD_DEMO_POSTER, KEYBOARD_DEMO_VIDEO, getProjectImage } from "./projectMedia.js";
 
 export const DEFAULT_SITE_URL = "https://marton.top";
 
@@ -87,6 +87,7 @@ const ROUTE_DEFINITIONS = [
     page: "home",
     type: "website",
     title: "Marton Vegh | Software Developer Portfolio",
+    lastModified: "2026-12-02",
     description:
       "Marton Vegh is a software developer based in Mallorca. Explore projects in React, Python automation, computer vision, and quantitative analysis.",
     image: "/profile/marton-vegh-portrait.jpg",
@@ -100,11 +101,10 @@ const ROUTE_DEFINITIONS = [
       "/projects/handwriting-formatting-pipeline/",
       "/projects/chess-anki-maker/",
       "/projects/marvella-design/",
-      "/services/frontend-react-development/",
-      "/services/python-automation-analysis/",
-      "/services/education-software-tools/",
       "/projects/homework-calendar/",
-      "/about/marton-vegh/",
+      "/services/python-automation-analysis/",
+      "/services/frontend-react-development/",
+      "/services/education-software-tools/",
     ],
   },
   {
@@ -113,6 +113,7 @@ const ROUTE_DEFINITIONS = [
     page: "projects",
     type: "collection",
     title: "Software Projects & Case Studies | Marton Vegh",
+    lastModified: "2026-12-02",
     description:
       "Browse selected software projects by Marton Vegh, including React education tools, Python analysis workflows, and automation-focused experiments.",
     image: "/projects/homework-calendar-dashboard.png",
@@ -130,6 +131,7 @@ const ROUTE_DEFINITIONS = [
       "/projects/marvella-design/",
       "/projects/habitro/",
       "/projects/homework-calendar/",
+      KEYBOARD_DEMO_PATH,
     ],
   },
   {
@@ -221,14 +223,15 @@ const ROUTE_DEFINITIONS = [
     page: "service",
     type: "service",
     title: "Python Automation & Analysis Projects | Marton Vegh",
+    lastModified: "2026-12-02",
     description:
       "Python portfolio page featuring automation workflows, document pipelines, and data-focused project work by Marton Vegh.",
     image: "/projects/handwriting-before.png",
     hiddenHeading: "Python automation and analytics portfolio",
     hiddenParagraphs: [
-      "The Python work covers automation, analysis, and workflow tooling. These projects use reusable components to structure data, reduce repetitive processing, and turn technical output into information that is easier to act on.",
-      "The Handwriting generation pipeline extends an existing handwriting-generation workflow with formatting, print preparation, limited Unicode-to-ASCII support, and training-data utilities. Macro Recorder + turns recorded keyboard and mouse actions into a Python script that can be run again outside the recorder.",
-      "Together, these projects show how Python can automate document preparation and repeatable desktop workflows. Each related case-study page adds context about the constraints, process, and technical stack involved.",
+      "I use Python for workflows where the input needs cleaning or repeatable processing before the output is useful. These projects start from formatted text and recorded desktop actions.",
+      "In the handwriting pipeline, text is prepared for line generation and then assembled into printable pages. The case study shows what changed in the generated output and how the pipeline can prepare training data.",
+      "Macro Recorder + turns a desktop workflow into a Python script that can be run again outside the recorder.",
     ],
     relatedPaths: [
       "/projects/handwriting-formatting-pipeline/",
@@ -305,13 +308,14 @@ const ROUTE_DEFINITIONS = [
     page: "case-study",
     type: "case-study",
     title: "TI-Nspire CX II QWERTY Remap | Marton Vegh",
+    lastModified: "2026-12-02",
     description:
       "A C and Ndless project that gives the TI-Nspire CX II CAS a QWERTY-style alphabet layout by rewriting selected OS key events in memory.",
     image: KEYBOARD_DEMO_POSTER,
     media: [
       {
         src: KEYBOARD_DEMO_POSTER,
-        videoSrc: KEYBOARD_DEMO_VIDEO,
+        demoPath: KEYBOARD_DEMO_PATH,
         alt: "QWERTY keyboard remap typing in the TI-Nspire CX II emulator",
         width: 892,
         height: 652,
@@ -363,6 +367,28 @@ const ROUTE_DEFINITIONS = [
         },
       ],
     },
+  },
+  {
+    id: "keyboard-remap-demo",
+    path: KEYBOARD_DEMO_PATH,
+    page: "video",
+    type: "video",
+    title: "TI-Nspire CX II QWERTY Typing Demo | Marton Vegh",
+    description: "Watch a short TI-Nspire CX II CAS emulator demo showing a QWERTY-style remap of the calculator's alphabet keys.",
+    image: KEYBOARD_DEMO_POSTER,
+    hiddenHeading: "TI-Nspire CX II QWERTY typing demo",
+    hiddenParagraphs: [
+      "The clip shows letters being typed in the TI-Nspire CX II emulator with the QWERTY remap active. The Ndless hook changes the letter passed to the input field while leaving other key events alone.",
+    ],
+    video: {
+      src: KEYBOARD_DEMO_VIDEO,
+      width: 892,
+      height: 652,
+      duration: "PT4.4S",
+      uploadDate: "2026-11-27",
+    },
+    lastModified: "2026-12-02",
+    relatedPaths: ["/projects/ti-nspire-keyboard-remap/"],
   },
   {
     id: "case-study-macro-recorder",
@@ -834,13 +860,7 @@ export function getSiteUrl(explicitSiteUrl) {
 }
 
 export function getRuntimeSiteUrl() {
-  if (typeof window === "undefined") return getSiteUrl(DEFAULT_SITE_URL);
-
-  const basePath = typeof import.meta !== "undefined" && import.meta.env?.BASE_URL && import.meta.env.BASE_URL !== "/"
-    ? import.meta.env.BASE_URL.replace(/\/$/, "")
-    : "";
-
-  return `${window.location.origin}${basePath}`;
+  return getSiteUrl(import.meta.env?.VITE_SITE_URL);
 }
 
 export function getAbsoluteUrl(siteUrl, routePath) {
@@ -922,6 +942,18 @@ function buildPrimarySchema(route, siteUrl) {
       name: PROFILE.name,
       url: getAbsoluteUrl(siteUrl, "/about/marton-vegh/"),
       image: getImageUrl(siteUrl, BASE_PERSON_SCHEMA.image),
+    };
+  }
+
+  if (route.video) {
+    baseWebPage.mainEntity = {
+      "@type": "VideoObject",
+      name: route.hiddenHeading,
+      description: route.description,
+      thumbnailUrl: getImageUrl(siteUrl, route.image),
+      contentUrl: new URL(route.video.src, siteUrl).href,
+      uploadDate: route.video.uploadDate,
+      duration: route.video.duration,
     };
   }
 
@@ -1057,6 +1089,12 @@ export function renderSeoContentHtml(route) {
   const media = firstMedia
     ? `<figure><img src="${escapeHtml(image.src)}"${imageVariants} alt="${escapeHtml(firstMedia.alt)}" width="${firstMedia.width}" height="${firstMedia.height}" fetchpriority="high">${firstMedia.caption ? `<figcaption>${escapeHtml(firstMedia.caption)}</figcaption>` : ""}</figure>`
     : "";
+  const demoLink = firstMedia?.demoPath
+    ? `<p><a href="${escapeHtml(firstMedia.demoPath)}" hreflang="en">${escapeHtml(translations[route.language].ui.watchDemo)}</a></p>`
+    : "";
+  const video = route.video
+    ? `<video controls loop muted playsinline preload="metadata" poster="${escapeHtml(route.image)}" width="${route.video.width}" height="${route.video.height}" aria-label="${escapeHtml(content.heading)}"><source src="${escapeHtml(route.video.src)}" type="video/mp4"></video>`
+    : "";
   const facts = caseStudy?.facts?.length
     ? `<dl>${caseStudy.facts.map(({ label, value }) => `<dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd>`).join("")}</dl>`
     : "";
@@ -1064,7 +1102,8 @@ export function renderSeoContentHtml(route) {
     `<section><h2>${escapeHtml(title)}</h2>${paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}</section>`
   ).join("");
   const paragraphs = isCaseStudy ? [content.description ?? route.description] : content.paragraphs;
-  const relatedLabel = translations[route.language].ui.relatedPages;
+  const ui = translations[route.language].ui;
+  const relatedLabel = route.page === "home" ? ui.exploreWork : ui.relatedPages;
   const links = content.links.length
     ? `<nav aria-label="${escapeHtml(relatedLabel)}"><ul>${content.links
         .map((link) => `<li><a href="${escapeHtml(link.href)}">${escapeHtml(link.label)}</a></li>`)
@@ -1074,9 +1113,9 @@ export function renderSeoContentHtml(route) {
     ? `<p><a href="${escapeHtml(content.externalLink.href)}">${escapeHtml(content.externalLink.label)}</a></p>`
     : "";
 
-  return `<section class="seo-prerender" data-seo-route="${escapeHtml(route.id)}"><article><h1>${escapeHtml(content.heading)}</h1>${paragraphs
+  return `<section class="seo-prerender" data-seo-route="${escapeHtml(route.id)}"><article><h1>${escapeHtml(content.heading)}</h1>${video}${paragraphs
     .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
-    .join("")}${media}${sections}${facts}${externalLink}${links}</article></section>`;
+    .join("")}${media}${demoLink}${sections}${facts}${externalLink}${links}</article></section>`;
 }
 
 export function getDefaultStructuredData(siteUrl) {
