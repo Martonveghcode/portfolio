@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { localizedUi } from "./localizedUi";
 
 const HEATMAP_COLORS = {
   blue: [
@@ -12,7 +13,6 @@ const HEATMAP_COLORS = {
   red: ["#fde0e2", "#f7b0b5", "#e56d77", "#cf222e", "#a40e18"],
 };
 
-const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const CONTRIBUTION_CACHE_TTL_MS = 1000 * 60 * 30;
 const contributionCache = new Map();
 const contributionRequestCache = new Map();
@@ -251,6 +251,7 @@ function buildWeeks(entries, minDate, maxDate, startWeekday) {
 }
 
 export default function ContributionHeatmap({
+  language = "en",
   username,
   entries: providedEntries,
   heatmapColor = "blue",
@@ -265,7 +266,6 @@ export default function ContributionHeatmap({
   minColumnGap = 1,
   minDate,
   maxDate = new Date(),
-  onCellTap,
   syntheticActivity,
 }) {
   const shellRef = useRef(null);
@@ -385,16 +385,19 @@ export default function ContributionHeatmap({
   }, [availableWidth, cellSize, fitToWidth, minCellSize, minColumnGap, preferredColumnGap, weeks.length]);
 
   const total = useMemo(() => entries.reduce((sum, entry) => sum + entry.count, 0), [entries]);
-  const startLabel = useMemo(
-    () => (minDate ? minDate.toLocaleDateString("en", { month: "short", day: "numeric", year: "numeric" }) : ""),
-    [minDate]
-  );
+  const copy = localizedUi[language].heatmap;
+  const { month, date, number } = useMemo(() => ({
+    month: new Intl.DateTimeFormat(language, { month: "short" }),
+    date: new Intl.DateTimeFormat(language, { dateStyle: "medium" }),
+    number: new Intl.NumberFormat(language),
+  }), [language]);
+  const startLabel = minDate ? date.format(minDate) : "";
 
   const statusLabel =
     status === "error"
-      ? "Could not load contributions"
+      ? copy.error
       : status === "ready"
-        ? `${total} contributions since ${startLabel}`
+        ? copy.total(number.format(total), startLabel)
         : "";
 
   return (
@@ -430,7 +433,7 @@ export default function ContributionHeatmap({
                 key={`month-${index}`}
                 style={{ gridColumnStart: index + 1 }}
               >
-                {MONTH_NAMES[weekStartDate.getMonth()]}
+                {month.format(weekStartDate)}
               </span>
             ) : null;
           })}
@@ -442,39 +445,23 @@ export default function ContributionHeatmap({
           <div key={`week-${weekIndex}`} className="heatmap-week" style={{ rowGap: `${fittedSizing.columnGap}px` }}>
             {week.map((day, dayIndex) => {
               const color = day.inRange ? colorScale[Math.min(colorScale.length - 1, day.level)] : "transparent";
-              const label = `${day.count} contribution${day.count === 1 ? "" : "s"} on ${day.date.toLocaleDateString()}`;
+              const label = copy.day(day.count, date.format(day.date));
 
               const dayKey = `day-${weekIndex}-${dayIndex}`;
-              const sharedProps = {
-                className: `heatmap-day ${day.inRange ? "" : "heatmap-day--outside"}`,
-                style: {
-                  backgroundColor: day.inRange ? color : "transparent",
-                  borderColor: day.inRange && day.level > 0 ? color : "var(--heatmap-border)",
-                  color: showCellDate ? "var(--heatmap-text)" : "transparent",
-                },
-                title: label,
-              };
-
-              if (!onCellTap) {
-                return (
-                  <span key={dayKey} {...sharedProps} aria-label={label}>
-                    {showCellDate && day.inRange ? day.date.getDate() : null}
-                  </span>
-                );
-              }
-
               return (
-                <button
+                <span
                   key={dayKey}
-                  {...sharedProps}
-                  type="button"
-                  aria-label={label}
-                  onClick={() => {
-                    onCellTap(day.date, day.count);
+                  className={`heatmap-day ${day.inRange ? "" : "heatmap-day--outside"}`}
+                  style={{
+                    backgroundColor: day.inRange ? color : "transparent",
+                    borderColor: day.inRange && day.level > 0 ? color : "var(--heatmap-border)",
+                    color: showCellDate ? "var(--heatmap-text)" : "transparent",
                   }}
+                  title={day.inRange ? label : undefined}
+                  aria-hidden={!day.inRange}
                 >
                   {showCellDate && day.inRange ? day.date.getDate() : null}
-                </button>
+                </span>
               );
             })}
           </div>

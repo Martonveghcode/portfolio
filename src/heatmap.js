@@ -6,17 +6,9 @@ export const HeatmapColor = {
   red: "red"
 };
 
-export const WeekdayLabel = {
-  none: "none",
-  full: "full",
-  githubLike: "githubLike",
-};
-
 const heatmapConfig = {
   heatmapColor: HeatmapColor.blue,
   showMonthLabels: true,
-  weekdayLabel: WeekdayLabel.full,
-  splittedMonthView: false,
   showCellDate: false,
   startWeekday: 1, // DateTime.monday
   cellRadius: 0,
@@ -31,9 +23,6 @@ const heatmapConfig = {
     probability: 0.5,
     minExtra: 1,
     maxExtra: 3,
-  },
-  onCellTap: (date, value) => {
-    console.log(`Tapped: ${date.toDateString()} with ${value} contributions`);
   },
 };
 

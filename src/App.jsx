@@ -7,23 +7,13 @@ import CookieConsentBanner from "./CookieConsentBanner";
 import PortfolioSnapshot from "./PortfolioSnapshot";
 import { WHO_AM_I_CONTENT } from "./WHO_AM_I_CONTENT";
 import heatmapConfig from "./heatmap";
-import { getLocalizedCaseStudy, getLocalizedCaseStudyIntro } from "./caseStudyTranslations";
+import { getProjectOverview } from "./projectOverviews";
+import { getPrivacySections } from "./privacyCopy";
+import { localizedUi } from "./localizedUi";
 import { GALLERY_IMAGE_SIZES, PROJECT_CARD_IMAGE_SIZES, getProjectImage } from "./projectMedia";
-import { PRIMARY_PAGE_PATHS, applyRouteMetadata, getLocalizedPath, getRouteLanguageLinks, getRouteSeoContent, getRuntimeSiteUrl, normalizePath, resolveRoute } from "./seo";
+import { PRIMARY_PAGE_PATHS, getLocalizedPath, getProjectInfoPath, getRouteLanguageLinks, normalizePath, resolveRoute } from "./routes";
 import { CV_LINKS, LANGUAGE_OPTIONS, PAGES, PROFILE, translations } from "./siteData";
 
-const PROJECT_DISPLAY_ORDER = ["dartvision", "ti-nspire-cxii-custom-keyboard-remap", "handwriting-pipeline", "chess-anki-maker", "macro-recorder-plus", "marvella-design", "habitro", "calendar"];
-const PROJECT_DISPLAY_RANK = new Map(PROJECT_DISPLAY_ORDER.map((id, index) => [id, index]));
-const CASE_STUDY_PATHS = {
-  dartvision: "/projects/dartvision/",
-  "ti-nspire-cxii-custom-keyboard-remap": "/projects/ti-nspire-keyboard-remap/",
-  "chess-anki-maker": "/projects/chess-anki-maker/",
-  "macro-recorder-plus": "/projects/macro-recorder-plus/",
-  "marvella-design": "/projects/marvella-design/",
-  calendar: "/projects/homework-calendar/",
-  "handwriting-pipeline": "/projects/handwriting-formatting-pipeline/",
-  habitro: "/projects/habitro/",
-};
 const GMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PROFILE.email)}`;
 const DEFAULT_HEATMAP_RANGE_DAYS = 365;
 const INDUSTRY_CONTRIBUTIONS = [
@@ -148,24 +138,15 @@ function LanguageSwitch({ language, languageLinks, onLanguageChange, label }) {
       data-language-index={Math.max(0, activeLanguageIndex)}
     >
       <span className="language-switch__indicator" aria-hidden="true" />
-      {LANGUAGE_OPTIONS.map(({ code, label: shortLabel, name }) => {
-        const link = languageLinks.find((option) => option.code === code);
+      {languageLinks.map(({ code, label: shortLabel, name, href }) => {
         const isActive = language === code;
         const className = `language-chip ${isActive ? "language-chip--active" : ""}`;
-
-        if (!link) {
-          return (
-            <button type="button" key={code} className={className} aria-label={name} aria-pressed={isActive} onClick={() => onLanguageChange(code)}>
-              {shortLabel}
-            </button>
-          );
-        }
 
         return (
           <a
             key={code}
             className={className}
-            href={link.href}
+            href={href}
             hrefLang={code}
             lang={code}
             aria-label={name}
@@ -194,7 +175,7 @@ function MobileLanguageSelect({ language, onLanguageChange, label }) {
         onChange={(event) => onLanguageChange(event.target.value)}
       >
         {LANGUAGE_OPTIONS.map((option) => (
-          <option value={option.code} key={option.code}>
+          <option value={option.code} key={option.code} lang={option.code} aria-label={option.name}>
             {option.label}
           </option>
         ))}
@@ -268,7 +249,7 @@ function SiteNav({ page, onNavigate, onOpenContactPanel, language, languageLinks
                   aria-pressed={backgroundAnimationsPaused}
                   onClick={onToggleBackgroundAnimations}
                 >
-                  {backgroundAnimationsPaused ? "Enable animations" : "Reduce animations"}
+                  {backgroundAnimationsPaused ? localizedUi[language].resumeAnimations : localizedUi[language].reduceAnimations}
                 </button>
               </div>
             ) : null}
@@ -367,8 +348,9 @@ function SectionHeader({ eyebrow, title, action }) {
   );
 }
 
-function VideoWatchPage({ route, copy }) {
-  const { heading, paragraphs, links } = getRouteSeoContent(route);
+function VideoWatchPage({ route }) {
+  const { language, heading } = route;
+  const ui = localizedUi[language];
   const videoRef = useRef(null);
 
   useEffect(() => {
@@ -387,10 +369,7 @@ function VideoWatchPage({ route, copy }) {
   }, []);
 
   return (
-    <main className="site-main route-page watch-page">
-      <header className="page-intro watch-page__intro">
-        <h1>{heading}</h1>
-      </header>
+    <main className="site-main route-page watch-page" aria-label={heading}>
       <video
         ref={videoRef}
         controls
@@ -406,18 +385,23 @@ function VideoWatchPage({ route, copy }) {
         <source src={route.video.src} type="video/mp4" />
       </video>
       <div className="route-page__copy">
-        {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        <p>{ui.demo.text}</p>
       </div>
-      <RelatedRouteLinks links={links} heading={copy.ui.relatedPages} />
+      <div className="card-actions">
+        <a className="button button--secondary" href={getProjectInfoPath("ti-nspire-cxii-custom-keyboard-remap", language)}>{ui.backToProject}</a>
+      </div>
     </main>
   );
 }
 
-function ProjectCard({ project, copy, compact = false }) {
+function ProjectCard({ project, copy, language }) {
+  const infoLabel = localizedUi[language].info;
   const image = getProjectImage(project.image.src);
   return (
-    <article className={`project-card ${compact ? "project-card--compact" : ""}`}>
-      <div className={`project-media ${project.image?.src ? "" : "project-media--empty"} ${project.image?.fit === "contain" ? "project-media--contain" : ""}`}>
+    <article className="project-card">
+      <div
+        className={`project-media ${project.image?.src ? "" : "project-media--empty"} ${project.image?.fit === "contain" ? "project-media--contain" : ""} ${project.id === "osearch" ? "project-media--osearch" : ""}`}
+      >
         {project.image.src ? (
           <img
             src={image.src}
@@ -446,12 +430,9 @@ function ProjectCard({ project, copy, compact = false }) {
 
         <div className="card-actions">
           {project.caseStudyPath ? (
-            <a className="inline-link" href={project.caseStudyPath} aria-label={`${copy.caseStudy.label === "Case study" ? "Info" : copy.caseStudy.label}: ${project.title}`}>
-              {copy.caseStudy.label === "Case study" ? "Info" : copy.caseStudy.label}
+            <a className="inline-link" href={project.caseStudyPath} aria-label={`${infoLabel}: ${project.title}`}>
+              {infoLabel}
             </a>
-          ) : null}
-          {project.image.demoPath ? (
-            <a className="inline-link" href={project.image.demoPath} hrefLang="en">{copy.ui.watchDemo}</a>
           ) : null}
           {project.links.live ? (
             <a className="inline-link" href={project.links.live} target="_blank" rel="noreferrer">
@@ -469,9 +450,9 @@ function ProjectCard({ project, copy, compact = false }) {
   );
 }
 
-function ExperienceTimeline({ items, compact = false }) {
+function ExperienceTimeline({ items }) {
   return (
-    <div className={`timeline ${compact ? "timeline--compact" : ""}`}>
+    <div className="timeline">
       {items.map((item) => (
         <article key={item.id} className="timeline-item">
           <span className="timeline-item__period">{item.period}</span>
@@ -678,13 +659,13 @@ function AppBackground({ paused }) {
   );
 }
 
-function IndustryContributions() {
+function IndustryContributions({ title }) {
   return (
     <section className="industry-contributions" aria-labelledby="industry-contributions-title">
       <h2 id="industry-contributions-title" className="industry-contributions__title">
-        Contributor to industry leading projects for
+        {title}
       </h2>
-      <div className="industry-contributions__logo-line" aria-label="Industry leading project logos">
+      <div className="industry-contributions__logo-line">
         {INDUSTRY_CONTRIBUTIONS.map((company) => (
           <a
             className="industry-contributions__logo-link"
@@ -703,7 +684,8 @@ function IndustryContributions() {
   );
 }
 
-function HomePage({ copy, heatmapProps }) {
+function HomePage({ copy, heatmapProps, language }) {
+  const ui = localizedUi[language];
   return (
     <main className="site-main site-main--home">
       <section className="hero">
@@ -714,7 +696,7 @@ function HomePage({ copy, heatmapProps }) {
         </div>
 
         <div className="hero-photo">
-          <img src="/hero-mountain.webp" width="1200" height="1600" alt="Hiker beside prayer flags in front of snow-covered mountains" />
+          <img src="/hero-mountain.webp" width="1200" height="1600" alt={ui.mountain} />
         </div>
 
         <div className="hero-rail">
@@ -722,12 +704,13 @@ function HomePage({ copy, heatmapProps }) {
             <ContributionHeatmap
               {...heatmapProps}
               username={PROFILE.githubHandle}
+              language={language}
               cellSize={16}
               minCellSize={10}
               fitToWidth
             />
           </article>
-          <IndustryContributions />
+          <IndustryContributions title={ui.industry} />
         </div>
       </section>
     </main>
@@ -736,14 +719,12 @@ function HomePage({ copy, heatmapProps }) {
 
 function ProjectsPage({ copy, projects, language }) {
   return (
-    <main className="site-main">
-      <h1 className="sr-only">{copy.projectsTitle}</h1>
-
+    <main className="site-main" aria-label={copy.projectsTitle}>
       <div className="project-grid project-grid--full">
         {projects.map((project) => (
           <Fragment key={project.id}>
-            <ProjectCard project={project} copy={copy} />
-            {project.id === "chess-anki-maker" && <PortfolioSnapshot language={language} />}
+            <ProjectCard project={project} copy={copy} language={language} />
+            {project.id === "osearch" && <PortfolioSnapshot language={language} />}
           </Fragment>
         ))}
       </div>
@@ -753,14 +734,14 @@ function ProjectsPage({ copy, projects, language }) {
 
 function ExperiencePage({ copy, experience }) {
   return (
-    <main className="site-main site-main--reading">
-      <section className="page-intro"><h1>{copy.experienceTitle}</h1></section>
+    <main className="site-main site-main--reading" aria-label={copy.experienceTitle}>
       <ExperienceTimeline items={experience} />
     </main>
   );
 }
 
-function WhoAmIPage({ copy, whoAmI }) {
+function WhoAmIPage({ copy, whoAmI, language }) {
+  const ui = localizedUi[language];
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [showProfileImage, setShowProfileImage] = useState(true);
   const hideProfileImageTimeoutRef = useRef(null);
@@ -796,45 +777,39 @@ function WhoAmIPage({ copy, whoAmI }) {
   }
 
   return (
-    <main className="site-main">
-      <section className="page-intro"><h1>{copy.whoAmITitle}</h1></section>
+    <main className="site-main" aria-label={copy.whoAmITitle}>
       <section className={`whoami-grid ${isProfileOpen ? "whoami-grid--profile-open" : ""}`}>
-        <article className={`surface-card prose-card ${isProfileOpen ? "prose-card--profile-open" : ""}`}>
-          <div className="prose-card__body">
-            <div className="prose-card__content">
-              <SectionHeader title={copy.aboutTitle} />
-              <ProfileTextAccordion
-                title={whoAmI.bioAccordionTitle}
-                paragraphs={whoAmI.bioParagraphs}
-                quote={whoAmI.bioQuote}
-                quoteSource={whoAmI.bioQuoteSource}
-                isOpen={isProfileOpen}
-                onToggle={handleProfileToggle}
-              />
-            </div>
-            {showProfileImage ? (
-              <div className="prose-card__media-shell">
-                <div className="prose-media">
-                  <img
-                    src={PROFILE.profileImage}
-                    alt="Portrait of Marton Vegh"
-                    width="748"
-                    height="1625"
-                    loading="lazy"
-                    decoding="async"
-                    fetchPriority="low"
-                  />
-                </div>
+        <div className={`whoami-profile ${isProfileOpen ? "whoami-profile--open" : ""}`}>
+          <ProfileTextAccordion
+            title={whoAmI.bioAccordionTitle}
+            paragraphs={whoAmI.bioParagraphs}
+            quote={whoAmI.bioQuote}
+            quoteSource={whoAmI.bioQuoteSource}
+            isOpen={isProfileOpen}
+            onToggle={handleProfileToggle}
+          />
+          {showProfileImage ? (
+            <div className="whoami-profile__media">
+              <div className="prose-media">
+                <img
+                  src={PROFILE.profileImage}
+                  alt={ui.portrait}
+                  width="748"
+                  height="1625"
+                  loading="lazy"
+                  decoding="async"
+                  fetchPriority="low"
+                />
               </div>
-            ) : null}
-          </div>
-        </article>
-        <article className="surface-card achievement-card">
+            </div>
+          ) : null}
+        </div>
+        <section className="canoe-achievements">
           <SectionHeader title={copy.sportsAchievementsTitle} />
           <div className="achievement-media">
             <img
               src={PROFILE.sportsImage}
-              alt="Canoe sprint"
+              alt={ui.canoe}
               width="1200"
               height="1600"
               loading="lazy"
@@ -845,7 +820,7 @@ function WhoAmIPage({ copy, whoAmI }) {
           <ul className="achievement-list">
             {whoAmI.achievements.map((achievement) => <li key={achievement}>{achievement}</li>)}
           </ul>
-        </article>
+        </section>
       </section>
       <section className="content-section">
         <FavoriteCollectionAccordion
@@ -866,46 +841,16 @@ function WhoAmIPage({ copy, whoAmI }) {
   );
 }
 
-const ROUTE_TYPE_LABELS = {
-  service: "Portfolio focus",
-  collection: "Projects",
-  "case-study": "Case study",
-  profile: "Profile",
-  webpage: "Site information",
-};
-
-function RelatedRouteLinks({ links, heading }) {
-  if (!links.length) return null;
+function CaseStudyGallery({ items, layout, description, compact, projectLinks, demoLink }) {
+  const sizes = items.length > 1
+    ? "(max-width: 760px) calc(100vw - 32px), (max-width: 1140px) 50vw, 540px"
+    : GALLERY_IMAGE_SIZES;
 
   return (
-    <section className="route-page__related" aria-label={heading}>
-      <h2>{heading}</h2>
-      <div className="route-link-grid">
-        {links.map((link) => (
-          <a className="route-link-card" href={link.href} key={link.href}>
-            {link.label}
-          </a>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function CaseStudyGallery({ items, heading, screenshotsLabel, watchDemoLabel }) {
-  if (!items?.length) return null;
-
-  return (
-    <section
-      className={`case-study-gallery ${items.length > 1 ? "case-study-gallery--split" : "case-study-gallery--single"}`}
-      aria-label={`${heading} ${screenshotsLabel}`}
-    >
+    <div className={`case-study-gallery${compact ? " case-study-gallery--compact" : ""}`} data-layout={layout}>
       {items.map((item, index) => {
         const image = getProjectImage(item.src);
         const isLead = index === 0;
-        const sizes = items.length > 1
-          ? `(max-width: 760px) calc(100vw - 32px), (max-width: 1140px) 50vw, 540px`
-          : GALLERY_IMAGE_SIZES;
-
         return (
           <figure className="case-study-gallery__item" key={item.src}>
             <div className="case-study-gallery__frame">
@@ -921,256 +866,92 @@ function CaseStudyGallery({ items, heading, screenshotsLabel, watchDemoLabel }) 
                 fetchPriority={isLead ? "high" : "low"}
               />
             </div>
-            {item.caption || item.demoPath ? (
-              <figcaption>
-                {item.caption}
-                {item.demoPath ? (
-                  <a className="inline-link case-study-gallery__demo" href={item.demoPath} hrefLang="en">{watchDemoLabel}</a>
-                ) : null}
-              </figcaption>
-            ) : null}
+            {isLead && demoLink && <figcaption className="case-study-gallery__caption">{demoLink}</figcaption>}
           </figure>
         );
       })}
-    </section>
+      {(description || projectLinks) && (
+        <div className="case-study-description">
+          <div className="case-study-description__body">
+            {description && <p>{description}</p>}
+            {projectLinks}
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
 
-function CaseStudyPage({ route, copy, content, caseStudy }) {
-  const media = caseStudy?.media?.length
-    ? caseStudy.media
-    : route.media?.length
-      ? route.media
-      : route.image
-        ? [{ src: route.image, alt: content.heading }]
-        : [];
+
+function CaseStudyPage({ route, copy }) {
+  const { project, language, heading } = route;
+  const ui = localizedUi[language];
+  const media = route.media.map((item) => ({
+    ...item,
+    alt: item.altTranslations?.[language] ?? (language === "en" && item.alt ? item.alt : ui.projectImage(heading)),
+  }));
+  const demo = media.find((item) => item.demoPath);
+  const demoPath = demo ? getLocalizedPath(demo.demoPath, language) : null;
 
   return (
-    <main className="site-main route-page case-study-page">
-      <section className="page-intro route-page__intro case-study-page__intro">
-        <h1>{content.heading}</h1>
-        <p>{content.description ?? route.description}</p>
-        {route.live || route.repo ? (
-          <div className="card-actions case-study-page__intro-actions">
-            {route.live ? (
-              <a className="button button--primary" href={route.live} target="_blank" rel="noreferrer">
-                {copy.caseStudy.viewLiveSite}
-              </a>
-            ) : null}
-            {route.repo ? (
-              <a
-                className={`button ${route.live ? "button--secondary" : "button--primary"}`}
-                href={route.repo}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {copy.caseStudy.viewRepository}
-              </a>
-            ) : null}
-          </div>
-        ) : null}
-      </section>
-
+    <main className={`site-main route-page case-study-page${route.compact ? " case-study-page--compact" : ""}`} aria-label={heading}>
       <CaseStudyGallery
         items={media}
-        heading={content.heading}
-        screenshotsLabel={copy.caseStudy.screenshots}
-        watchDemoLabel={copy.ui.watchDemo}
-      />
-
-      <div className="case-study-layout">
-        <article className="surface-card case-study-story">
-          {caseStudy?.sections?.map((section) => (
-            <section className="case-study-story__section" key={section.title}>
-              <h2>{section.title}</h2>
-              {section.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </section>
-          ))}
-        </article>
-
-        <aside className="surface-card case-study-sidebar" aria-label={copy.caseStudy.details}>
-          {caseStudy?.facts?.length ? (
-            <dl className="case-study-facts">
-              {caseStudy.facts.map((fact) => (
-                <div key={fact.label}>
-                  <dt>{fact.label}</dt>
-                  <dd>{fact.value}</dd>
-                </div>
-              ))}
-            </dl>
-          ) : null}
-
-          {route.tech?.length ? (
-            <div className="case-study-sidebar__section">
-              {!route.hideCaseStudyEyebrows ? <p className="eyebrow">{copy.caseStudy.builtWith}</p> : null}
-              <div className="chip-list" aria-label={copy.caseStudy.technologiesUsed}>
-                {route.tech.map((tech) => (
-                  <span className="chip" key={tech}>{tech}</span>
-                ))}
-              </div>
-            </div>
-          ) : null}
-
-          {route.repo && !route.hideCaseStudyEyebrows ? (
-            <div className="case-study-repository">
-              <p className="eyebrow">{copy.caseStudy.repository}</p>
-              <p>{copy.caseStudy.repositoryDescription}</p>
-              <a className="inline-link" href={route.repo} target="_blank" rel="noreferrer">
-                {copy.links.github} <span aria-hidden="true">↗</span>
+        layout={route.id}
+        compact={route.compact}
+        description={getProjectOverview(project.id, language)}
+        projectLinks={(project.links.github || route.windowsDownload) && (
+          <div className="card-actions case-study-project-links">
+            {route.windowsDownload && (
+              <a className="button button--primary" href={route.windowsDownload}>
+                {copy.ui.downloadForWindows} ({route.windowsDownload.split(".").at(-1).toUpperCase()})
               </a>
-            </div>
-          ) : null}
-        </aside>
-      </div>
-      <RelatedRouteLinks links={content.links} heading={copy.ui.relatedPages} />
+            )}
+            {project.links.github && (
+              <a className="button button--secondary case-study-repository-link" href={project.links.github} target="_blank" rel="noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                  <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.7 10.7 0 0 1 5.62 0c2.14-1.45 3.08-1.15 3.08-1.15.62 1.55.23 2.7.12 2.98.72.79 1.15 1.79 1.15 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.11c0 .3.21.65.78.54A11.25 11.25 0 0 0 12 .75Z" />
+                </svg>
+                {copy.links.github}
+                <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+        )}
+        demoLink={demoPath && (
+          <a className="button button--secondary" href={demoPath}>{copy.ui.watchDemo}</a>
+        )}
+      />
     </main>
   );
 }
 
-function SiteFooter({ languageLinks, language, label }) {
+function SiteFooter({ language }) {
   return (
     <footer className="site-footer">
-      {languageLinks.length > 1 ? (
-        <nav className="site-footer__languages" aria-label={label}>
-          {languageLinks.map(({ code, href, name }) => (
-            <a key={code} href={href} hrefLang={code} lang={code} aria-current={language === code ? "page" : undefined}>{name}</a>
-          ))}
-        </nav>
-      ) : null}
-      <small>© 2026 MartonVegh. Some rights reserved.</small>
+      <a className="inline-link" href={getLocalizedPath("/privacy/", language)}>{localizedUi[language].cookie.link}</a>
+      <small>© 2026 Marton Vegh</small>
     </footer>
   );
 }
 
-function FrontendProjectsLandingPage({ route, copy, projects }) {
-  const content = getRouteSeoContent(route);
-  const featuredProject = projects.find((project) => project.id === "calendar");
-
+function PrivacyPage({ language }) {
+  const ui = localizedUi[language].privacy;
   return (
-    <main className="site-main route-page frontend-projects-landing">
-      <section className="frontend-projects-landing__hero">
-        <div className="page-intro frontend-projects-landing__intro">
-          <p className="eyebrow">React &amp; JavaScript</p>
-          <h1>{content.heading}</h1>
-          <p>{content.paragraphs[0]}</p>
-          <div className="card-actions frontend-projects-landing__actions">
-            <a className="button button--primary" href="/projects/">Browse all projects</a>
-            <a className="button button--secondary" href="/projects/homework-calendar/">Read the React case study</a>
-          </div>
-        </div>
-
-        {featuredProject ? (
-          <div className="frontend-projects-landing__featured">
-            <p className="eyebrow">Featured React project</p>
-            <ProjectCard project={featuredProject} copy={copy} />
-          </div>
-        ) : null}
-      </section>
-
-      <section className="surface-card frontend-projects-landing__handoff">
-        <div>
-          <h2>Multilingual interfaces and client access</h2>
-          {content.paragraphs.slice(1).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-        </div>
-        <a className="button button--primary" href="/projects/marvella-design/">Read the Marvella Design case study</a>
-      </section>
-    </main>
-  );
-}
-
-function RouteDetailPage({ route, copy, projects, language }) {
-  const content = getRouteSeoContent(route);
-  const eyebrow = ROUTE_TYPE_LABELS[route.type] ?? "Portfolio page";
-  const isCaseStudy = route.type === "case-study";
-  const isPaper = route.type === "paper";
-  const isProfile = route.type === "profile";
-  const isPrivacy = route.id === "privacy";
-  const externalLink = content.externalLink;
-
-  if (route.id === "service-frontend") {
-    return <FrontendProjectsLandingPage route={route} copy={copy} projects={projects} />;
-  }
-
-  if (isCaseStudy) {
-    return <CaseStudyPage route={route} copy={copy} content={getLocalizedCaseStudyIntro(route, language, content)} caseStudy={getLocalizedCaseStudy(route, language)} />;
-  }
-
-  return (
-    <main className="site-main route-page">
-      <section className="page-intro route-page__intro">
-        <p className="eyebrow">{eyebrow}</p>
-        <h1>{content.heading}</h1>
-        <p>{route.description}</p>
-      </section>
-
-      {route.image ? (
-        <section className="route-page__media-shell" aria-label={`${content.heading} image`}>
-          <img
-            src={route.image}
-            alt={content.heading}
-            loading="lazy"
-            decoding="async"
-            fetchPriority="low"
-          />
+    <main className="site-main site-main--reading privacy-page">
+      <h1>{ui.heading}</h1>
+      <div className="surface-card privacy-page__policy">
+        {getPrivacySections(language).map(({ heading, text }) => (
+          <section key={heading}>
+            <h2>{heading}</h2>
+            <p>{text}</p>
+          </section>
+        ))}
+        <section>
+          <h2>{ui.contact}</h2>
+          <p>{ui.email} <a className="inline-link" href={"mailto:" + PROFILE.email}>{PROFILE.email}</a></p>
         </section>
-      ) : null}
-
-      <section className="surface-card route-page__body">
-        <div className="route-page__copy">
-          {content.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
-
-        {route.tech?.length ? (
-          <div className="chip-list" aria-label="Technologies used">
-            {route.tech.map((tech) => (
-              <span className="chip" key={tech}>{tech}</span>
-            ))}
-          </div>
-        ) : null}
-
-        {isPrivacy ? (
-          <div className="route-page__summary-grid">
-            <article>
-              <h2>Contact form</h2>
-              <p>Submitted name, email address, and message content are used to respond to the message.</p>
-            </article>
-            <article>
-              <h2>Preferences</h2>
-              <p>The cookie banner stores the selected preference locally and may save basic page/browser context with that choice.</p>
-            </article>
-            <article>
-              <h2>External links</h2>
-              <p>GitHub, ORCID, Google Docs, Gmail, and repository links open external services with separate privacy policies.</p>
-            </article>
-          </div>
-        ) : null}
-
-        <div className="card-actions">
-          {route.repo ? (
-            <a className="inline-link" href={route.repo} target="_blank" rel="noreferrer">
-              {copy.links.github}
-            </a>
-          ) : null}
-          {externalLink ? (
-            <a className="inline-link" href={externalLink.href} target="_blank" rel="noreferrer">
-              {isPaper ? copy.links.paper : externalLink.label}
-            </a>
-          ) : null}
-          {isProfile ? (
-            <>
-              <a className="inline-link" href={PROFILE.githubUrl} target="_blank" rel="noreferrer">GitHub</a>
-              <a className="inline-link" href={CV_LINKS.en} target="_blank" rel="noreferrer">CV</a>
-              <a className="inline-link" href={`mailto:${PROFILE.email}`}>Email</a>
-            </>
-          ) : null}
-        </div>
-      </section>
-
-      <RelatedRouteLinks links={content.links} heading={copy.ui.relatedPages} />
+      </div>
     </main>
   );
 }
@@ -1193,14 +974,13 @@ function getInitialIsMobile() {
 }
 
 export default function App() {
-  const [language, setLanguage] = useState(() => resolveRoute(getInitialPathname()).language);
   const [pathname, setPathname] = useState(getInitialPathname);
   const [theme, setTheme] = useState(getInitialTheme);
   const [isMobile, setIsMobile] = useState(getInitialIsMobile);
   const [backgroundAnimationsPaused, setBackgroundAnimationsPaused] = useState(false);
   const [contactPanelOpenSignal, setContactPanelOpenSignal] = useState(0);
   const route = useMemo(() => resolveRoute(pathname), [pathname]);
-  const page = route.page;
+  const { page, language } = route;
 
   const copy = translations[language] ?? translations.en;
   const cvLink = CV_LINKS[language] ?? CV_LINKS.en;
@@ -1212,17 +992,12 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
-    document.documentElement.lang = route.language;
-  }, [route.language]);
-
-  useEffect(() => {
-    const runtimeSiteUrl = getRuntimeSiteUrl();
-    applyRouteMetadata(route, runtimeSiteUrl);
-  }, [route]);
-
-  useEffect(() => {
-    document.getElementById("seo-content")?.remove();
-  }, []);
+    document.documentElement.lang = language;
+    document.title = page === "home" ? route.heading : route.heading + " | " + PROFILE.name;
+    if (window.location.pathname !== route.path) {
+      window.history.replaceState({}, "", route.path + window.location.search + window.location.hash);
+    }
+  }, [language, page, route.heading, route.path]);
 
   useEffect(() => {
     if (typeof window === "undefined") return undefined;
@@ -1230,7 +1005,6 @@ export default function App() {
     const handlePopState = () => {
       const nextPath = normalizePath(window.location.pathname);
       setPathname(nextPath);
-      setLanguage(resolveRoute(nextPath).language);
     };
 
     window.addEventListener("popstate", handlePopState);
@@ -1259,7 +1033,7 @@ export default function App() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0 });
-  }, [route.canonicalPath]);
+  }, [route.path]);
 
   const heatmapProps = useMemo(() => {
     const maxDate = heatmapConfig.maxDate ?? new Date();
@@ -1280,19 +1054,15 @@ export default function App() {
       image: project.image
         ? {
             ...project.image,
-            alt: project.image.altTranslations?.[language] ?? project.image.alt,
+            alt: project.image.altTranslations?.[language] ?? (language === "en" ? project.image.alt : localizedUi[language].projectImage(locale.title)),
           }
         : { src: "", alt: "" },
       tech: project.tech ?? [],
       links: project.links ?? {},
-      caseStudyPath: CASE_STUDY_PATHS[project.id] ? getLocalizedPath(CASE_STUDY_PATHS[project.id], language) : undefined,
+      caseStudyPath: getProjectInfoPath(project.id, language),
       title: locale.title ?? projectTranslations.en?.title ?? project.title ?? "",
       summary: locale.summary ?? projectTranslations.en?.summary ?? project.summary ?? "",
     };
-  }).sort((left, right) => {
-    const leftRank = PROJECT_DISPLAY_RANK.get(left.id) ?? Number.MAX_SAFE_INTEGER;
-    const rightRank = PROJECT_DISPLAY_RANK.get(right.id) ?? Number.MAX_SAFE_INTEGER;
-    return leftRank - rightRank;
   }), [language]);
 
   const localizedExperience = useMemo(() => EXPERIENCE_CONTENT.map((item) => {
@@ -1315,7 +1085,7 @@ export default function App() {
       return {
         id: book.id,
         rank: book.rank,
-        cover: book.cover ?? {},
+        cover: { ...book.cover, alt: localizedUi[language].cover(bookLocale.title ?? bookTranslations.en.title) },
         title: bookLocale.title ?? bookTranslations.en?.title ?? "",
         subtitle: bookLocale.author ?? bookTranslations.en?.author ?? "",
         note: bookLocale.note ?? bookTranslations.en?.note ?? "",
@@ -1327,26 +1097,13 @@ export default function App() {
       return {
         id: painting.id,
         rank: painting.rank,
-        cover: painting.cover ?? {},
+        cover: { ...painting.cover, alt: paintingLocale.title ?? paintingTranslations.en.title },
         title: paintingLocale.title ?? paintingTranslations.en?.title ?? "",
         subtitle: paintingLocale.artist ?? paintingTranslations.en?.artist ?? "",
         note: paintingLocale.note ?? paintingTranslations.en?.note ?? "",
       };
     });
-    const worstBooks = (WHO_AM_I_CONTENT.worstBooks ?? []).slice().sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0)).map((book) => {
-      const bookTranslations = book.translations ?? {};
-      const bookLocale = bookTranslations[language] ?? bookTranslations.en ?? {};
-      return {
-        id: book.id,
-        rank: book.rank,
-        cover: book.cover ?? {},
-        title: bookLocale.title ?? bookTranslations.en?.title ?? "",
-        author: bookLocale.author ?? bookTranslations.en?.author ?? "",
-        reason: bookLocale.reason ?? bookTranslations.en?.reason ?? "",
-      };
-    });
     return {
-      paragraphs: locale.paragraphs ?? whoAmITranslations.en?.paragraphs ?? [],
       bioAccordionTitle: locale.bioAccordionTitle ?? whoAmITranslations.en?.bioAccordionTitle ?? "Read the full profile",
       bioParagraphs: locale.bioParagraphs ?? whoAmITranslations.en?.bioParagraphs ?? [],
       bioQuote: locale.bioQuote ?? whoAmITranslations.en?.bioQuote ?? "",
@@ -1354,7 +1111,6 @@ export default function App() {
       achievements: locale.achievements ?? whoAmITranslations.en?.achievements ?? [],
       favoriteBooks,
       favoritePaintings,
-      worstBooks,
     };
   }, [language]);
 
@@ -1368,7 +1124,6 @@ export default function App() {
 
     startTransition(() => {
       setPathname(normalizedPath);
-      setLanguage(nextLanguage);
     });
   }
 
@@ -1384,22 +1139,22 @@ export default function App() {
     <HomePage
       copy={copy}
       heatmapProps={heatmapProps}
+      language={language}
     />
   );
 
   if (page === "projects") pageView = <ProjectsPage copy={copy} projects={localizedProjects} language={language} />;
   if (page === "experience") pageView = <ExperiencePage copy={copy} experience={localizedExperience} />;
-  if (page === "whoami") pageView = <WhoAmIPage copy={copy} whoAmI={localizedWhoAmI} />;
-  if (page === "video") pageView = <VideoWatchPage route={route} copy={copy} />;
-  if (["service", "case-study", "profile", "privacy"].includes(page)) {
-    pageView = <RouteDetailPage route={route} copy={copy} projects={localizedProjects} language={language} />;
-  }
+  if (page === "whoami") pageView = <WhoAmIPage copy={copy} whoAmI={localizedWhoAmI} language={language} />;
+  if (page === "video") pageView = <VideoWatchPage route={route} />;
+  if (page === "case-study") pageView = <CaseStudyPage route={route} copy={copy} />;
+  if (page === "privacy") pageView = <PrivacyPage language={language} />;
 
   return (
     <div className="page-shell">
       <AppBackground paused={backgroundAnimationsPaused} />
       <SiteNav
-        page={route.id === "service-frontend" || page === "video" ? "projects" : page}
+        page={page === "case-study" || page === "video" ? "projects" : page}
         onNavigate={handlePrimaryPageNavigate}
         onOpenContactPanel={() => setContactPanelOpenSignal((current) => current + 1)}
         language={language}
@@ -1414,7 +1169,7 @@ export default function App() {
         onToggleBackgroundAnimations={() => setBackgroundAnimationsPaused((current) => !current)}
       />
       {pageView}
-      <SiteFooter languageLinks={languageLinks} language={language} label={copy.ui.languageLabel} />
+      <SiteFooter language={language} />
       <CookieConsentBanner language={language} page={page} />
       <ContactPanel language={language} page={page} openSignal={contactPanelOpenSignal} isMobile={isMobile} copy={copy} />
     </div>

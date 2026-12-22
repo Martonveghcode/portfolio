@@ -3,17 +3,12 @@ export const WHO_AM_I_CONTENT = {
     en: {
       bioAccordionTitle: "Read the full profile",
       bioParagraphs: [
-        "My name is Marton Vegh. I was born in Budapest and have lived in Mallorca for nine years, attending BIC, Lycee Francais de Palma, and now Aixa Llaut. This international background has given me fluency in five languages and exposure to contrasting educational systems and social environments.",
-        "Moving between these systems, I've witnessed how education shapes not just knowledge, but perspectives, opportunities, and social mobility itself. I observe these structures among my friends on a daily basis. This awareness has made me both grateful for my opportunities and committed to understanding how systems can be made more equitable and productive for future generations.",
-        "Beyond athletics, I'm pursuing MIT's first-year university program alongside Foundations of Modern Finance I through edX. Finance draws me because I want to understand the quantitative frameworks behind the political and economic systems I've observed. Even between just Budapest and Mallorca, I've seen firsthand how policies affect different communities in vastly different ways. I manage multiple investment portfolios passively and actively with good returns. I've learned programming (HTML, CSS, React, JavaScript, and currently Python and C++) to build tools that solve practical problems, and I've contributed to open-source projects associated with Apple, NVIDIA, and Microsoft, as well as my own independent projects, such as a pipeline that converts typed text into my handwriting. This has eliminated over 60 hours of tedious transcription work in the past three months, time I've redirected toward more meaningful work.",
+        "My name is Marton Vegh. I was born in Budapest and have lived in Mallorca for ten years, attending BIC, Lycee Francais de Palma, and now Aixa Llaut. This international background has given me fluency in five languages and exposure to contrasting educational systems and social environments.",
+        "Moving between these systems, I've witnessed how education shapes not just knowledge, but perspectives, opportunities, and social mobility itself. I observe these structures among my friends on a daily basis. This awareness has made me both very grateful for my opportunities and committed to understanding how systems can be made more equitable and productive for future generations.",
+        "Beyond athetics I’ve pursued various introductory university programs and have been invited to the Universitat dels Illes Balears to collaborate on my research papers. I am also attending MENTORiment, permitting me to attend and explore university classes. I love finance because it allows me to directly apply my interest in politics and economics to quantitative frameworks that underpin the global economy. Even between just Budapest and Mallorca, I've seen firsthand how policies affect different communities in vastly different ways. Although today I trade based on mostly non-quantitative metrics because of the dominance of hedge funds in those areas. I’ve learned to program in multiple languages last year although almost all my code is written by AI in Rust at this point. I've contributed to open-source projects associated with Apple, NVIDIA, Microsoft and others. My independant projects are focused around my daily workflows and help me be more efficient. I replaced Razer Synapse with my own rust version reducing ram usage for 10x for example. Or rebuilding MTYH by Thanes to make it multiple times faster and enabling me to generate pages of work in my handwriting in minutes.",
       ],
       bioQuote: "School is the privileged instrument for the reproduction of social inequalities.",
       bioQuoteSource: "Pierre Bourdieu, La Reproduction",
-      paragraphs: [
-        "Education: BIC (2016-2020), Lycee Francais de Palma (2020-2025), Aixa Llaut (2025-current). Lifelong into sports like swimming and football; started canoe sprint in 2018 for seven years and now training short- to medium-distance running (5k to 10k) without competing officially yet.",
-        "I speak 5 languages fluently: Hungarian, English, Spanish, French and Catalan.",
-        "I have a passion for computer science, math, art, sports, books and politics.",
-      ],
       achievements: [
         "23x Mallorca champion",
         "8x Balearic champion",
@@ -25,21 +20,16 @@ export const WHO_AM_I_CONTENT = {
     es: {
       bioAccordionTitle: "Leer el perfil completo",
       bioParagraphs: [
-        "Me llamo Marton Vegh. Naci en Budapest y he vivido en Mallorca durante nueve anos, estudiando en BIC, Lycee Francais de Palma y ahora en Aixa Llaut. Este contexto internacional me ha dado fluidez en cinco idiomas y exposicion a sistemas educativos y entornos sociales contrastados.",
-        "Al moverme entre estos sistemas, he visto como la educacion moldea no solo el conocimiento, sino tambien las perspectivas, las oportunidades y la propia movilidad social. Observo estas estructuras entre mis amigos a diario. Esta conciencia me ha hecho sentirme agradecido por mis oportunidades y comprometido con entender como los sistemas pueden hacerse mas equitativos y productivos para las futuras generaciones.",
-        "Mas alla del deporte, estoy cursando el programa universitario de primer ano del MIT junto con Foundations of Modern Finance I a traves de edX. Las finanzas me atraen porque quiero entender los marcos cuantitativos que hay detras de los sistemas politicos y economicos que he observado. Incluso solo entre Budapest y Mallorca, he visto de primera mano como las politicas afectan a comunidades distintas de maneras muy diferentes. Gestiono varias carteras de inversión de forma pasiva y activa, con buenos rendimientos. He aprendido programacion (HTML, CSS, React, JavaScript y actualmente Python y C++) para crear herramientas que resuelvan problemas practicos, y he contribuido a proyectos open source asociados con Apple, NVIDIA y Microsoft, ademas de desarrollar mis propios proyectos independientes, como un pipeline que convierte texto escrito a maquina en mi letra manuscrita. Esto ha eliminado mas de 60 horas de transcripcion tediosa en los ultimos tres meses, tiempo que he redirigido a un trabajo mas significativo.",
+        "Me llamo Marton Vegh. Nací en Budapest y llevo diez años viviendo en Mallorca. Estudié en BIC y en el Lycée Français de Palma, y ahora estudio en Aixa Llaut. Este recorrido internacional me ha permitido hablar cinco idiomas con fluidez y conocer entornos sociales y sistemas educativos muy distintos.",
+        "Al pasar de un sistema a otro, he visto cómo la educación moldea el conocimiento, las perspectivas, las oportunidades y la movilidad social. Observo estas diferencias a diario entre mis amigos. Esto me ha hecho valorar mucho mis oportunidades y querer entender cómo podemos hacer que estos sistemas sean más equitativos y productivos para las próximas generaciones.",
+        "Además del deporte, he cursado distintos programas universitarios introductorios y la Universitat dels Illes Balears me ha invitado a colaborar en mis trabajos de investigación. También participo en MENTORiment, que me permite asistir a clases universitarias y explorarlas. Me gustan las finanzas porque me permiten aplicar mi interés por la política y la economía a los modelos cuantitativos que sustentan la economía mundial. Incluso entre Budapest y Mallorca he visto de primera mano cuánto puede variar el efecto de las políticas de una comunidad a otra. Hoy opero principalmente con indicadores no cuantitativos por el predominio de los fondos de cobertura en ese ámbito. El año pasado aprendí a programar en varios lenguajes, aunque ahora casi todo mi código lo escribe la IA en Rust. He contribuido a proyectos de código abierto vinculados a Apple, NVIDIA, Microsoft y otras empresas. Mis proyectos independientes se centran en mis tareas diarias y me ayudan a ahorrar tiempo. Por ejemplo, sustituí Razer Synapse por mi propia versión en Rust, que usa unas diez veces menos RAM. También rehice MTYH de Thanes para que funcionara varias veces más rápido y pudiera generar en minutos páginas escritas con mi letra.",
       ],
-      bioQuote: "La escuela es el instrumento privilegiado de la reproduccion de las desigualdades sociales.",
-      bioQuoteSource: "Pierre Bourdieu, La reproduccion",
-      paragraphs: [
-        "Formacion: BIC (2016-2020), Lycee Francais de Palma (2020-2025), Aixa Llaut (2025-actual). Siempre he estado metido en deportes como la natacion y el futbol; empece en piraguismo de velocidad en 2018 durante siete anos y ahora entreno carrera de corta y media distancia (5k a 10k) sin competir oficialmente todavia.",
-        "Hablo 5 idiomas con fluidez: hungaro, ingles, espanol, frances y catalan.",
-        "Me apasionan la informatica, las matematicas, el arte, el deporte, los libros y la politica.",
-      ],
+      bioQuote: "La escuela es el instrumento privilegiado de la reproducción de las desigualdades sociales.",
+      bioQuoteSource: "Pierre Bourdieu, La reproducción",
       achievements: [
         "23x campeon de Mallorca",
         "8x campeon balear",
-        "Campeon de la zona este de Espana",
+        "Campeón de la zona este de España",
         "1x 3ro de Espana (C1)",
         "2x 3ro de Espana (C2)",
       ],
@@ -47,17 +37,12 @@ export const WHO_AM_I_CONTENT = {
     fr: {
       bioAccordionTitle: "Lire le profil complet",
       bioParagraphs: [
-        "Je m'appelle Marton Vegh. Je suis ne a Budapest et je vis a Majorque depuis neuf ans, en ayant etudie a BIC, au Lycee Francais de Palma et maintenant a Aixa Llaut. Ce parcours international m'a donne une maitrise de cinq langues ainsi qu'une exposition a des systemes educatifs et des environnements sociaux tres differents.",
-        "En passant d'un systeme a l'autre, j'ai vu comment l'education faconne non seulement les connaissances, mais aussi les perspectives, les opportunites et la mobilite sociale elle-meme. J'observe ces structures chez mes amis au quotidien. Cette prise de conscience m'a rendu a la fois reconnaissant pour mes opportunites et determine a comprendre comment les systemes peuvent devenir plus equitables et plus productifs pour les generations futures.",
-        "Au-dela du sport, je suis le programme universitaire de premiere annee du MIT en parallele de Foundations of Modern Finance I via edX. La finance m'interesse parce que je veux comprendre les cadres quantitatifs qui sous-tendent les systemes politiques et economiques que j'ai observes. Rien qu'entre Budapest et Majorque, j'ai vu de mes propres yeux comment les politiques affectent des communautes differentes de facons tres differentes. Je gère plusieurs portefeuilles d’investissement de façon passive et active, avec de bons rendements. J'ai appris la programmation (HTML, CSS, React, JavaScript, et actuellement Python et C++) afin de construire des outils qui resolvent des problemes concrets, et j'ai contribue a des projets open source associes a Apple, NVIDIA et Microsoft, tout en developpant mes propres projets independants, comme un pipeline qui convertit du texte tape en ma propre ecriture manuscrite. Cela m'a permis d'eliminer plus de 60 heures de transcription fastidieuse au cours des trois derniers mois, temps que j'ai pu consacrer a un travail plus utile.",
+        "Je m’appelle Marton Vegh. Je suis né à Budapest et je vis à Majorque depuis dix ans. J’ai étudié au BIC, puis au Lycée Français de Palma, et je suis désormais à Aixa Llaut. Ce parcours international m’a permis de parler couramment cinq langues et de découvrir des systèmes éducatifs et des milieux sociaux très différents.",
+        "En passant d’un système à l’autre, j’ai vu comment l’éducation façonne les connaissances, les points de vue, les possibilités et la mobilité sociale. J’observe ces différences au quotidien parmi mes amis. J’en suis devenu très reconnaissant pour les possibilités dont j’ai bénéficié, et je cherche à comprendre comment rendre ces systèmes plus équitables et plus efficaces pour les générations futures.",
+        "En parallèle du sport, j’ai suivi plusieurs programmes d’initiation universitaire et l’Universitat dels Illes Balears m’a invité à collaborer sur mes articles de recherche. Je participe aussi à MENTORiment, qui me permet d’assister à des cours universitaires et de découvrir différentes disciplines. J’aime la finance parce qu’elle me permet d’appliquer mon intérêt pour la politique et l’économie aux modèles quantitatifs qui sous-tendent l’économie mondiale. Entre Budapest et Majorque déjà, j’ai constaté à quel point les politiques publiques peuvent affecter différemment les communautés. Aujourd’hui, je négocie surtout à partir d’indicateurs non quantitatifs, étant donné la place dominante des fonds spéculatifs dans ce domaine. J’ai appris à programmer dans plusieurs langages l’an dernier, même si aujourd’hui l’IA écrit presque tout mon code en Rust. J’ai contribué à des projets open source liés à Apple, NVIDIA, Microsoft et d’autres entreprises. Mes projets personnels améliorent mes tâches quotidiennes. Par exemple, j’ai remplacé Razer Synapse par ma propre version en Rust, qui consomme environ dix fois moins de RAM. J’ai aussi refait MTYH de Thanes pour l’accélérer et générer en quelques minutes des pages avec ma propre écriture.",
       ],
-      bioQuote: "L'ecole est l'instrument privilegie de la reproduction des inegalites sociales.",
+      bioQuote: "L’école est l’instrument privilégié de la reproduction des inégalités sociales.",
       bioQuoteSource: "Pierre Bourdieu, La Reproduction",
-      paragraphs: [
-        "Formation: BIC (2016-2020), Lycee Francais de Palma (2020-2025), Aixa Llaut (2025-actuel). Depuis toujours je pratique des sports comme la natation et le football; j'ai commence le canoe sprint en 2018 pendant sept ans et je m'entraine maintenant en course de courte et moyenne distance (5k a 10k) sans encore concourir officiellement.",
-        "Je parle 5 langues couramment: hongrois, anglais, espagnol, francais et catalan.",
-        "Je suis passionne par l'informatique, les mathematiques, l'art, le sport, les livres et la politique.",
-      ],
       achievements: [
         "23x champion de Majorque",
         "8x champion des Baleares",
@@ -69,56 +54,33 @@ export const WHO_AM_I_CONTENT = {
     de: {
       bioAccordionTitle: "Ganzes Profil lesen",
       bioParagraphs: [
-        "Ich heisse Marton Vegh. Ich wurde in Budapest geboren und lebe seit neun Jahren auf Mallorca. In dieser Zeit war ich an der BIC, am Lycee Francais de Palma und jetzt an der Aixa Llaut. Dieser internationale Hintergrund hat mir Sicherheit in funf Sprachen sowie Einblicke in unterschiedliche Bildungssysteme und soziale Umfelder gegeben.",
-        "Beim Wechsel zwischen diesen Systemen habe ich gesehen, wie Bildung nicht nur Wissen, sondern auch Perspektiven, Chancen und die soziale Mobilitat selbst formt. Ich beobachte diese Strukturen taglich bei meinen Freunden. Dieses Bewusstsein hat mich zugleich dankbar fur meine Moglichkeiten gemacht und dazu gebracht, verstehen zu wollen, wie Systeme gerechter und produktiver fur zukunftige Generationen werden konnen.",
-        "Neben dem Sport absolviere ich das Hochschulprogramm des ersten Studienjahres am MIT sowie Foundations of Modern Finance I uber edX. Finanzen interessieren mich, weil ich die quantitativen Frameworks hinter den politischen und wirtschaftlichen Systemen verstehen will, die ich beobachtet habe. Schon allein zwischen Budapest und Mallorca habe ich aus erster Hand gesehen, wie politische Entscheidungen verschiedene Gemeinschaften auf sehr unterschiedliche Weise beeinflussen. Ich verwalte mehrere Anlageportfolios passiv und aktiv und erziele damit gute Renditen. Ich habe Programmierung gelernt (HTML, CSS, React, JavaScript und derzeit Python und C++), um Werkzeuge zu bauen, die praktische Probleme losen, und habe zu Open-Source-Projekten beigetragen, die mit Apple, NVIDIA und Microsoft verbunden sind, sowie an eigenen unabhangigen Projekten gearbeitet, zum Beispiel an einer Pipeline, die getippten Text in meine Handschrift umwandelt. Dadurch konnte ich in den letzten drei Monaten mehr als 60 Stunden monotone Abschreibarbeit vermeiden und diese Zeit auf sinnvollere Arbeit verlagern.",
+        "Ich heiße Marton Vegh. Ich bin in Budapest geboren und lebe seit zehn Jahren auf Mallorca. Ich war am BIC und am Lycée Français de Palma und gehe jetzt auf die Aixa Llaut. Durch diesen internationalen Werdegang spreche ich fünf Sprachen fließend und habe sehr unterschiedliche Bildungssysteme und soziale Umfelder kennengelernt.",
+        "Beim Wechsel zwischen diesen Systemen habe ich erlebt, wie Bildung Wissen, Sichtweisen, Chancen und soziale Mobilität prägt. Diese Unterschiede beobachte ich täglich in meinem Freundeskreis. Dadurch bin ich sehr dankbar für meine Möglichkeiten und möchte verstehen, wie Bildungssysteme für kommende Generationen gerechter und wirksamer gestaltet werden können.",
+        "Neben dem Sport habe ich verschiedene universitäre Einführungsprogramme besucht. Die Universitat dels Illes Balears hat mich eingeladen, bei meinen Forschungsarbeiten zusammenzuarbeiten. Außerdem nehme ich an MENTORiment teil, wodurch ich Hochschulveranstaltungen besuchen und verschiedene Fächer kennenlernen kann. An Finanzen interessiert mich, dass ich meine Begeisterung für Politik und Wirtschaft auf die quantitativen Modelle anwenden kann, die der Weltwirtschaft zugrunde liegen. Schon zwischen Budapest und Mallorca habe ich selbst gesehen, wie unterschiedlich politische Entscheidungen verschiedene Gemeinschaften treffen. Heute handle ich überwiegend nach nicht quantitativen Kriterien, weil Hedgefonds solche Bereiche dominieren. Letztes Jahr habe ich mehrere Programmiersprachen gelernt, auch wenn heute fast mein gesamter Code von KI in Rust geschrieben wird. Ich habe zu Open-Source-Projekten mit Bezug zu Apple, NVIDIA, Microsoft und anderen beigetragen. In meinen eigenen Projekten verbessere ich alltägliche Abläufe. So habe ich Razer Synapse durch eine eigene Rust-Version ersetzt, die nur etwa ein Zehntel des Arbeitsspeichers braucht. Außerdem habe ich MTYH von Thanes neu aufgebaut, damit es um ein Mehrfaches schneller läuft und ich in wenigen Minuten Seiten in meiner Handschrift erzeugen kann.",
       ],
       bioQuote: "Die Schule ist das bevorzugte Instrument zur Reproduktion sozialer Ungleichheiten.",
       bioQuoteSource: "Pierre Bourdieu, Die Reproduktion",
-      paragraphs: [
-        "Ausbildung: BIC (2016-2020), Lycee Francais de Palma (2020-2025), Aixa Llaut (2025-heute). Schon immer in Sportarten wie Schwimmen und Fussball aktiv; 2018 mit Kanu-Sprint angefangen, sieben Jahre betrieben und jetzt Training im Kurz- bis Mittelstreckenlauf (5k bis 10k), bisher noch ohne offizielle Wettkampfe.",
-        "Ich spreche 5 Sprachen fliessend: Ungarisch, Englisch, Spanisch, Franzosisch und Katalanisch.",
-        "Ich habe eine Leidenschaft fur Informatik, Mathematik, Kunst, Sport, Bucher und Politik.",
-      ],
       achievements: [
         "23x Mallorca-Meister",
         "8x Balearen-Meister",
-        "Meister der ostlichen Zone Spaniens",
+        "Meister der östlichen Zone Spaniens",
         "1x 3. in Spanien (C1)",
         "2x 3. in Spanien (C2)",
       ],
     },
-    huLegacy: {
-      paragraphs: [
-        "Marton Vegh (szuletett: 2009-04-04). Budapesten szuletett, es het evig ott elt, mielott kilenc eve Mallorcara koltozott.",
-        "Tanulmanyok: BIC (2016-2020), Lycee Francais de Palma (2020-2025), Aixa Llaut (2025-jelenleg). Gyerekkora ota fontos resze az eletének az uszas es a foci; 2018-ban kezdett kajak sprintelni, amit het even at uzott, most pedig rovid- es kozepes tavfutast (5k-10k) edz, egyelore hivatalos versenyzes nelkul.",
-      ],
-      achievements: [
-        "23x Mallorca-bajnok",
-        "8x Baleaar-bajnok",
-        "Spanyolorszag keleti zona bajnoka",
-        "1x 3. hely Spanyolorszagban (C1)",
-        "2x 3. hely Spanyolorszagban (C2)",
-      ],
-    },
     hu: {
-      bioAccordionTitle: "Teljes profil elolvasasa",
+      bioAccordionTitle: "A teljes bemutatkozás elolvasása",
       bioParagraphs: [
-        "A nevem Vegh Marton. Budapesten szulettem, es kilenc eve Mallorcan elek, ahol a BIC-be, a Lycee Francais de Palmaba, most pedig az Aixa Llauthoz jarok. Ez a nemzetkozi hatter ot nyelv folyekony hasznalatat es eltero oktatasi rendszerek, illetve tarsadalmi kornyezetek kozvetlen megismereset adta nekem.",
-        "Ahogy ezek kozott a rendszerek kozott mozogtam, kozvetlenul lattam, hogy az oktatas nemcsak a tudasra, hanem a nezopontokra, a lehetosegekre es magara a tarsadalmi mobilitasra is hat. Ezeket a strukturakat a barataim kozott nap mint nap megfigyelem. Ez a felismeres egyszerre tett halassa a lehetosegeimert, es eltokeltte abban, hogy megertsem, hogyan lehet a rendszereket igazsagosabba es eredmenyesebbe tenni a jovo generacioi szamara.",
-        "A sporton tul az MIT elso eves egyetemi programjat vegzem, a Foundations of Modern Finance I kurzussal parhuzamosan az edX-en. A penzugy azert erdekel, mert meg akarom erteni azoknak a politikai es gazdasagi rendszereknek a kvantitativ kereteit, amelyeket megfigyeltem. Mar csak Budapest es Mallorca kozott is kozvetlenul lattam, hogy a szakpolitikak milyen kulonbozo modon hatnak a kulonbozo kozossegekre. Több befektetési portfóliót kezelek passzívan és aktívan, jó hozamokkal. A programozast is megtanultam (HTML, CSS, React, JavaScript, es jelenleg Python es C++), hogy olyan eszkozoket epithessek, amelyek gyakorlati problemakat oldanak meg, es hozzajarultam Apple-hez, NVIDIA-hoz es Microsofthoz kotheto open-source projektekhez, valamint sajat fuggetlen projektjeimen is dolgoztam, peldaul egy pipeline-on, amely a gepelt szoveget a sajat kezirasomma alakitja. Ez az elmult harom honapban tobb mint 60 ora faraszto masolasi munkat szuntetett meg, es ezt az idot ertelmesebb munkara tudtam atiranyitani.",
+        "Vegh Marton vagyok. Budapesten születtem, és tíz éve élek Mallorcán. A BIC-be és a Lycée Français de Palmába jártam, most pedig az Aixa Llautban tanulok. Nemzetközi hátteremnek köszönhetően öt nyelven beszélek folyékonyan, és különböző oktatási rendszereket és társadalmi közegeket ismertem meg.",
+        "A különböző rendszerek között mozogva megtapasztaltam, hogyan formálja az oktatás a tudást, a szemléletet, a lehetőségeket és a társadalmi mobilitást. Ezeket a különbségeket a barátaim körében naponta látom. Ezért hálás vagyok a lehetőségeimért, és szeretném megérteni, hogyan lehetne ezeket a rendszereket igazságosabbá és hatékonyabbá tenni a következő nemzedékek számára.",
+        "A sport mellett több egyetemi bevezető programon vettem részt, és az Universitat dels Illes Balears együttműködésre hívott a kutatási munkáimhoz. A MENTORiment programban is részt veszek, így egyetemi órákat látogathatok és különféle tárgyakat ismerhetek meg. A pénzügyeket azért szeretem, mert a politika és a gazdaság iránti érdeklődésemet a világgazdaság alapjául szolgáló kvantitatív modellekben alkalmazhatom. Már Budapest és Mallorca között is közvetlenül láttam, mennyire másként hatnak az egyes szakpolitikai döntések a különböző közösségekre. Jelenleg többnyire nem kvantitatív mutatók alapján kereskedem, mert ezeken a területeken a fedezeti alapok dominálnak. Tavaly több programozási nyelvet tanultam meg, bár ma már szinte az összes kódomat mesterséges intelligencia írja Rustban. Közreműködtem az Apple-höz, az NVIDIA-hoz, a Microsofthoz és másokhoz kapcsolódó nyílt forráskódú projektekben. Saját projektjeimmel a mindennapi munkámat teszem hatékonyabbá. A Razer Synapse-t például egy saját Rust-verzióra cseréltem, amely nagyjából tizedannyi memóriát használ. Thanes MTYH-eszközét is újraépítettem, így többször gyorsabban működik, és néhány perc alatt oldalakat tudok előállítani a saját kézírásommal.",
       ],
-      bioQuote: "Az iskola a tarsadalmi egyenlotlensegek ujratermelesenek kivaltsagos eszkoze.",
-      bioQuoteSource: "Pierre Bourdieu, A reprodukcio",
-      paragraphs: [
-        "Tanulmanyok: BIC (2016-2020), Lycee Francais de Palma (2020-2025), Aixa Llaut (2025-jelenleg). Gyerekkora ota kozel all hozza az uszas es a foci; 2018-ban kezdett kajak sprintelni, amit het even at uzott, most pedig rovid- es kozeptavu futast (5k-10k) edz, egyelore hivatalos versenyzes nelkul.",
-        "5 nyelven beszel folyekonyan: magyarul, angolul, spanyolul, franciaul es katalanul.",
-        "Szenvedelye a szamitastechnika, a matematika, a muveszet, a sport, a konyvek es a politika.",
-      ],
+      bioQuote: "Az iskola a társadalmi egyenlőtlenségek újratermelésének kitüntetett eszköze.",
+      bioQuoteSource: "Pierre Bourdieu, A reprodukció",
       achievements: [
         "23x Mallorca-bajnok",
-        "8x Baleaar-bajnok",
-        "Spanyolorszag keleti zona bajnoka",
+        "8× a Baleár-szigetek bajnoka",
+        "Spanyolország keleti körzetének bajnoka",
         "1x 3. hely Spanyolorszagban (C1)",
         "2x 3. hely Spanyolorszagban (C2)",
       ],
@@ -131,10 +93,10 @@ export const WHO_AM_I_CONTENT = {
       cover: { src: "/books/divine-comedy.png", alt: "Cover of The Divine Comedy" },
       translations: {
         en: { title: "The Divine Comedy", author: "Dante Alighieri" },
-        es: { title: "La Divina Comedia", author: "Dante Alighieri" },
-        fr: { title: "La Divine Comedie", author: "Dante Alighieri" },
-        de: { title: "Die Gottliche Komodie", author: "Dante Alighieri" },
-        hu: { title: "Isteni szinjatek", author: "Dante Alighieri" },
+        es: { title: "La divina comedia", author: "Dante Alighieri" },
+        fr: { title: "La Divine Comédie", author: "Dante Alighieri" },
+        de: { title: "Die Göttliche Komödie", author: "Dante Alighieri" },
+        hu: { title: "Isteni színjáték", author: "Dante Alighieri" },
       },
     },
     {
@@ -143,10 +105,10 @@ export const WHO_AM_I_CONTENT = {
       cover: { src: "https://m.media-amazon.com/images/I/81oCKLejI0L._AC_UF1000,1000_QL80_.jpg", alt: "Cover of Dune" },
       translations: {
         en: { title: "Dune", author: "Frank Herbert", note: "Series favorites across Dune 1-6 (Messiah, Children, God Emperor, Heretics)." },
-        es: { title: "Dune", author: "Frank Herbert", note: "Favoritos de la saga Dune 1-6 (Messiah, Children, God Emperor, Heretics)." },
-        fr: { title: "Dune", author: "Frank Herbert", note: "Favoris dans la saga Dune 1-6 (Messiah, Children, God Emperor, Heretics)." },
-        de: { title: "Dune", author: "Frank Herbert", note: "Lieblinge aus der Dune-Reihe 1-6 (Messiah, Children, God Emperor, Heretics)." },
-        hu: { title: "Dune", author: "Frank Herbert", note: "Kedvencek a Dune 1-6 kotetei kozul (Messiah, Children, God Emperor, Heretics)." },
+        es: { title: "Dune", author: "Frank Herbert", note: "Mis favoritos de los seis primeros libros: El mesías de Dune, Hijos de Dune, Dios emperador de Dune y Herejes de Dune." },
+        fr: { title: "Dune", author: "Frank Herbert", note: "Mes préférés parmi les six premiers tomes : Le Messie de Dune, Les Enfants de Dune, L’Empereur-Dieu de Dune et Les Hérétiques de Dune." },
+        de: { title: "Dune", author: "Frank Herbert", note: "Meine Favoriten unter den ersten sechs Bänden: Der Herr des Wüstenplaneten, Die Kinder des Wüstenplaneten, Der Gottkaiser des Wüstenplaneten und Die Ketzer des Wüstenplaneten." },
+        hu: { title: "Dűne", author: "Frank Herbert", note: "Kedvenceim az első hat kötet közül: A Dűne messiása, A Dűne gyermekei, A Dűne istencsászára és A Dűne eretnekei." },
       },
     },
     {
@@ -155,10 +117,10 @@ export const WHO_AM_I_CONTENT = {
       cover: { src: "https://m.media-amazon.com/images/I/61KPPB-34FL._AC_UF1000,1000_QL80_.jpg", alt: "Cover of Animal Farm" },
       translations: {
         en: { title: "Animal Farm", author: "George Orwell" },
-        es: { title: "Rebelion en la granja", author: "George Orwell" },
+        es: { title: "Rebelión en la granja", author: "George Orwell" },
         fr: { title: "La Ferme des animaux", author: "George Orwell" },
         de: { title: "Farm der Tiere", author: "George Orwell" },
-        hu: { title: "Allatfarm", author: "George Orwell" },
+        hu: { title: "Állatfarm", author: "George Orwell" },
       },
     },
     {
@@ -167,22 +129,22 @@ export const WHO_AM_I_CONTENT = {
       cover: { src: "https://cdn.penguin.co.uk/dam-assets/books/9780099518495/9780099518495-jacket-large.jpg", alt: "Cover of The Prince" },
       translations: {
         en: { title: "The Prince", author: "Niccolo Machiavelli" },
-        es: { title: "El Principe", author: "Niccolo Machiavelli" },
+        es: { title: "El príncipe", author: "Niccolò Machiavelli" },
         fr: { title: "Le Prince", author: "Niccolo Machiavelli" },
         de: { title: "Der Prinz", author: "Niccolo Machiavelli" },
         hu: { title: "A fejedelem", author: "Niccolo Machiavelli" },
       },
     },
     {
-      id: "percy-jackson",
+      id: "the-last-question",
       rank: 4,
       cover: { src: "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1375886757i/18299452.jpg", alt: "Cover of The Last Question" },
       translations: {
         en: { title: "The Last Question", author: "Isaac Asimov" },
-        es: { title: "The Last Question", author: "Isaac Asimov" },
-        fr: { title: "The Last Question", author: "Isaac Asimov" },
-        de: { title: "The Last Question", author: "Isaac Asimov" },
-        hu: { title: "The Last Question", author: "Isaac Asimov" },
+        es: { title: "La última pregunta", author: "Isaac Asimov" },
+        fr: { title: "La Dernière Question", author: "Isaac Asimov" },
+        de: { title: "Die letzte Frage", author: "Isaac Asimov" },
+        hu: { title: "Az utolsó kérdés", author: "Isaac Asimov" },
       },
     },
     {
@@ -191,22 +153,22 @@ export const WHO_AM_I_CONTENT = {
       cover: { src: "https://marvel-b1-cdn.bc0a.com/f00000000280066/d2snwnmzyr8jue.cloudfront.net/ssd_9781442472440_270.jpeg", alt: "Cover of Scythe" },
       translations: {
         en: { title: "Scythe", author: "Neal Shusterman", note: "Arc of a Scythe trilogy (Scythe, Thunderhead, The Toll)." },
-        es: { title: "El Arco de la Guadaña", author: "Neal Shusterman", note: "Trilogia Arc of a Scythe (Scythe, Thunderhead, The Toll)." },
-        fr: { title: "La Faucheuse", author: "Neal Shusterman", note: "Trilogie Arc of a Scythe (Scythe, Thunderhead, The Toll)." },
+        es: { title: "El arco de la Guadaña", author: "Neal Shusterman", note: "Trilogía El arco de la Guadaña (Siega, Nimbo y Trueno)." },
+        fr: { title: "La Faucheuse", author: "Neal Shusterman", note: "La trilogie de La Faucheuse (La Faucheuse, Thunderhead et Le Glas)." },
         de: { title: "Scythe", author: "Neal Shusterman", note: "Trilogie Arc of a Scythe (Scythe, Thunderhead, The Toll)." },
-        hu: { title: "Scythe", author: "Neal Shusterman", note: "Az Arc of a Scythe trilogia (Scythe, Thunderhead, The Toll)." },
+        hu: { title: "Scythe", author: "Neal Shusterman", note: "Az Arc of a Scythe trilógia kötetei: Scythe, Thunderhead és The Toll." },
       },
     },
     {
-      id: "magnus-chase",
+      id: "the-last-answer",
       rank: 7,
       cover: { src: "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1634813070i/59424827.jpg", alt: "Cover of The Last Answer" },
       translations: {
         en: { title: "The Last Answer", author: "Isaac Asimov" },
-        es: { title: "The Last Answer", author: "Isaac Asimov" },
-        fr: { title: "The Last Answer", author: "Isaac Asimov" },
-        de: { title: "The Last Answer", author: "Isaac Asimov" },
-        hu: { title: "The Last Answer", author: "Isaac Asimov" },
+        es: { title: "La última respuesta", author: "Isaac Asimov" },
+        fr: { title: "La Dernière Réponse", author: "Isaac Asimov" },
+        de: { title: "Die letzte Antwort", author: "Isaac Asimov" },
+        hu: { title: "Az utolsó válasz", author: "Isaac Asimov" },
       },
     },
     {
@@ -216,9 +178,9 @@ export const WHO_AM_I_CONTENT = {
       translations: {
         en: { title: "Therese Raquin", author: "Emile Zola" },
         es: { title: "Teresa Raquin", author: "Emile Zola" },
-        fr: { title: "Therese Raquin", author: "Emile Zola" },
-        de: { title: "Therese Raquin", author: "Emile Zola" },
-        hu: { title: "Therese Raquin", author: "Emile Zola" },
+        fr: { title: "Thérèse Raquin", author: "Émile Zola" },
+        de: { title: "Thérèse Raquin", author: "Émile Zola" },
+        hu: { title: "Thérèse Raquin", author: "Émile Zola" },
       },
     },
     {
@@ -227,6 +189,10 @@ export const WHO_AM_I_CONTENT = {
       cover: { src: "/books/de-lamour.webp", alt: "De l’amour — Stendhal" },
       translations: {
         en: { title: "De l’amour", author: "Stendhal" },
+        es: { title: "Del amor", author: "Stendhal" },
+        fr: { title: "De l’amour", author: "Stendhal" },
+        de: { title: "Über die Liebe", author: "Stendhal" },
+        hu: { title: "A szerelemről", author: "Stendhal" },
       },
     },
     {
@@ -266,7 +232,7 @@ export const WHO_AM_I_CONTENT = {
       },
     },
     {
-      id: "wimpy-kid",
+      id: "lolita",
       rank: 5,
       cover: { src: "https://m.media-amazon.com/images/I/51Oknho43qL._AC_UF1000,1000_QL80_.jpg", alt: "Cover of Lolita" },
       translations: {
@@ -314,9 +280,9 @@ export const WHO_AM_I_CONTENT = {
       translations: {
         en: { title: "Saturn Devouring His Son", artist: "Francisco de Goya" },
         es: { title: "Saturno devorando a su hijo", artist: "Francisco de Goya" },
-        fr: { title: "Saturne devorant un de ses fils", artist: "Francisco de Goya" },
+        fr: { title: "Saturne dévorant un de ses fils", artist: "Francisco de Goya" },
         de: { title: "Saturn verschlingt seinen Sohn", artist: "Francisco de Goya" },
-        hu: { title: "Saturnusz felfalja fiat", artist: "Francisco de Goya" },
+        hu: { title: "Szaturnusz felfalja fiát", artist: "Francisco de Goya" },
       },
     },
     {
@@ -329,10 +295,10 @@ export const WHO_AM_I_CONTENT = {
       },
       translations: {
         en: { title: "The Coronation of Napoleon", artist: "Jacques-Louis David" },
-        es: { title: "La coronacion de Napoleon", artist: "Jacques-Louis David" },
-        fr: { title: "Le Sacre de Napoleon", artist: "Jacques-Louis David" },
-        de: { title: "Die Kronung Napoleons", artist: "Jacques-Louis David" },
-        hu: { title: "Napoleon koronazasa", artist: "Jacques-Louis David" },
+        es: { title: "La coronación de Napoleón", artist: "Jacques-Louis David" },
+        fr: { title: "Le Sacre de Napoléon", artist: "Jacques-Louis David" },
+        de: { title: "Die Krönung Napoleons", artist: "Jacques-Louis David" },
+        hu: { title: "Napóleon koronázása", artist: "Jacques-Louis David" },
       },
     },
     {
@@ -346,7 +312,7 @@ export const WHO_AM_I_CONTENT = {
       translations: {
         en: { title: "Judith Beheading Holofernes", artist: "Caravaggio" },
         es: { title: "Judit decapitando a Holofernes", artist: "Caravaggio" },
-        fr: { title: "Judith decapitant Holopherne", artist: "Caravaggio" },
+        fr: { title: "Judith décapitant Holopherne", artist: "Caravaggio" },
         de: { title: "Judith enthauptet Holofernes", artist: "Caravaggio" },
         hu: { title: "Judit lefejezi Holoferneszt", artist: "Caravaggio" },
       },
@@ -362,9 +328,9 @@ export const WHO_AM_I_CONTENT = {
       translations: {
         en: { title: "The School of Athens", artist: "Raphael" },
         es: { title: "La escuela de Atenas", artist: "Rafael" },
-        fr: { title: "L'Ecole d'Athenes", artist: "Raphael" },
+        fr: { title: "L’École d’Athènes", artist: "Raphaël" },
         de: { title: "Die Schule von Athen", artist: "Raffael" },
-        hu: { title: "Az atheni iskola", artist: "Raffaello" },
+        hu: { title: "Az athéni iskola", artist: "Raffaello" },
       },
     },
     {
@@ -377,108 +343,10 @@ export const WHO_AM_I_CONTENT = {
       },
       translations: {
         en: { title: "Las Meninas", artist: "Diego Velazquez" },
-        es: { title: "Las Meninas", artist: "Diego Velazquez" },
-        fr: { title: "Les Menines", artist: "Diego Velazquez" },
-        de: { title: "Las Meninas", artist: "Diego Velazquez" },
-        hu: { title: "Las Meninas", artist: "Diego Velazquez" },
-      },
-    },
-  ],
-  worstBooks: [
-    {
-      id: "invisible",
-      rank: 3,
-      cover: { src: "https://m.media-amazon.com/images/I/61lxRx4FwmL._AC_UF1000,1000_QL80_.jpg", alt: "Cover of Invisible" },
-      translations: {
-        en: {
-          title: "Invisible",
-          author: "Eloy Moreno",
-          reason: "Pushes melodrama so hard that pacing drags and also not a fan of the shallow stereotypical main character",
-        },
-        es: {
-          title: "Invisible",
-          author: "Eloy Moreno",
-          reason: "Fuerza tanto el drama que el ritmo se hunde y los personajes quedan planos pese al tema.",
-        },
-        fr: {
-          title: "Invisible",
-          author: "Eloy Moreno",
-          reason: "Force le melodrame au point de ralentir le rythme et d'aplatir les personnages malgre le sujet.",
-        },
-        de: {
-          title: "Invisible",
-          author: "Eloy Moreno",
-          reason: "Schiebt den Melodram-Faktor so hoch, dass Tempo leidet und Figuren flach bleiben trotz des Themas.",
-        },
-        hu: {
-          title: "Invisible",
-          author: "Eloy Moreno",
-          reason: "Annyira tulnyomja a melodramat, hogy a tempó lelassul, raadasul a fo karakter sekely es sztereotip.",
-        },
-      },
-    },
-    {
-      id: "moi-malala",
-      rank: 2,
-      cover: { src: "https://m.media-amazon.com/images/I/81eTJvIeHaL.jpg", alt: "Cover of Moi Malala" },
-      translations: {
-        en: {
-          title: "Moi Malala",
-          author: "Malala Yousafzai",
-          reason: "Important story but editing feels patchy, with repetition and a uninspiring familly.",
-        },
-        es: {
-          title: "Yo soy Malala",
-          author: "Malala Yousafzai",
-          reason: "Historia importante pero la edicion es irregular, repetitiva y con una voz fantasma que no cuaja.",
-        },
-        fr: {
-          title: "Moi, Malala",
-          author: "Malala Yousafzai",
-          reason: "Histoire essentielle mais edition brouillonne, repetitions et une voix fantome qui ne prend jamais.",
-        },
-        de: {
-          title: "Ich bin Malala",
-          author: "Malala Yousafzai",
-          reason: "Wichtige Geschichte, aber holprig redigiert, voller Wiederholungen und fremder Stimme ohne echten Ton.",
-        },
-        hu: {
-          title: "En vagyok Malala",
-          author: "Malala Yousafzai",
-          reason: "Fontos tortenet, de a szerkesztes egyenetlen, tul sok benne az ismetles, es a csaladi hang sem eleg eros.",
-        },
-      },
-    },
-    {
-      id: "small-country",
-      rank: 1,
-      cover: { src: "https://m.media-amazon.com/images/I/81ykk6lKYoL._UF1000,1000_QL80_.jpg", alt: "Cover of Small Country" },
-      translations: {
-        en: {
-          title: "Small Country",
-          author: "Gael Faye",
-          reason: "Vivid setting but tone swings from lyrical to cliche. Also boring main character",
-        },
-        es: {
-          title: "Pequeno pais",
-          author: "Gael Faye",
-          reason: "Escenario vivo pero el tono oscila entre lirico y topico, con personajes planos y poco en juego.",
-        },
-        fr: {
-          title: "Petit Pays",
-          author: "Gael Faye",
-          reason: "Cadre vivant mais le ton va du poetique au cliche, laissant des personnages plats et peu d'enjeux.",
-        },
-        de: {
-          title: "Kleines Land",
-          author: "Gael Faye",
-          reason: "Setting farbig, doch der Ton schwankt zwischen lyrisch und klischeehaft, Figuren bleiben dunne.",
-        },
-        hu: {
-          title: "Small Country",
-          author: "Gael Faye",
-          reason: "Eros a kozeg, de a hangnem a lirikustol a klisesig ingadozik, es a fo karakter is unalmas.",
-        },
+        es: { title: "Las meninas", artist: "Diego Velázquez" },
+        fr: { title: "Les Ménines", artist: "Diego Velázquez" },
+        de: { title: "Las Meninas", artist: "Diego Velázquez" },
+        hu: { title: "Las Meninas", artist: "Diego Velázquez" },
       },
     },
   ],

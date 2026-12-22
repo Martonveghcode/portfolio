@@ -1,9 +1,160 @@
 // Data hub for projects and experience with per-language fields.
 // Add/edit items here: each entry has translations for en, es, fr, de, hu.
 
-import { KEYBOARD_DEMO_PATH, KEYBOARD_DEMO_POSTER } from "./projectMedia.js";
+import { KEYBOARD_DEMO_POSTER } from "./projectMedia.js";
 
 export const PROJECTS_CONTENT = [
+  {
+    id: "keyweft",
+    tech: ["Rust"],
+    links: { github: "https://github.com/Martonveghcode/KeyWeft" },
+    image: {
+      src: "/projects/keyweft.png",
+      alt: "KeyWeft keyboard layout with controls for key assignments and lighting",
+      altTranslations: {
+        es: "Distribución del teclado en KeyWeft con controles de asignación de teclas e iluminación",
+        fr: "Disposition du clavier dans KeyWeft avec des commandes pour les raccourcis et l’éclairage",
+        de: "Tastaturlayout in KeyWeft mit Einstellungen für Tastenbelegung und Beleuchtung",
+        hu: "A KeyWeft billentyűzetkiosztása a billentyűk hozzárendelésére és a világítás beállítására szolgáló vezérlőkkel",
+      },
+      width: 1475,
+      height: 830,
+    },
+    translations: {
+      en: {
+        title: "KeyWeft",
+        summary: "A reverse-engineered port of Razer Synapse with only the features I need, written entirely in Rust. Runs 15% faster, uses about a tenth of the RAM, and removes trackers and\u00a0spam.",
+      },
+      es: {
+        title: "KeyWeft",
+        summary: "Una adaptación de Razer Synapse mediante ingeniería inversa, escrita íntegramente en Rust y con solo las funciones que necesito. Funciona un 15 % más rápido, usa cerca de una décima parte de la RAM y elimina los rastreadores y el contenido no deseado.",
+      },
+      fr: {
+        title: "KeyWeft",
+        summary: "Un portage de Razer Synapse réalisé par rétro-ingénierie, entièrement écrit en Rust et limité aux fonctions dont j’ai besoin. Il est 15 % plus rapide, utilise environ dix fois moins de RAM et supprime les traceurs et le spam.",
+      },
+      de: {
+        title: "KeyWeft",
+        summary: "Eine per Reverse Engineering erstellte Portierung von Razer Synapse, komplett in Rust geschrieben und auf die Funktionen beschränkt, die ich brauche. Sie läuft 15 % schneller, benötigt etwa ein Zehntel des RAM und entfernt Tracker und Spam.",
+      },
+      hu: {
+        title: "KeyWeft",
+        summary: "A Razer Synapse visszafejtésével készült, teljesen Rustban írt port, amely csak a számomra szükséges funkciókat tartalmazza. 15%-kal gyorsabb, körülbelül tizedannyi memóriát használ, és eltávolítja a követőket és a kéretlen tartalmakat.",
+      },
+    },
+  },
+  {
+    id: "clockr",
+    tech: ["Desktop", "Time Tracking"],
+    links: { github: "https://github.com/Martonveghcode/ClockR" },
+    image: {
+      src: "/projects/clockr.png",
+      alt: "ClockR desktop dashboard with a timer, project selector, and recent entries",
+      altTranslations: {
+        es: "Panel de ClockR con temporizador, selector de proyectos y registros recientes",
+        fr: "Tableau de bord ClockR avec chronomètre, sélecteur de projet et saisies récentes",
+        de: "ClockR-Übersicht mit Zeiterfassung, Projektauswahl und letzten Einträgen",
+        hu: "A ClockR áttekintő felülete időmérővel, projektválasztóval és a legutóbbi bejegyzésekkel",
+      },
+      width: 1202,
+      height: 675,
+    },
+    translations: {
+      en: {
+        title: "ClockR",
+        summary: "A desktop time tracker with automatic tracking for apps or websites, project organization, and reports. An automatic transcription setting for quickly describing what I did during a tracked time frame.",
+      },
+      es: {
+        title: "ClockR",
+        summary: "Un gestor de tiempo de escritorio con seguimiento automático de aplicaciones o sitios web, organización por proyectos e informes. La transcripción automática permite describir rápidamente qué hice durante una sesión registrada.",
+      },
+      fr: {
+        title: "ClockR",
+        summary: "Une application de bureau pour suivre automatiquement le temps passé dans les applications ou sur les sites web, organiser le travail par projet et consulter des rapports. La transcription automatique permet de décrire rapidement mon activité pendant une période enregistrée.",
+      },
+      de: {
+        title: "ClockR",
+        summary: "Eine Desktop-App mit automatischer Zeiterfassung für Programme oder Websites, Projektverwaltung und Berichten. Mit der automatischen Transkription kann ich schnell beschreiben, was ich während eines erfassten Zeitraums gemacht habe.",
+      },
+      hu: {
+        title: "ClockR",
+        summary: "Asztali időkövető alkalmazás automatikus alkalmazás- és webhelykövetéssel, projektkezeléssel és jelentésekkel. Az automatikus átírással gyorsan rögzíthetem, mit csináltam a mért idő alatt.",
+      },
+    },
+  },
+  {
+    id: "handwriting-pipeline",
+    tech: ["Python", "Imaging"],
+    links: {
+      github: "https://github.com/Martonveghcode/Handwriting-formatting-pipeline",
+    },
+    image: {
+      src: "/projects/handwriting-formatting-pipeline.png",
+      alt: "Preview of Handwriting generation pipeline",
+      width: 759,
+      height: 470,
+    },
+    translations: {
+      en: {
+        title: "Handwriting generation pipeline",
+        summary:
+          "A full rewrite of MTYH for Windows, with added features that make it easier to create PDFs in bulk. The pipeline converts text into the user’s handwriting and lays it out neatly in a PDF.",
+      },
+      es: {
+        title: "Generación de escritura manuscrita",
+        summary:
+          'Una extension/pipeline para "My Text in Your Handwriting" de Thaines. Incluye formateo de texto, soporte limitado de Unicode->ASCII, un pipeline de formateo para impresion y macros/utilidades para procesar datos de entrenamiento, ademas de una hoja de entrenamiento recomendada.',
+      },
+      fr: {
+        title: "Génération d’écriture manuscrite",
+        summary:
+          'Une extension/pipeline pour "My Text in Your Handwriting" de Thaines. Elle comprend le formatage du texte, une prise en charge limitee de Unicode->ASCII, un pipeline de mise en page pour l\'impression, ainsi que des macros/outils de traitement des donnees d\'entrainement, plus une feuille d\'entrainement recommandee.',
+      },
+      de: {
+        title: "Automatisierte Handschrifterzeugung",
+        summary:
+          'Eine Erweiterung/Pipeline fur "My Text in Your Handwriting" von Thaines. Enthalt Textformatierung, begrenzte Unicode->ASCII-Unterstutzung, eine Druckformatierungs-Pipeline sowie Makros/Tools zur Verarbeitung von Trainingsdaten plus ein empfohlenes Trainingsblatt.',
+      },
+      hu: {
+        title: "Automatikus kézírás-generálás",
+        summary:
+          'Egy kiegeszites/pipeline a Thaines-fele "My Text in Your Handwriting" projekthez. Tartalmaz szovegformazast, korlatozott Unicode->ASCII tamogatast, egy nyomtatasra optimalizalt formazasi pipeline-t, valamint tanitoadat-feldolgozo makrokat/eszkozoket, plusz egy ajanlott gyakorlolapot.',
+      },
+    },
+  },
+  {
+    id: "osearch",
+    tech: ["Open WebUI", "Tor", "Ahmia"],
+    links: { github: "https://github.com/Martonveghcode/Osearch" },
+    image: {
+      src: "/projects/osearch.png",
+      alt: "Osearch in Open WebUI showing a research session with search results and source citations",
+      width: 2560,
+      height: 1390,
+    },
+    translations: {
+      en: {
+        title: "Osearch",
+        summary: "A privacy-focused AI research interface for Windows that brings direct web search, optional Tor routing, and Ahmia search into Open WebUI. Includes prompt injection safeguards and other security features.",
+      },
+      es: {
+        title: "Osearch",
+        summary: "Una interfaz de investigación con IA para Windows que incorpora búsqueda web directa, conexión opcional mediante Tor y búsqueda con Ahmia en Open WebUI. Incluye protecciones contra la inyección de instrucciones y otras funciones de seguridad.",
+      },
+      fr: {
+        title: "Osearch",
+        summary: "Une interface de recherche assistée par IA pour Windows, axée sur la confidentialité, avec recherche web directe, routage facultatif via Tor et recherche Ahmia dans Open WebUI. Elle inclut des protections contre l’injection d’instructions et d’autres mesures de sécurité.",
+      },
+      de: {
+        title: "Osearch",
+        summary: "Eine KI-Rechercheoberfläche für Windows mit Fokus auf Datenschutz. Sie integriert direkte Websuche, optionales Tor-Routing und die Ahmia-Suche in Open WebUI und bietet Schutzmaßnahmen gegen Prompt-Injection sowie weitere Sicherheitsfunktionen.",
+      },
+      hu: {
+        title: "Osearch",
+        summary: "Adatvédelemre összpontosító MI-kutatófelület Windowsra, amely közvetlen webes keresést, opcionális Tor-kapcsolatot és Ahmia-keresést ad az Open WebUI-hoz. Védelmet nyújt az utasításbefecskendezés ellen, és egyéb biztonsági funkciókat is tartalmaz.",
+      },
+    },
+  },
   {
     id: "dartvision",
     tech: ["Python", "OpenCV", "Computer Vision"],
@@ -45,47 +196,6 @@ export const PROJECTS_CONTENT = [
     },
   },
   {
-    id: "ti-nspire-cxii-custom-keyboard-remap",
-    tech: ["C", "Ndless", "RAM Hooks"],
-    links: {
-      github: "https://github.com/Martonveghcode/tiNspire-CXii-keyboard-remap",
-    },
-    image: {
-      src: KEYBOARD_DEMO_POSTER,
-      demoPath: KEYBOARD_DEMO_PATH,
-      alt: "TI Nspire CX II keyboard remap demo",
-      width: 892,
-      height: 652,
-    },
-    translations: {
-      en: {
-        title: "TI-Nspire CX II Custom Keyboard Remap",
-        summary:
-          "A small Ndless app that rewrites alphabetic key events into a QWERTY-style layout on the TI-Nspire CX II CAS, while leaving modifiers and non-letter keys alone.",
-      },
-      es: {
-        title: "TI-Nspire CX II Custom Keyboard Remap",
-        summary:
-          "Reasigna la entrada alfabética en la TI-Nspire CX II CAS a una distribución de estilo QWERTY mediante un hook de RAM de Ndless en la cola de eventos del sistema, haciendo la escritura más familiar mientras conserva el comportamiento nativo del teclado de la calculadora.",
-      },
-      fr: {
-        title: "TI-Nspire CX II Custom Keyboard Remap",
-        summary:
-          "Remappe la saisie alphabétique sur la TI-Nspire CX II CAS en une disposition de type QWERTY grâce à un hook RAM Ndless sur la file d'événements du système, rendant la frappe plus familière tout en préservant le comportement natif du clavier de la calculatrice",
-      },
-      de: {
-        title: "TI-Nspire CX II Custom Keyboard Remap",
-        summary:
-          "Ordnet die alphabetische Eingabe auf dem TI-Nspire CX II CAS mithilfe eines Ndless-RAM-Hooks in der Ereigniswarteschlange des Betriebssystems einem QWERTY-ähnlichen Layout zu, wodurch das Tippen vertrauter wird, während das native Tastaturverhalten des Rechners erhalten bleibt.",
-      },
-      hu: {
-        title: "TI-Nspire CX II Custom Keyboard Remap",
-        summary:
-          "A TI-Nspire CX II CAS betűbevitelét QWERTY-stílusú kiosztásra alakítja egy Ndless RAM-hook segítségével az operációs rendszer eseménysorán, ismerősebbé téve a gépelést, miközben megőrzi a számológép natív billentyűzetműködését.",
-      },
-    },
-  },
-  {
     id: "macro-recorder-plus",
     tech: ["Python", "PySide6", "Automation"],
     links: {
@@ -101,27 +211,193 @@ export const PROJECTS_CONTENT = [
       en: {
         title: "Macro Recorder +",
         summary:
-          "A Windows desktop app for recording keyboard and mouse input, editing each action, and exporting the finished workflow as a Python script or executable. It handles complex sequences and records input at native speed.",
+          "A custom macro recorder that captures mouse and keyboard input at native speed, supports complex image recognition workflows, and exports macros as .exe or Python files.",
       },
       es: {
         title: "Macro Recorder +",
         summary:
-          "El grabador de macros que realmente funciona. App de escritorio para Windows hecha con Python y PySide6 para grabar, editar, reproducir y exportar flujos de teclado y raton. Exporta a .py y .exe para que tus macros se ejecuten sin esfuerzo. Totalmente de codigo abierto y gratis.",
+          "Una grabadora de macros personalizada que captura el ratón y el teclado a velocidad nativa, admite flujos complejos de reconocimiento de imágenes y exporta las macros como archivos .exe o de Python.",
       },
       fr: {
         title: "Macro Recorder +",
         summary:
-          "L'enregistreur de macros qui fonctionne vraiment. App de bureau Windows construite avec Python et PySide6 pour enregistrer, modifier, rejouer et exporter des flux clavier-souris. Exporte en .py et .exe pour faire tourner vos macros sans effort. Entierement open source et gratuit.",
+          "Un enregistreur de macros sur mesure qui capture la souris et le clavier à leur vitesse d’origine, prend en charge les scénarios complexes de reconnaissance d’images et exporte les macros en fichiers .exe ou Python.",
       },
       de: {
         title: "Macro Recorder +",
         summary:
-          "Der Makrorekorder, der wirklich funktioniert. Windows-Desktop-App mit Python und PySide6 zum Aufzeichnen, Bearbeiten, Wiedergeben und Exportieren von Tastatur- und Mausablaufen. Exportiert nach .py und .exe, damit deine Makros reibungslos laufen. Vollstandig open source und kostenlos.",
+          "Ein eigener Makrorekorder, der Maus- und Tastatureingaben in Originalgeschwindigkeit aufzeichnet, komplexe Abläufe mit Bilderkennung unterstützt und Makros als EXE- oder Python-Dateien exportiert.",
       },
       hu: {
         title: "Macro Recorder +",
         summary:
-          "A makrorogzito, ami tenyleg mukodik. Windows asztali app Python es PySide6 alapon, billentyuzet- es egerfolyamatok rogzitesehez, szerkesztesehez, lejatszasahoz es exportalasahoz. .py es .exe formatumba exportal, hogy a makroid konnyeden fussanak. Teljesen nyilt forraskodu es ingyenes.",
+          "Egy egyedi makrórögzítő, amely eredeti sebességgel rögzíti az egér- és billentyűzetműveleteket, összetett képfelismerési munkafolyamatokat kezel, és a makrókat .exe- vagy Python-fájlként exportálja.",
+      },
+    },
+  },
+  {
+    id: "chess-anki-maker",
+    tech: ["React", "TypeScript", "Python", "Anki"],
+    links: {
+      github: "https://github.com/Martonveghcode/chess-anki-maker",
+    },
+    image: {
+      src: "/projects/chess-anki-maker-practice.png",
+      alt: "Chess Anki Maker practice screen with a board and move controls",
+      altTranslations: {
+        es: "Pantalla de práctica de Chess Anki Maker",
+        fr: "Écran d’entraînement de Chess Anki Maker",
+        de: "Trainingsansicht von Chess Anki Maker",
+        hu: "A Chess Anki Maker gyakorlófelülete",
+      },
+      width: 2560,
+      height: 1390,
+    },
+    translations: {
+      en: {
+        title: "Chess Anki Maker",
+        summary:
+          "Build interactive chess decks in Anki. Play move sequences and solve puzzles on the cards to learn openings and practice lines suggested by a chess engine.",
+      },
+      es: {
+        title: "Chess Anki Maker",
+        summary:
+          "Crea barajas de ajedrez interactivas en Anki. Reproduce secuencias de jugadas y resuelve problemas dentro de las tarjetas para aprender aperturas y practicar variantes sugeridas por un motor de ajedrez.",
+      },
+      fr: {
+        title: "Chess Anki Maker",
+        summary:
+          "Créez des paquets d’échecs interactifs dans Anki. Rejouez des suites de coups et résolvez des problèmes sur les cartes pour apprendre des ouvertures et pratiquer des variantes suggérées par un moteur d’échecs.",
+      },
+      de: {
+        title: "Chess Anki Maker",
+        summary:
+          "Erstelle interaktive Schachdecks in Anki. Spiele Zugfolgen nach und löse Aufgaben direkt auf den Karten, um Eröffnungen zu lernen und von einer Schach-Engine vorgeschlagene Varianten zu üben.",
+      },
+      hu: {
+        title: "Chess Anki Maker",
+        summary:
+          "Készíts interaktív sakkpaklikat az Ankiban. Játssz végig lépéssorokat és oldj meg feladványokat a kártyákon, hogy megnyitásokat és sakkmotor által javasolt változatokat gyakorolj.",
+      },
+    },
+  },
+  {
+    id: "ti-nspire-cxii-custom-keyboard-remap",
+    tech: ["C", "Ndless", "RAM Hooks"],
+    links: {
+      github: "https://github.com/Martonveghcode/tiNspire-CXii-keyboard-remap",
+    },
+    image: {
+      src: KEYBOARD_DEMO_POSTER,
+      alt: "TI Nspire CX II keyboard remap demo",
+      width: 892,
+      height: 652,
+    },
+    translations: {
+      en: {
+        title: "TI-Nspire CX II Custom Keyboard Remap",
+        summary:
+          "A small Ndless app that rewrites alphabetic key events(the keyboard layout) into a QWERTY-style layout on the TI-Nspire CX II CAS, while leaving modifiers and non-letter keys alone.",
+      },
+      es: {
+        title: "Teclado personalizado para TI-Nspire CX II",
+        summary:
+          "Una pequeña aplicación de Ndless que reasigna la entrada alfabética de la TI-Nspire CX II CAS a una distribución QWERTY y conserva los modificadores y las teclas que no son letras.",
+      },
+      fr: {
+        title: "Remappage du clavier de la TI-Nspire CX II",
+        summary:
+          "Une petite application Ndless qui remappe les touches alphabétiques de la TI-Nspire CX II CAS en QWERTY et conserve le comportement des modificateurs et des autres touches.",
+      },
+      de: {
+        title: "Eigene Tastenbelegung für den TI-Nspire CX II",
+        summary:
+          "Eine kleine Ndless-App, die die Buchstabeneingabe des TI-Nspire CX II CAS auf ein QWERTY-Layout umstellt. Modifikatortasten und alle übrigen Tasten behalten ihr Verhalten.",
+      },
+      hu: {
+        title: "Egyéni billentyűkiosztás a TI-Nspire CX II-höz",
+        summary:
+          "Egy kis Ndless-alkalmazás, amely a TI-Nspire CX II CAS betűbevitelét QWERTY-kiosztásra alakítja. A módosítóbillentyűk és a nem betűt bevivő gombok változatlanul működnek.",
+      },
+    },
+  },
+  {
+    id: "habitro",
+    tech: ["Python", "SQLite", "Education"],
+    links: {
+      github: "https://github.com/Martonveghcode/Habitro",
+    },
+    image: {
+      src: "/projects/habitro.png",
+      alt: "Preview of Habitro",
+      width: 1379,
+      height: 776,
+    },
+    translations: {
+      en: {
+        title: "Habitro",
+        summary:
+          "A daily practice system I use to study Catalan vocabulary and syntax. It mixes exercises each day so I can review other school material, memorise answers to test questions, and revisit concepts I want to retain.",
+      },
+      es: {
+        title: "Habitro",
+        summary:
+          "Un sistema de práctica diaria que uso para estudiar vocabulario y sintaxis del catalán. Combina ejercicios a diario para repasar otras materias, memorizar respuestas de examen y volver a conceptos que quiero retener.",
+      },
+      fr: {
+        title: "Habitro",
+        summary:
+          "Un système d’entraînement quotidien que j’utilise pour travailler le vocabulaire et la syntaxe du catalan. Il combine chaque jour des exercices pour réviser d’autres matières, mémoriser des réponses d’examen et revoir les notions que je veux retenir.",
+      },
+      de: {
+        title: "Habitro",
+        summary:
+          "Ein tägliches Übungssystem, mit dem ich katalanischen Wortschatz und Satzbau lerne. Es mischt jeden Tag Aufgaben, damit ich auch anderen Schulstoff wiederholen, Prüfungsantworten lernen und wichtige Konzepte auffrischen kann.",
+      },
+      hu: {
+        title: "Habitro",
+        summary:
+          "Napi gyakorlórendszer, amellyel katalán szókincset és mondattant tanulok. Minden nap különféle feladatokat állít össze, hogy más tantárgyak anyagát is ismételhessem, válaszokat tanuljak meg, és később visszatérjek a fontos fogalmakhoz.",
+      },
+    },
+  },
+  {
+    id: "calendar",
+    tech: ["React", "Automation"],
+    links: {
+      github: "https://github.com/Martonveghcode/calendar",
+    },
+    image: {
+      src: "/projects/homework-calendar-dashboard.png",
+      alt: "Preview of Homework Calendar",
+      width: 1505,
+      height: 940,
+    },
+    translations: {
+      en: {
+        title: "Homework Calendar",
+        summary:
+          "One of my first projects, this tool helped me add homework to my calendar. I now use AI agents to create homework and test entries automatically.",
+      },
+      es: {
+        title: "Calendario de deberes",
+        summary:
+          "Una de mis primeras herramientas, que me ayudaba a añadir deberes a mi calendario. Ahora uso agentes de IA para crear automáticamente las entradas de deberes y exámenes.",
+      },
+      fr: {
+        title: "Calendrier des devoirs",
+        summary:
+          "L’un de mes premiers projets, cet outil m’aidait à ajouter mes devoirs à mon agenda. J’utilise désormais des agents d’IA pour créer automatiquement les entrées de devoirs et d’examens.",
+      },
+      de: {
+        title: "Hausaufgabenkalender",
+        summary:
+          "Eines meiner ersten Projekte. Mit diesem Werkzeug habe ich Hausaufgaben in meinen Kalender eingetragen. Heute nutze ich KI-Agenten, um Einträge für Hausaufgaben und Prüfungen automatisch zu erstellen.",
+      },
+      hu: {
+        title: "Házi feladatok naptára",
+        summary:
+          "Az egyik első projektem: ezzel az eszközzel írtam be a házi feladatokat a naptáramba. Ma már MI-ügynökökkel hozom létre automatikusan a feladatok és dolgozatok bejegyzéseit.",
       },
     },
   },
@@ -148,193 +424,27 @@ export const PROJECTS_CONTENT = [
       en: {
         title: "Marvella Design",
         summary:
-          "My startup idea is a multilingual web design service with clearly priced one-time packages, optional paid add-ons, and monthly plans. Pricing is roughly 50–70% below the industry standard.",
+          "My first startup idea is a multilingual web design service with clearly priced one-time packages, optional paid add-ons, and monthly plans. Pricing is roughly 50–70% below the industry standard. Failed for now.",
       },
       es: {
         title: "Marvella Design",
         summary:
-          "Mi primera idea de startup: un servicio multilingüe de diseño web con paquetes claros de pago único, un portal de clientes y una experiencia adaptable.",
+          "Mi primera idea de startup es un servicio multilingüe de diseño web con paquetes de pago único y precios claros, extras opcionales de pago y planes mensuales. Los precios son aproximadamente un 50–70 % inferiores a los habituales del sector. Por ahora no prosperó.",
       },
       fr: {
         title: "Marvella Design",
         summary:
-          "Ma première idée de startup : un service multilingue de création de sites web avec des forfaits clairs à paiement unique, un portail client et une expérience adaptative.",
+          "Ma première idée de startup est un service multilingue de création de sites web avec des forfaits à paiement unique aux prix clairs, des options payantes et des formules mensuelles. Les prix sont environ 50 à 70 % plus bas que ceux du secteur. Le projet n’a pas abouti pour l’instant.",
       },
       de: {
         title: "Marvella Design",
         summary:
-          "Meine erste Startup-Idee: ein mehrsprachiger Webdesign-Service mit klaren Einmalpreis-Paketen, Kundenportal und responsiver Nutzerführung.",
+          "Meine erste Startup-Idee ist ein mehrsprachiger Webdesign-Service mit klar bepreisten Einmalpaketen, kostenpflichtigen Extras und Monatsplänen. Die Preise liegen etwa 50–70 % unter dem Branchendurchschnitt. Das Vorhaben ist vorerst gescheitert.",
       },
       hu: {
         title: "Marvella Design",
         summary:
-          "Az első startupötletem: többnyelvű webdesign-szolgáltatás egyértelmű, egyszeri díjas csomagokkal, ügyfélportállal és reszponzív ügyfélúttal.",
-      },
-    },
-  },
-  {
-    id: "calendar",
-    tech: ["React", "Automation"],
-    links: {
-      github: "https://github.com/Martonveghcode/calendar",
-    },
-    image: {
-      src: "/projects/homework-calendar-dashboard.png",
-      alt: "Preview of Homework Calendar",
-      width: 1505,
-      height: 940,
-    },
-    translations: {
-      en: {
-        title: "Homework Calendar",
-        summary:
-          "One of my first projects, this tool helped me add homework to my calendar. I now use AI agents to create homework and test entries automatically.",
-      },
-      es: {
-        title: "Homework Calendar",
-        summary:
-          "Lesson Calendar es una aplicacion de una sola pagina hecha con Vite, React y Tailwind que ayuda a los estudiantes a gestionar clases recurrentes y enviar eventos de Clase/Examen/Deberes a Google Calendar.",
-      },
-      fr: {
-        title: "Homework Calendar",
-        summary:
-          "Lesson Calendar est une application monopage en Vite, React et Tailwind qui aide les eleves a gerer des cours recurrents et a envoyer des evenements Cours/Controle/Devoirs vers Google Calendar.",
-      },
-      de: {
-        title: "Homework Calendar",
-        summary:
-          "Lesson Calendar ist eine Single-Page-App mit Vite, React und Tailwind, die Schulerinnen und Schulern hilft, wiederkehrende Stunden zu verwalten und Unterrichts-, Test- und Hausaufgaben-Ereignisse in Google Calendar zu ubertragen.",
-      },
-      hu: {
-        title: "Homework Calendar",
-        summary:
-          "A Lesson Calendar egy Vite + React + Tailwind alapu egyoldalas alkalmazas, amely segit a diakoknak az ismetlodo orak kezeleseben, es Ora/Dolgozat/Hazi feladat esemenyeket kuld a Google Calendarba.",
-      },
-    },
-  },
-  {
-    id: "handwriting-pipeline",
-    tech: ["Python", "Imaging"],
-    links: {
-      github: "https://github.com/Martonveghcode/Handwriting-formatting-pipeline",
-    },
-    image: {
-      src: "/projects/handwriting-formatting-pipeline.png",
-      alt: "Preview of Handwriting generation pipeline",
-      width: 759,
-      height: 470,
-    },
-    translations: {
-      en: {
-        title: "Handwriting generation pipeline",
-        summary:
-          "A full rewrite of MTYH for Windows, with added features that make it easier to create PDFs in bulk. The pipeline converts text into the user’s handwriting and lays it out neatly in a PDF.",
-      },
-      es: {
-        title: "Handwriting generation pipeline",
-        summary:
-          'Una extension/pipeline para "My Text in Your Handwriting" de Thaines. Incluye formateo de texto, soporte limitado de Unicode->ASCII, un pipeline de formateo para impresion y macros/utilidades para procesar datos de entrenamiento, ademas de una hoja de entrenamiento recomendada.',
-      },
-      fr: {
-        title: "Handwriting generation pipeline",
-        summary:
-          'Une extension/pipeline pour "My Text in Your Handwriting" de Thaines. Elle comprend le formatage du texte, une prise en charge limitee de Unicode->ASCII, un pipeline de mise en page pour l\'impression, ainsi que des macros/outils de traitement des donnees d\'entrainement, plus une feuille d\'entrainement recommandee.',
-      },
-      de: {
-        title: "Handwriting generation pipeline",
-        summary:
-          'Eine Erweiterung/Pipeline fur "My Text in Your Handwriting" von Thaines. Enthalt Textformatierung, begrenzte Unicode->ASCII-Unterstutzung, eine Druckformatierungs-Pipeline sowie Makros/Tools zur Verarbeitung von Trainingsdaten plus ein empfohlenes Trainingsblatt.',
-      },
-      hu: {
-        title: "Handwriting generation pipeline",
-        summary:
-          'Egy kiegeszites/pipeline a Thaines-fele "My Text in Your Handwriting" projekthez. Tartalmaz szovegformazast, korlatozott Unicode->ASCII tamogatast, egy nyomtatasra optimalizalt formazasi pipeline-t, valamint tanitoadat-feldolgozo makrokat/eszkozoket, plusz egy ajanlott gyakorlolapot.',
-      },
-    },
-  },
-  {
-    id: "chess-anki-maker",
-    tech: ["React", "TypeScript", "Python", "Anki"],
-    links: {
-      github: "https://github.com/Martonveghcode/chess-anki-maker",
-    },
-    image: {
-      src: "/projects/chess-anki-maker.png",
-      alt: "Chess Anki Maker board editor",
-      altTranslations: {
-        es: "Editor de tablero de Chess Anki Maker",
-        fr: "Éditeur d'échiquier de Chess Anki Maker",
-        de: "Bretteditor von Chess Anki Maker",
-        hu: "A Chess Anki Maker sakktábla-szerkesztője",
-      },
-      width: 1127,
-      height: 1088,
-    },
-    translations: {
-      en: {
-        title: "Chess Anki Maker",
-        summary:
-          "A local tool for building interactive chess decks in Anki. Play through move sequences and solve puzzles directly on the cards. It’s great for learning openings and practicing engine-recommended lines.",
-      },
-      es: {
-        title: "Chess Anki Maker",
-        summary:
-          "Un editor local para crear tarjetas de ajedrez normales o interactivas, grabar secuencias de jugadas y exportar mazos listos para Anki.",
-      },
-      fr: {
-        title: "Chess Anki Maker",
-        summary:
-          "Un éditeur local pour créer des cartes d'échecs classiques ou interactives, enregistrer des suites de coups et exporter des paquets prêts pour Anki.",
-      },
-      de: {
-        title: "Chess Anki Maker",
-        summary:
-          "Ein lokaler Editor zum Erstellen normaler oder interaktiver Schachkarten, Aufzeichnen von Zugfolgen und Exportieren fertiger Anki-Decks.",
-      },
-      hu: {
-        title: "Chess Anki Maker",
-        summary:
-          "Helyi szerkesztő hagyományos vagy interaktív sakk-kártyák készítéséhez, lépéssorok rögzítéséhez és Anki-importálásra kész paklik exportálásához.",
-      },
-    },
-  },
-  {
-    id: "habitro",
-    tech: ["Python", "SQLite", "Education"],
-    links: {
-      github: "https://github.com/Martonveghcode/Habitro",
-    },
-    image: {
-      src: "/projects/habitro.png",
-      alt: "Preview of Habitro",
-      width: 1379,
-      height: 776,
-    },
-    translations: {
-      en: {
-        title: "Habitro",
-        summary:
-          "A daily practice system I use to study Catalan vocabulary and syntax and memorise other material through repetition.",
-      },
-      es: {
-        title: "Habitro",
-        summary:
-          "Un sistema de aprendizaje diario optimizado para retener y aprender material escolar. Tiene seguimiento individualizado del rendimiento con SQLite y un flujo de estudio diario; en mi caso incluye gramatica espanola, catalan y ejercicios de matematicas que hago cada dia.",
-      },
-      fr: {
-        title: "Habitro",
-        summary:
-          "Un systeme d'apprentissage quotidien optimise pour retenir et apprendre les matieres scolaires. Il inclut un suivi individualise des performances avec SQLite et un flux de travail quotidien; dans mon cas, il couvre la grammaire espagnole, le catalan et des exercices de mathematiques que je fais chaque jour.",
-      },
-      de: {
-        title: "Habitro",
-        summary:
-          "Ein tagliches Lernsystem, optimiert zum Behalten und Lernen von Schulstoff. Es bietet individuelles SQLite-basiertes Leistungstracking und einen taglichen Lernablauf; in meinem Fall umfasst es spanische Grammatik, Katalanisch und Mathematikubungen, die ich jeden Tag mache.",
-      },
-      hu: {
-        title: "Habitro",
-        summary:
-          "Napi tanulasi rendszer, amely az iskolai anyag megtartasara es megtanulasara van optimalizalva. Egyeni, SQLite-alapu teljesitmenykovetest es napi tanulasi workflow-t hasznal; az en esetemben spanyol nyelvtant, katalant es napi matematika feladatokat tartalmaz.",
+          "Az első startupötletem egy többnyelvű webdesign-szolgáltatás egyértelmű árú, egyszeri díjas csomagokkal, választható fizetős extrákkal és havi előfizetésekkel. Az árak nagyjából 50–70%-kal alacsonyabbak az iparági átlagnál. Egyelőre nem vált be.",
       },
     },
   },
@@ -351,19 +461,19 @@ export const EXPERIENCE_CONTENT = [
       },
       es: {
         title: "Casal de s'Escorxador - Voluntariado",
-        detail: "Apoyo voluntario a personas mayores con demencia, ayudando en actividades diarias, compania y rutinas supervisadas de cuidado.",
+        detail: "Apoyo voluntario a personas mayores con demencia en actividades cotidianas, acompañamiento y rutinas de cuidado supervisado.",
       },
       fr: {
-        title: "Casal de s'Escorxador - Benevolat",
-        detail: "Soutien benevole a des personnes agees atteintes de demence, avec aide aux activites quotidiennes, compagnie et routines de soin supervisees.",
+        title: "Casal de s'Escorxador - Bénévolat",
+        detail: "Accompagnement bénévole de personnes âgées atteintes de démence pendant les activités quotidiennes et les soins supervisés.",
       },
       de: {
         title: "Casal de s'Escorxador - Freiwilligenarbeit",
-        detail: "Freiwillige Unterstutzung alterer Menschen mit Demenz, mit Hilfe bei Alltagsaktivitaten, Gesellschaft und betreuten Pflegeablaufen.",
+        detail: "Ehrenamtliche Unterstützung älterer Menschen mit Demenz im Alltag, durch Gesellschaft und bei betreuten Pflegeroutinen.",
       },
       hu: {
-        title: "Casal de s'Escorxador - Onkentes munka",
-        detail: "Onkentes tamogatas demenciaval elo idos embereknek, segitseggel a napi tevekenysegekben, tarsas jelenlettel es felugyelt gondozasi rutinokkal.",
+        title: "Casal de s'Escorxador - Önkéntes munka",
+        detail: "Demenciával élő idősek önkéntes támogatása a mindennapi tevékenységekben, társasággal és felügyelt gondozási feladatokban.",
       },
     },
   },
@@ -376,10 +486,10 @@ export const EXPERIENCE_CONTENT = [
         detail:
           "Supported the remote management of short-term rental apartments by coordinating guest communications, monitoring bookings, updating listings, and assisting with administrative tasks through digital tools such as Booking.com and Hotelgram. Observed issue-resolution workflows involving maintenance, cleaning, and client support.",
       },
-      es: { title: "Budapest Design Apartments - Practicas", detail: "Coordinacion de clientes y flujos administrativos." },
-      fr: { title: "Budapest Design Apartments - Stage", detail: "Coordination clients et flux administratifs." },
-      de: { title: "Budapest Design Apartments - Praktikum", detail: "Kundenkoordination und administrative Ablaufe." },
-      hu: { title: "Budapest Design Apartments - Gyakornok", detail: "Ugyfelkoordinacio es adminisztrativ workflow-k." },
+      es: { title: "Budapest Design Apartments - Prácticas", detail: "Apoyé la gestión a distancia de alquileres de corta estancia: atendí a los huéspedes, hice seguimiento de reservas, actualicé anuncios y ayudé con tareas administrativas en Booking.com y Hotelgram. Observé cómo se coordinaban las incidencias de mantenimiento, limpieza y atención al cliente." },
+      fr: { title: "Budapest Design Apartments - Stage", detail: "J’ai aidé à gérer à distance des locations de courte durée, en échangeant avec les voyageurs, en suivant les réservations, en mettant les annonces à jour et en utilisant Booking.com et Hotelgram pour les tâches administratives. J’ai observé la coordination des interventions de maintenance, de ménage et d’assistance aux clients." },
+      de: { title: "Budapest Design Apartments - Praktikum", detail: "Ich unterstützte die Fernverwaltung von Kurzzeitmietwohnungen. Dazu gehörten Gästekommunikation, Buchungskontrolle, die Pflege von Inseraten und Verwaltungsaufgaben mit Booking.com und Hotelgram. Ich verfolgte, wie Probleme mit Wartung, Reinigung und Kundendienst gelöst wurden." },
+      hu: { title: "Budapest Design Apartments - Gyakornok", detail: "Rövid távra kiadott apartmanok távoli kezelésében segítettem: kapcsolatot tartottam a vendégekkel, követtem a foglalásokat, frissítettem a hirdetéseket, és a Booking.com, illetve a Hotelgram használatával adminisztratív feladatokat végeztem. Megismertem a karbantartási, takarítási és ügyfélszolgálati problémák kezelését." },
     },
   },
   {
@@ -392,20 +502,20 @@ export const EXPERIENCE_CONTENT = [
           "Supported daily nautical operations by assisting with event and training logistics, preparing and maintaining kayak/canoe equipment, coordinating with coaches, and observing athlete development through structured sessions, safety routines, and on-site team support.",
       },
       es: {
-        title: "Real Club Nautico de Palma - Practicas",
-        detail: "Logistica de eventos, apoyo al equipo en sitio asi como supervision del equipo de regatas.",
+        title: "Real Club Náutico de Palma - Prácticas",
+        detail: "Colaboré en la logística de eventos y entrenamientos, preparé y mantuve material de kayak y canoa y coordiné tareas con los entrenadores. Observé la evolución de los deportistas durante las sesiones, los procedimientos de seguridad y el apoyo al equipo en las instalaciones.",
       },
       fr: {
-        title: "Real Club Nautico de Palma - Stage",
-        detail: "Logistique des evenements, support de l'equipe sur site ainsi que le suivi de l'equipe de course.",
+        title: "Real Club Náutico de Palma - Stage",
+        detail: "J’ai aidé à organiser les événements et les entraînements, à préparer et entretenir le matériel de kayak et de canoë et à coordonner les tâches avec les entraîneurs. J’ai observé la progression des athlètes, les procédures de sécurité et l’accompagnement de l’équipe sur place.",
       },
       de: {
-        title: "Real Club Nautico de Palma - Praktikum",
-        detail: "Eventlogistik, Unterstutzung des Teams vor Ort sowie Uberwachung des Rennteams.",
+        title: "Real Club Náutico de Palma - Praktikum",
+        detail: "Ich half bei der Logistik für Veranstaltungen und Trainings, bereitete Kajak- und Kanuausrüstung vor, wartete sie und stimmte Aufgaben mit den Trainern ab. Dabei beobachtete ich die Entwicklung der Sportler im Training, die Sicherheitsabläufe und die Betreuung des Teams vor Ort.",
       },
       hu: {
-        title: "Real Club Nautico de Palma - Gyakornok",
-        detail: "Rendezvenylogisztika, helyszini csapattamogatas, valamint a versenycsapat munkajanak kovetese.",
+        title: "Real Club Náutico de Palma - Gyakornok",
+        detail: "Segítettem a rendezvények és edzések szervezésében, előkészítettem és karbantartottam a kajak-kenu felszerelést, valamint egyeztettem az edzőkkel. Követtem a sportolók fejlődését az edzéseken, a biztonsági eljárásokat és a csapat helyszíni támogatását.",
       },
     },
   },

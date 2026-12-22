@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { getLocalizedPath } from "./routes";
+import { localizedUi } from "./localizedUi";
 
 const STORAGE_KEY = "portfolio-cookie-consent";
 
@@ -8,9 +10,10 @@ function getInitialVisibility() {
 }
 
 export default function CookieConsentBanner({ language, page }) {
+  const copy = localizedUi[language].cookie;
   const [isVisible, setIsVisible] = useState(getInitialVisibility);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
+  const [hasError, setHasError] = useState(false);
 
   if (!isVisible) return null;
 
@@ -32,7 +35,7 @@ export default function CookieConsentBanner({ language, page }) {
   }
 
   async function handleChoice(consent) {
-    setErrorMessage("");
+    setHasError(false);
     setIsSubmitting(true);
 
     try {
@@ -44,21 +47,20 @@ export default function CookieConsentBanner({ language, page }) {
       setIsVisible(false);
     } catch (error) {
       console.error("Cookie consent write failed:", error);
-      setErrorMessage("Could not save your choice. Check the database rules and try again.");
+      setHasError(true);
     } finally {
       setIsSubmitting(false);
     }
   }
 
   return (
-    <aside className="cookie-banner" aria-label="Cookie preferences">
+    <aside className="cookie-banner" aria-label={copy.label}>
       <div className="cookie-banner__inner">
         <div className="cookie-banner__copy">
-          <p className="eyebrow">Preferences</p>
-          <h2>Cookies</h2>
+          <p className="eyebrow">{copy.eyebrow}</p>
+          <h2>{copy.title}</h2>
           <p>
-            Review how this site handles contact messages and cookie preferences on the{" "}
-            <a href="/privacy/">privacy page</a>.
+            {copy.intro} <a href={getLocalizedPath("/privacy/", language)}>{copy.link}</a>
           </p>
         </div>
 
@@ -69,7 +71,7 @@ export default function CookieConsentBanner({ language, page }) {
             onClick={() => void handleChoice("declined")}
             disabled={isSubmitting}
           >
-            {isSubmitting ? "Saving..." : "Decline"}
+            {isSubmitting ? copy.saving : copy.decline}
           </button>
           <button
             type="button"
@@ -77,11 +79,11 @@ export default function CookieConsentBanner({ language, page }) {
             onClick={() => void handleChoice("accepted")}
             disabled={isSubmitting}
           >
-            {isSubmitting ? "Saving..." : "Accept"}
+            {isSubmitting ? copy.saving : copy.accept}
           </button>
         </div>
 
-        {errorMessage ? <p className="cookie-banner__feedback">{errorMessage}</p> : null}
+        {hasError ? <p className="cookie-banner__feedback" role="alert">{copy.error}</p> : null}
       </div>
     </aside>
   );

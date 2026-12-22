@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 export default function ContactPanel({ language, page, openSignal, isMobile, copy }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
+  const [errorKey, setErrorKey] = useState("");
   const [position, setPosition] = useState(null);
   const [formData, setFormData] = useState({
     name: "",
@@ -16,7 +16,7 @@ export default function ContactPanel({ language, page, openSignal, isMobile, cop
 
   useEffect(() => {
     if (!openSignal) return;
-    setErrorMessage("");
+    setErrorKey("");
     setPosition(null);
     setIsOpen(true);
   }, [openSignal]);
@@ -38,6 +38,7 @@ export default function ContactPanel({ language, page, openSignal, isMobile, cop
 
   function updateField(event) {
     const { name, value } = event.target;
+    setErrorKey("");
     setFormData((current) => ({
       ...current,
       [name]: value,
@@ -45,7 +46,7 @@ export default function ContactPanel({ language, page, openSignal, isMobile, cop
   }
 
   function closePanel() {
-    setErrorMessage("");
+    setErrorKey("");
     setIsOpen(false);
   }
 
@@ -127,7 +128,16 @@ export default function ContactPanel({ language, page, openSignal, isMobile, cop
 
   async function handleSubmit(event) {
     event.preventDefault();
-    setErrorMessage("");
+    const invalidField = Array.from(event.currentTarget.elements).find((field) =>
+      field.required && (!field.validity.valid || !field.value.trim())
+    );
+    if (invalidField) {
+      setErrorKey(invalidField.validity.typeMismatch ? "invalidEmail" : "requiredFields");
+      invalidField.focus();
+      return;
+    }
+
+    setErrorKey("");
     setIsSubmitting(true);
 
     try {
@@ -141,7 +151,7 @@ export default function ContactPanel({ language, page, openSignal, isMobile, cop
       setIsOpen(false);
     } catch (error) {
       console.error("Contact submission failed:", error);
-      setErrorMessage(contactCopy.error);
+      setErrorKey("error");
     } finally {
       setIsSubmitting(false);
     }
@@ -179,7 +189,7 @@ export default function ContactPanel({ language, page, openSignal, isMobile, cop
             <h2>{contactCopy.title}</h2>
           </div>
 
-          <form className="contact-panel__form" onSubmit={handleSubmit}>
+          <form className="contact-panel__form" onSubmit={handleSubmit} noValidate>
             <label className="contact-panel__field">
               <span>{contactCopy.name}</span>
               <input
@@ -223,7 +233,7 @@ export default function ContactPanel({ language, page, openSignal, isMobile, cop
               </button>
             </div>
 
-            {errorMessage ? <p className="contact-panel__feedback">{errorMessage}</p> : null}
+            {errorKey ? <p className="contact-panel__feedback" role="alert">{contactCopy[errorKey]}</p> : null}
           </form>
         </div>
       </aside>
