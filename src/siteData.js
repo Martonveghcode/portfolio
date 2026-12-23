@@ -13,9 +13,17 @@ export const PROFILE = {
   email: "martonvegh2009@gmail.com",
   githubHandle: "Martonveghcode",
   githubUrl: "https://github.com/Martonveghcode",
+  orcidUrl: "https://orcid.org/0009-0004-2687-8812",
+  linkedinUrl: "https://www.linkedin.com/in/marton-vegh-4b8b863bb/",
   profileImage: "/profile/marton-vegh-portrait.jpg",
   sportsImage: "/profile/marton-vegh-canoe-sprint.jpg",
 };
+
+export const PROFILE_LINKS = [
+  { label: "GitHub", href: PROFILE.githubUrl },
+  { label: "LinkedIn", href: PROFILE.linkedinUrl },
+  { label: "ORCID", href: PROFILE.orcidUrl },
+];
 
 export const CV_LINKS = {
   en: "https://docs.google.com/document/d/1ySTOOs4WWW-R1iwxHmrNS7cDCPykq0WpGquFvU6jHkg/edit?usp=sharing",
@@ -28,7 +36,9 @@ export const CV_LINKS = {
 export const translations = {
   en: {
     nav: { home: "Home", projects: "Projects", experience: "Experience", whoami: "Who Am I" },
-    heroTagline: "Aspiring quantitative financial engineer",
+    jobTitle: "Software developer",
+    heroFocus: "Developer & Quant Finance",
+    updatedLabel: "Updated",
     getInTouch: "Get in touch",
     ui: {
       menu: "Menu",
@@ -59,6 +69,8 @@ export const translations = {
     aboutBlurb:
       "I am a Pentalingual student based in Mallorca, Spain, focused on geopolitics, finance, and mathematics. I build useful tools in Rust, C++ and other languages for my daily workflows, and compete as a national-level athlete. I'm publishing two independent research papers, one in mathematics and one in finance. In my free time, I mostly learn about art, build projects, watch the news, and play sports.",
     projectsTitle: "Personal projects",
+    portfolioLink: "Marton Vegh’s portfolio",
+    allProjects: "All projects",
     experienceTitle: "Experience",
     whoAmITitle: "Who Am I",
     favoriteBooksTitle: "My top 15 favourite books",
@@ -68,7 +80,9 @@ export const translations = {
   },
   es: {
     nav: { home: "Inicio", projects: "Proyectos", experience: "Experiencia", whoami: "Quién soy" },
-    heroTagline: "Aspirante a ingeniero financiero cuantitativo",
+    jobTitle: "Desarrollador de software",
+    heroFocus: "Desarrollo de software y finanzas cuantitativas",
+    updatedLabel: "Actualizado",
     getInTouch: "Ponte en contacto",
     ui: {
       menu: "Menú",
@@ -99,6 +113,8 @@ export const translations = {
     aboutBlurb:
       "Soy estudiante, hablo cinco idiomas y vivo en Mallorca, España. Me interesan la geopolítica, las finanzas y las matemáticas. Creo herramientas en Rust, C++ y otros lenguajes para mis tareas diarias y compito como deportista a nivel nacional. Estoy publicando dos trabajos de investigación independientes, uno de matemáticas y otro de finanzas. En mi tiempo libre, suelo aprender sobre arte, desarrollar proyectos, ver las noticias y hacer deporte.",
     projectsTitle: "Proyectos personales",
+    portfolioLink: "Portafolio de Marton Vegh",
+    allProjects: "Todos los proyectos",
     experienceTitle: "Experiencia",
     whoAmITitle: "Quién soy",
     favoriteBooksTitle: "Mis 15 libros favoritos",
@@ -108,7 +124,9 @@ export const translations = {
   },
   fr: {
     nav: { home: "Accueil", projects: "Projets", experience: "Expérience", whoami: "Qui je suis" },
-    heroTagline: "Aspirant ingénieur financier quantitatif",
+    jobTitle: "Développeur de logiciels",
+    heroFocus: "Développement et finance quantitative",
+    updatedLabel: "Mis à jour le",
     getInTouch: "Me contacter",
     ui: {
       menu: "Menu",
@@ -139,6 +157,8 @@ export const translations = {
     aboutBlurb:
       "Je suis étudiant, je parle cinq langues et je vis à Majorque, en Espagne. Je m’intéresse à la géopolitique, à la finance et aux mathématiques. Je développe des outils en Rust, en C++ et dans d’autres langages pour mes tâches quotidiennes et je participe à des compétitions sportives de niveau national. Je publie deux articles de recherche indépendants, l’un en mathématiques et l’autre en finance. Pendant mon temps libre, j’apprends surtout sur l’art, je développe des projets, je suis l’actualité et je fais du sport.",
     projectsTitle: "Projets personnels",
+    portfolioLink: "Portfolio de Marton Vegh",
+    allProjects: "Tous les projets",
     experienceTitle: "Expérience",
     whoAmITitle: "Qui je suis",
     favoriteBooksTitle: "Mes 15 livres préférés",
@@ -148,7 +168,9 @@ export const translations = {
   },
   de: {
     nav: { home: "Start", projects: "Projekte", experience: "Erfahrung", whoami: "Wer ich bin" },
-    heroTagline: "Angehender quantitativer Finanzingenieur",
+    jobTitle: "Softwareentwickler",
+    heroFocus: "Softwareentwicklung und quantitative Finanzanalyse",
+    updatedLabel: "Aktualisiert am",
     getInTouch: "Kontakt",
     ui: {
       menu: "Menü",
@@ -179,6 +201,8 @@ export const translations = {
     aboutBlurb:
       "Ich bin Schüler, spreche fünf Sprachen und lebe auf Mallorca in Spanien. Meine Schwerpunkte sind Geopolitik, Finanzen und Mathematik. Für meine täglichen Abläufe entwickle ich Werkzeuge in Rust, C++ und anderen Sprachen und nehme als Sportler an nationalen Wettkämpfen teil. Ich veröffentliche zwei unabhängige Forschungsarbeiten, eine in Mathematik und eine im Finanzwesen. In meiner Freizeit beschäftige ich mich vor allem mit Kunst, arbeite an Projekten, verfolge die Nachrichten und treibe Sport.",
     projectsTitle: "Persönliche Projekte",
+    portfolioLink: "Portfolio von Marton Vegh",
+    allProjects: "Alle Projekte",
     experienceTitle: "Erfahrung",
     whoAmITitle: "Wer ich bin",
     favoriteBooksTitle: "Meine Top 15 Lieblingsbücher",
@@ -188,7 +212,9 @@ export const translations = {
   },
   hu: {
     nav: { home: "Kezdőlap", projects: "Projektek", experience: "Tapasztalat", whoami: "Ki vagyok" },
-    heroTagline: "Leendő kvantitatív pénzügyi mérnök",
+    jobTitle: "Szoftverfejlesztő",
+    heroFocus: "Szoftverfejlesztés és kvantitatív pénzügyek",
+    updatedLabel: "Frissítve",
     getInTouch: "Lépj kapcsolatba",
     ui: {
       menu: "Menü",
@@ -219,6 +245,8 @@ export const translations = {
     aboutBlurb:
       "Öt nyelven beszélő diák vagyok, és a spanyolországi Mallorcán élek. Elsősorban a geopolitika, a pénzügyek és a matematika érdekel. Rustban, C++-ban és más nyelveken készítek eszközöket a napi munkámhoz, és országos szinten versenyzem sportolóként. Két független kutatási tanulmányt publikálok, az egyiket matematikai, a másikat pénzügyi témában. Szabadidőmben főleg művészettel foglalkozom, projekteken dolgozom, híreket követek és sportolok.",
     projectsTitle: "Személyes projektek",
+    portfolioLink: "Marton Vegh portfóliója",
+    allProjects: "Összes projekt",
     experienceTitle: "Tapasztalat",
     whoAmITitle: "Ki vagyok",
     favoriteBooksTitle: "A top 15 kedvenc könyvem",

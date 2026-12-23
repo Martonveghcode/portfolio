@@ -26,7 +26,12 @@ npm run dev
 npm run build
 ```
 
-Translated pages use `/es/`, `/fr/`, `/de/`, and `/hu/` prefixes. English keeps the original URLs. The production build uses one app entry point with a Netlify rewrite for direct links and browser refreshes.
+Translated pages use `/es/`, `/fr/`, `/de/`, and `/hu/` prefixes. English keeps the original URLs.
+The build renders one HTML document per public route from `src/routes.js` and generates
+`dist/sitemap.xml`, `dist/robots.txt`, and Netlify's `dist/_redirects` from the same route list.
+Edit translated titles and descriptions in `src/pageMetadata.js`. Keep retired paths in the alias
+list only so missing pages can return HTTP 404. Use `npm run check:seo` to build and check the
+page inventory, sitemap, metadata, internal links, and redirects. Run `npm run preview` to browse the result.
 
 ---
 

@@ -1,4 +1,5 @@
 import { PROJECTS_CONTENT } from "./content.js";
+import { getProjectUpdated } from "./projectOverviews.js";
 import { KEYBOARD_DEMO_PATH, KEYBOARD_DEMO_POSTER, KEYBOARD_DEMO_VIDEO } from "./projectMedia.js";
 import { LANGUAGE_OPTIONS, PROFILE, translations } from "./siteData.js";
 import { localizedUi } from "./localizedUi.js";
@@ -11,6 +12,7 @@ export const PRIMARY_PAGE_PATHS = {
 };
 
 const aliases = {
+  "/projects/osearch/": "/projects/secusearch/",
   "/about/marton-vegh/": "/who-am-i/",
   "/services/frontend-react-development/": "/projects/",
   "/services/python-automation-analysis/": "/projects/",
@@ -33,7 +35,7 @@ const caseStudies = {
       },
     }],
   },
-  osearch: { compact: true, download: "latest/download/Fieldnote.exe" },
+  secusearch: { compact: true, download: "latest/download/Fieldnote.exe" },
   dartvision: {},
   "macro-recorder-plus": { id: "macro-recorder" },
   "marvella-design": {},
@@ -95,6 +97,7 @@ const projectPages = Object.fromEntries(PROJECTS_CONTENT.map((project) => {
     basePath,
     page: "case-study",
     project,
+    updated: getProjectUpdated(project.id),
     media: options.media ?? [project.image],
     compact: options.compact,
     windowsDownload: options.download && `${project.links.github}/releases/${options.download}`,
@@ -108,7 +111,7 @@ const pagesByPath = Object.fromEntries([
   [KEYBOARD_DEMO_PATH, {
     page: "video", basePath: KEYBOARD_DEMO_PATH,
     image: KEYBOARD_DEMO_POSTER,
-    video: { src: KEYBOARD_DEMO_VIDEO, width: 892, height: 652 },
+    video: { src: KEYBOARD_DEMO_VIDEO, width: 892, height: 652, uploadDate: "2026-11-27", duration: "PT4.4S" },
   }],
 ]);
 
@@ -146,4 +149,16 @@ export function getProjectInfoPath(projectId, language) {
 
 export function getRouteLanguageLinks(route) {
   return LANGUAGE_OPTIONS.map((option) => ({ ...option, href: localizePath(route.basePath, option.code) }));
+}
+
+export function getPagePaths() {
+  return LANGUAGE_OPTIONS.flatMap(({ code }) =>
+    Object.keys(pagesByPath).map((basePath) => localizePath(basePath, code))
+  );
+}
+
+export function getPageRedirects() {
+  return LANGUAGE_OPTIONS.flatMap(({ code }) =>
+    Object.entries(aliases).map(([from, to]) => [localizePath(from, code), localizePath(to, code)])
+  );
 }

@@ -1,4 +1,4 @@
-import { Fragment, startTransition, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Fragment, startTransition, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import ContributionHeatmap from "./ContributionHeatmap";
 import ContactPanel from "./ContactPanel";
@@ -10,9 +10,10 @@ import heatmapConfig from "./heatmap";
 import { getProjectOverview } from "./projectOverviews";
 import { getPrivacySections } from "./privacyCopy";
 import { localizedUi } from "./localizedUi";
+import { updatePageHead } from "./pageHead";
 import { GALLERY_IMAGE_SIZES, PROJECT_CARD_IMAGE_SIZES, getProjectImage } from "./projectMedia";
 import { PRIMARY_PAGE_PATHS, getLocalizedPath, getProjectInfoPath, getRouteLanguageLinks, normalizePath, resolveRoute } from "./routes";
-import { CV_LINKS, LANGUAGE_OPTIONS, PAGES, PROFILE, translations } from "./siteData";
+import { CV_LINKS, LANGUAGE_OPTIONS, PAGES, PROFILE, PROFILE_LINKS, translations } from "./siteData";
 
 const GMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PROFILE.email)}`;
 const DEFAULT_HEATMAP_RANGE_DAYS = 365;
@@ -348,6 +349,32 @@ function SectionHeader({ eyebrow, title, action }) {
   );
 }
 
+function PortfolioLink({ language }) {
+  return (
+    <a className="inline-link" href={getLocalizedPath(PRIMARY_PAGE_PATHS.home, language)}>
+      <span aria-hidden="true">← </span>{translations[language].portfolioLink}
+    </a>
+  );
+}
+
+function ProjectsLink({ language }) {
+  const copy = translations[language];
+  return (
+    <a className="inline-link projects-link" href={getLocalizedPath(PRIMARY_PAGE_PATHS.projects, language)}>
+      {copy.allProjects}<span aria-hidden="true"> →</span>
+    </a>
+  );
+}
+
+function PortfolioLinks({ language }) {
+  return (
+    <div className="portfolio-links">
+      <PortfolioLink language={language} />
+      <ProjectsLink language={language} />
+    </div>
+  );
+}
+
 function VideoWatchPage({ route }) {
   const { language, heading } = route;
   const ui = localizedUi[language];
@@ -370,6 +397,7 @@ function VideoWatchPage({ route }) {
 
   return (
     <main className="site-main route-page watch-page" aria-label={heading}>
+      <h1 className="page-heading">{heading}</h1>
       <video
         ref={videoRef}
         controls
@@ -390,17 +418,18 @@ function VideoWatchPage({ route }) {
       <div className="card-actions">
         <a className="button button--secondary" href={getProjectInfoPath("ti-nspire-cxii-custom-keyboard-remap", language)}>{ui.backToProject}</a>
       </div>
+      <PortfolioLinks language={language} />
     </main>
   );
 }
 
-function ProjectCard({ project, copy, language }) {
+function ProjectCard({ project, copy, language, index }) {
   const infoLabel = localizedUi[language].info;
   const image = getProjectImage(project.image.src);
   return (
     <article className="project-card">
       <div
-        className={`project-media ${project.image?.src ? "" : "project-media--empty"} ${project.image?.fit === "contain" ? "project-media--contain" : ""} ${project.id === "osearch" ? "project-media--osearch" : ""}`}
+        className={`project-media ${project.image?.src ? "" : "project-media--empty"} ${project.image?.fit === "contain" ? "project-media--contain" : ""} ${project.id === "secusearch" ? "project-media--secusearch" : ""}`}
       >
         {project.image.src ? (
           <img
@@ -410,9 +439,9 @@ function ProjectCard({ project, copy, language }) {
             alt={project.image.alt || project.title}
             width={project.image.width}
             height={project.image.height}
-            loading="lazy"
+            loading={index < 2 ? "eager" : "lazy"}
             decoding="async"
-            fetchPriority="low"
+            fetchPriority={index === 0 ? "high" : "auto"}
           />
         ) : (
           <div className="project-media__fallback">
@@ -424,7 +453,9 @@ function ProjectCard({ project, copy, language }) {
 
       <div className="project-card__body">
         <div className="card-copy">
-          <h3>{project.title}</h3>
+          <h2>
+            <a href={project.caseStudyPath}>{project.title}</a>
+          </h2>
           <p className="muted">{project.summary}</p>
         </div>
 
@@ -457,7 +488,7 @@ function ExperienceTimeline({ items }) {
         <article key={item.id} className="timeline-item">
           <span className="timeline-item__period">{item.period}</span>
           <div className="timeline-item__card">
-            <h3>{item.title}</h3>
+            <h2>{item.title}</h2>
             <p className="muted">{item.detail}</p>
           </div>
         </article>
@@ -624,7 +655,7 @@ function ProfileTextAccordion({ title, paragraphs, quote, quoteSource, isOpen, o
         onClick={onToggle}
       >
         <div className="favorite-books-module__header">
-          <h3>{title}</h3>
+          <h2>{title}</h2>
         </div>
       </button>
 
@@ -690,26 +721,25 @@ function HomePage({ copy, heatmapProps, language }) {
     <main className="site-main site-main--home">
       <section className="hero">
         <div className="hero-card">
-          <p className="eyebrow">{copy.heroTagline}</p>
-          <h1>{PROFILE.name}</h1>
+          <h1>{PROFILE.name} <span className="hero-focus">{copy.heroFocus}</span></h1>
           <p className="hero-description">{copy.aboutBlurb}</p>
         </div>
 
         <div className="hero-photo">
-          <img src="/hero-mountain.webp" width="1200" height="1600" alt={ui.mountain} />
+          <img src="/hero-mountain.webp" width="1200" height="1600" fetchPriority="high" alt={ui.mountain} />
         </div>
 
         <div className="hero-rail">
-          <article className="surface-card heatmap-card">
-            <ContributionHeatmap
+          <div className="surface-card heatmap-card" data-nosnippet="">
+            {heatmapProps && <ContributionHeatmap
               {...heatmapProps}
               username={PROFILE.githubHandle}
               language={language}
               cellSize={16}
               minCellSize={10}
               fitToWidth
-            />
-          </article>
+            />}
+          </div>
           <IndustryContributions title={ui.industry} />
         </div>
       </section>
@@ -720,11 +750,15 @@ function HomePage({ copy, heatmapProps, language }) {
 function ProjectsPage({ copy, projects, language }) {
   return (
     <main className="site-main" aria-label={copy.projectsTitle}>
+      <div className="projects-heading">
+        <h1 className="page-heading">{copy.projectsTitle}</h1>
+        <PortfolioLink language={language} />
+      </div>
       <div className="project-grid project-grid--full">
-        {projects.map((project) => (
+        {projects.map((project, index) => (
           <Fragment key={project.id}>
-            <ProjectCard project={project} copy={copy} language={language} />
-            {project.id === "osearch" && <PortfolioSnapshot language={language} />}
+            <ProjectCard project={project} copy={copy} language={language} index={index} />
+            {project.id === "secusearch" && <PortfolioSnapshot language={language} />}
           </Fragment>
         ))}
       </div>
@@ -732,10 +766,12 @@ function ProjectsPage({ copy, projects, language }) {
   );
 }
 
-function ExperiencePage({ copy, experience }) {
+function ExperiencePage({ copy, experience, language }) {
   return (
     <main className="site-main site-main--reading" aria-label={copy.experienceTitle}>
+      <h1 className="page-heading">{copy.experienceTitle}</h1>
       <ExperienceTimeline items={experience} />
+      <PortfolioLinks language={language} />
     </main>
   );
 }
@@ -778,6 +814,7 @@ function WhoAmIPage({ copy, whoAmI, language }) {
 
   return (
     <main className="site-main" aria-label={copy.whoAmITitle}>
+      <h1 className="page-heading">{copy.whoAmITitle}</h1>
       <section className={`whoami-grid ${isProfileOpen ? "whoami-grid--profile-open" : ""}`}>
         <div className={`whoami-profile ${isProfileOpen ? "whoami-profile--open" : ""}`}>
           <ProfileTextAccordion
@@ -796,9 +833,9 @@ function WhoAmIPage({ copy, whoAmI, language }) {
                   alt={ui.portrait}
                   width="748"
                   height="1625"
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
-                  fetchPriority="low"
+                  fetchPriority="high"
                 />
               </div>
             </div>
@@ -837,6 +874,7 @@ function WhoAmIPage({ copy, whoAmI, language }) {
           mediaOrientation="landscape"
         />
       </section>
+      <PortfolioLinks language={language} />
     </main>
   );
 }
@@ -848,6 +886,12 @@ function CaseStudyGallery({ items, layout, description, compact, projectLinks, d
 
   return (
     <div className={`case-study-gallery${compact ? " case-study-gallery--compact" : ""}`} data-layout={layout}>
+      <article className="case-study-description">
+        <div className="case-study-description__body">
+          {description}
+          {projectLinks}
+        </div>
+      </article>
       {items.map((item, index) => {
         const image = getProjectImage(item.src);
         const isLead = index === 0;
@@ -870,14 +914,6 @@ function CaseStudyGallery({ items, layout, description, compact, projectLinks, d
           </figure>
         );
       })}
-      {(description || projectLinks) && (
-        <div className="case-study-description">
-          <div className="case-study-description__body">
-            {description && <p>{description}</p>}
-            {projectLinks}
-          </div>
-        </div>
-      )}
     </div>
   );
 }
@@ -886,6 +922,10 @@ function CaseStudyGallery({ items, layout, description, compact, projectLinks, d
 function CaseStudyPage({ route, copy }) {
   const { project, language, heading } = route;
   const ui = localizedUi[language];
+  const { summary, details } = getProjectOverview(project.id, language);
+  const updatedLabel = new Intl.DateTimeFormat(language === "en" ? "en-GB" : language, {
+    dateStyle: "long", timeZone: "UTC",
+  }).format(new Date(route.updated));
   const media = route.media.map((item) => ({
     ...item,
     alt: item.altTranslations?.[language] ?? (language === "en" && item.alt ? item.alt : ui.projectImage(heading)),
@@ -899,7 +939,18 @@ function CaseStudyPage({ route, copy }) {
         items={media}
         layout={route.id}
         compact={route.compact}
-        description={getProjectOverview(project.id, language)}
+        description={(
+          <>
+            <h1 className="page-heading">{heading}</h1>
+            <div className="case-study-byline">
+              <a href={getLocalizedPath(PRIMARY_PAGE_PATHS.home, language)} rel="author">{PROFILE.name}</a>
+              <span>{copy.updatedLabel} <time dateTime={route.updated}>{updatedLabel}</time></span>
+              <ProjectsLink language={language} />
+            </div>
+            <p className="case-study-summary">{summary}</p>
+            <p>{details}</p>
+          </>
+        )}
         projectLinks={(project.links.github || route.windowsDownload) && (
           <div className="card-actions case-study-project-links">
             {route.windowsDownload && (
@@ -909,7 +960,7 @@ function CaseStudyPage({ route, copy }) {
             )}
             {project.links.github && (
               <a className="button button--secondary case-study-repository-link" href={project.links.github} target="_blank" rel="noreferrer">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
                   <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.7 10.7 0 0 1 5.62 0c2.14-1.45 3.08-1.15 3.08-1.15.62 1.55.23 2.7.12 2.98.72.79 1.15 1.79 1.15 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.11c0 .3.21.65.78.54A11.25 11.25 0 0 0 12 .75Z" />
                 </svg>
                 {copy.links.github}
@@ -929,7 +980,12 @@ function CaseStudyPage({ route, copy }) {
 function SiteFooter({ language }) {
   return (
     <footer className="site-footer">
-      <a className="inline-link" href={getLocalizedPath("/privacy/", language)}>{localizedUi[language].cookie.link}</a>
+      <div className="site-footer__links">
+        {PROFILE_LINKS.map(({ label, href }) => (
+          <a className="inline-link" key={href} href={href} rel="me noreferrer" target="_blank">{label}</a>
+        ))}
+        <a className="inline-link" href={getLocalizedPath("/privacy/", language)}>{localizedUi[language].cookie.link}</a>
+      </div>
       <small>© 2026 Marton Vegh</small>
     </footer>
   );
@@ -952,6 +1008,7 @@ function PrivacyPage({ language }) {
           <p>{ui.email} <a className="inline-link" href={"mailto:" + PROFILE.email}>{PROFILE.email}</a></p>
         </section>
       </div>
+      <PortfolioLinks language={language} />
     </main>
   );
 }
@@ -963,18 +1020,17 @@ function getInitialTheme() {
   return "light";
 }
 
-function getInitialPathname() {
-  if (typeof window === "undefined") return PRIMARY_PAGE_PATHS.home;
-  return normalizePath(window.location.pathname);
-}
+// Match the static page on the first render, then enable browser-only preferences and data.
+const subscribeToHydration = () => () => {};
 
 function getInitialIsMobile() {
   if (typeof window === "undefined") return false;
   return window.matchMedia("(max-width: 760px)").matches;
 }
 
-export default function App() {
-  const [pathname, setPathname] = useState(getInitialPathname);
+export default function App({ initialPathname }) {
+  const hydrated = useSyncExternalStore(subscribeToHydration, () => true, () => false);
+  const [pathname, setPathname] = useState(initialPathname);
   const [theme, setTheme] = useState(getInitialTheme);
   const [isMobile, setIsMobile] = useState(getInitialIsMobile);
   const [backgroundAnimationsPaused, setBackgroundAnimationsPaused] = useState(false);
@@ -992,12 +1048,11 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
-    document.documentElement.lang = language;
-    document.title = page === "home" ? route.heading : route.heading + " | " + PROFILE.name;
+    updatePageHead(route);
     if (window.location.pathname !== route.path) {
       window.history.replaceState({}, "", route.path + window.location.search + window.location.hash);
     }
-  }, [language, page, route.heading, route.path]);
+  }, [route]);
 
   useEffect(() => {
     if (typeof window === "undefined") return undefined;
@@ -1138,13 +1193,13 @@ export default function App() {
   let pageView = (
     <HomePage
       copy={copy}
-      heatmapProps={heatmapProps}
+      heatmapProps={hydrated ? heatmapProps : null}
       language={language}
     />
   );
 
   if (page === "projects") pageView = <ProjectsPage copy={copy} projects={localizedProjects} language={language} />;
-  if (page === "experience") pageView = <ExperiencePage copy={copy} experience={localizedExperience} />;
+  if (page === "experience") pageView = <ExperiencePage copy={copy} experience={localizedExperience} language={language} />;
   if (page === "whoami") pageView = <WhoAmIPage copy={copy} whoAmI={localizedWhoAmI} language={language} />;
   if (page === "video") pageView = <VideoWatchPage route={route} />;
   if (page === "case-study") pageView = <CaseStudyPage route={route} copy={copy} />;
@@ -1160,17 +1215,17 @@ export default function App() {
         language={language}
         languageLinks={languageLinks}
         onLanguageChange={handleLanguageChange}
-        theme={theme}
+        theme={hydrated ? theme : "light"}
         onToggleTheme={() => setTheme((currentTheme) => (currentTheme === "dark" ? "light" : "dark"))}
         cvLink={cvLink}
         copy={copy}
-        isMobile={isMobile}
+        isMobile={hydrated && isMobile}
         backgroundAnimationsPaused={backgroundAnimationsPaused}
         onToggleBackgroundAnimations={() => setBackgroundAnimationsPaused((current) => !current)}
       />
       {pageView}
       <SiteFooter language={language} />
-      <CookieConsentBanner language={language} page={page} />
+      {hydrated && <CookieConsentBanner language={language} page={page} />}
       <ContactPanel language={language} page={page} openSignal={contactPanelOpenSignal} isMobile={isMobile} copy={copy} />
     </div>
   );

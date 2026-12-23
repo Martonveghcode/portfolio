@@ -123,34 +123,34 @@ export const PROJECTS_CONTENT = [
     },
   },
   {
-    id: "osearch",
+    id: "secusearch",
     tech: ["Open WebUI", "Tor", "Ahmia"],
     links: { github: "https://github.com/Martonveghcode/Osearch" },
     image: {
-      src: "/projects/osearch.png",
-      alt: "Osearch in Open WebUI showing a research session with search results and source citations",
+      src: "/projects/secusearch.png",
+      alt: "SecuSearch in Open WebUI showing a research session with search results and source citations",
       width: 2560,
       height: 1390,
     },
     translations: {
       en: {
-        title: "Osearch",
+        title: "SecuSearch",
         summary: "A privacy-focused AI research interface for Windows that brings direct web search, optional Tor routing, and Ahmia search into Open WebUI. Includes prompt injection safeguards and other security features.",
       },
       es: {
-        title: "Osearch",
+        title: "SecuSearch",
         summary: "Una interfaz de investigación con IA para Windows que incorpora búsqueda web directa, conexión opcional mediante Tor y búsqueda con Ahmia en Open WebUI. Incluye protecciones contra la inyección de instrucciones y otras funciones de seguridad.",
       },
       fr: {
-        title: "Osearch",
+        title: "SecuSearch",
         summary: "Une interface de recherche assistée par IA pour Windows, axée sur la confidentialité, avec recherche web directe, routage facultatif via Tor et recherche Ahmia dans Open WebUI. Elle inclut des protections contre l’injection d’instructions et d’autres mesures de sécurité.",
       },
       de: {
-        title: "Osearch",
+        title: "SecuSearch",
         summary: "Eine KI-Rechercheoberfläche für Windows mit Fokus auf Datenschutz. Sie integriert direkte Websuche, optionales Tor-Routing und die Ahmia-Suche in Open WebUI und bietet Schutzmaßnahmen gegen Prompt-Injection sowie weitere Sicherheitsfunktionen.",
       },
       hu: {
-        title: "Osearch",
+        title: "SecuSearch",
         summary: "Adatvédelemre összpontosító MI-kutatófelület Windowsra, amely közvetlen webes keresést, opcionális Tor-kapcsolatot és Ahmia-keresést ad az Open WebUI-hoz. Védelmet nyújt az utasításbefecskendezés ellen, és egyéb biztonsági funkciókat is tartalmaz.",
       },
     },

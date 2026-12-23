@@ -55,7 +55,7 @@ export default function CookieConsentBanner({ language, page }) {
 
   return (
     <aside className="cookie-banner" aria-label={copy.label}>
-      <div className="cookie-banner__inner">
+      <div className="cookie-banner__inner" data-nosnippet="">
         <div className="cookie-banner__copy">
           <p className="eyebrow">{copy.eyebrow}</p>
           <h2>{copy.title}</h2>

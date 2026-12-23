@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "check:seo": "npm run build && node scripts/check-seo.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },
