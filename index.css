@@ -797,7 +797,7 @@ select:focus-visible {
   text-wrap: pretty;
 }
 
-.project-grid--full > .portfolio-snapshot { align-self: stretch; }
+.project-grid--full > .portfolio-snapshot { align-self: stretch; scroll-margin-top: 110px; }
 .portfolio-snapshot__screen {
   display: grid;
   flex: 1;

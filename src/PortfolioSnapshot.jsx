@@ -1,15 +1,49 @@
-const snapshotTimestamp = "2026-12-18T16:30:00+01:00";
+import { useEffect, useState } from "react";
+import { fallbackSnapshot, readSnapshot } from "./paperPortfolios";
 
-const portfolios = [
-  {
-    id: 1, management: "active", accountValue: 155360.10, dailyChange: 5274.77, dailyReturn: 0.0209, annualReturn: 0.6303, cash: 26356.90,
-    executions: { longBuys: 50, longSells: 34, shortSells: 21, shortCovers: 19 },
-  },
-  {
-    id: 2, management: "passive", accountValue: 106441.69, dailyChange: 1188.94, dailyReturn: 0.0114, annualReturn: 0.0806, cash: 2146.71,
-    executions: { longBuys: 10, longSells: 0, shortSells: 0, shortCovers: 0 },
-  },
-];
+const hour = 60 * 60 * 1000;
+const day = 24 * hour;
+let latest;
+let checkedAt = 0;
+let pending;
+
+// Reuse a successful read across in-page navigation and React Strict Mode.
+// A full reload starts fresh so a publish can be checked immediately.
+async function refreshSnapshot() {
+  if (latest && Date.now() - checkedAt < day) return latest;
+  pending ??= readSnapshot().then(snapshot => {
+    if (snapshot) {
+      latest = snapshot;
+      checkedAt = Date.now();
+    }
+    return latest;
+  }).finally(() => { pending = undefined; });
+  return pending;
+}
+
+function useSnapshot() {
+  const [snapshot, setSnapshot] = useState(latest ?? fallbackSnapshot);
+  useEffect(() => {
+    let stopped = false;
+    let timer;
+    async function update() {
+      try {
+        const result = await refreshSnapshot();
+        if (!stopped && result) setSnapshot(result);
+      } catch {
+        // Keep the last complete, dated snapshot visible while offline.
+      }
+      const untilNextCheck = checkedAt + day - Date.now();
+      if (!stopped) timer = setTimeout(update, untilNextCheck > 0 ? untilNextCheck : hour);
+    }
+    update();
+    return () => {
+      stopped = true;
+      clearTimeout(timer);
+    };
+  }, []);
+  return snapshot;
+}
 
 const managementLabels = {
   en: { active: "actively managed", passive: "passively managed" },
@@ -28,11 +62,11 @@ const tradeLabels = {
 };
 
 const labels = {
-  en: { title: "Trading portfolios (paper)", portfolio: "Portfolio", updated: "Updated", time: "4:30 p.m.", localTime: "Mallorca time", accountValue: "Account value", dailyChange: "Today's change", annualReturn: "Annual return", cash: "Cash" },
-  es: { title: "Carteras de trading (simulación)", portfolio: "Cartera", updated: "Actualizado a las", time: "16:30", localTime: "hora de Mallorca", accountValue: "Valor de la cuenta", dailyChange: "Variación de hoy", annualReturn: "Rentabilidad anual", cash: "Efectivo" },
-  fr: { title: "Portefeuilles de trading (simulation)", portfolio: "Portefeuille", updated: "Mis à jour à", time: "16 h 30", localTime: "heure de Majorque", accountValue: "Valeur du compte", dailyChange: "Variation du jour", annualReturn: "Rendement annuel", cash: "Liquidités" },
-  de: { title: "Handelsportfolios (simulierter Handel)", portfolio: "Portfolio", updated: "Aktualisiert um", time: "16:30", localTime: "Ortszeit Mallorca", accountValue: "Kontowert", dailyChange: "Tagesänderung", annualReturn: "Jahresrendite", cash: "Barbestand" },
-  hu: { title: "Kereskedési portfóliók (szimuláció)", portfolio: "Portfólió", updated: "Frissítve", time: "16:30", localTime: "mallorcai idő szerint", accountValue: "Számlaérték", dailyChange: "Mai változás", annualReturn: "Éves hozam", cash: "Készpénz" },
+  en: { title: "Trading portfolios (paper)", portfolio: "Portfolio", updated: "Updated", localTime: "Mallorca time", accountValue: "Account value", dailyChange: "Today's change", annualReturn: "Annual return", cash: "Cash" },
+  es: { title: "Carteras de trading (simulación)", portfolio: "Cartera", updated: "Actualizado a las", localTime: "hora de Mallorca", accountValue: "Valor de la cuenta", dailyChange: "Variación de hoy", annualReturn: "Rentabilidad anual", cash: "Efectivo" },
+  fr: { title: "Portefeuilles de trading (simulation)", portfolio: "Portefeuille", updated: "Mis à jour à", localTime: "heure de Majorque", accountValue: "Valeur du compte", dailyChange: "Variation du jour", annualReturn: "Rendement annuel", cash: "Liquidités" },
+  de: { title: "Handelsportfolios (simulierter Handel)", portfolio: "Portfolio", updated: "Aktualisiert um", localTime: "Ortszeit Mallorca", accountValue: "Kontowert", dailyChange: "Tagesänderung", annualReturn: "Jahresrendite", cash: "Barbestand" },
+  hu: { title: "Kereskedési portfóliók (szimuláció)", portfolio: "Portfólió", updated: "Frissítve", localTime: "mallorcai idő szerint", accountValue: "Számlaérték", dailyChange: "Mai változás", annualReturn: "Éves hozam", cash: "Készpénz" },
 };
 
 function TradeBreakdown({ executions, language }) {
@@ -68,6 +102,7 @@ function TradeBreakdown({ executions, language }) {
 }
 
 export default function PortfolioSnapshot({ language }) {
+  const snapshot = useSnapshot();
   const copy = labels[language] ?? labels.en;
   const managementCopy = managementLabels[language] ?? managementLabels.en;
   const currencyOptions = { style: "currency", currency: "USD" };
@@ -77,32 +112,41 @@ export default function PortfolioSnapshot({ language }) {
   const snapshotDate = new Intl.DateTimeFormat(language === "en" ? "en-GB" : language, {
     dateStyle: "medium",
     timeZone: "Europe/Madrid",
-  }).format(new Date(snapshotTimestamp));
+  }).format(new Date(snapshot.asOf));
+  const snapshotTime = new Intl.DateTimeFormat(language === "en" ? "en-US" : language, {
+    hour: "numeric", minute: "2-digit", timeZone: "Europe/Madrid",
+  }).format(new Date(snapshot.asOf));
 
   return (
-    <article className="project-card portfolio-snapshot" aria-labelledby="portfolio-snapshot-heading">
+    <article id="paper-portfolios" className="project-card portfolio-snapshot" aria-labelledby="portfolio-snapshot-heading">
       <div className="project-media portfolio-snapshot__screen">
         <header className="portfolio-snapshot__header">
           <h2 id="portfolio-snapshot-heading">{copy.title}</h2>
           <span className="portfolio-snapshot__badge" title={copy.localTime}>
-            <time dateTime={snapshotTimestamp} aria-label={`${copy.updated} ${copy.time}, ${snapshotDate}, ${copy.localTime}`}>
-              {copy.updated} {copy.time}<br />{snapshotDate}
+            <time dateTime={snapshot.asOf} aria-label={`${copy.updated} ${snapshotTime}, ${snapshotDate}, ${copy.localTime}`}>
+              {copy.updated} {snapshotTime}<br />{snapshotDate}
             </time>
           </span>
         </header>
         <div className="portfolio-snapshot__split">
-          {portfolios.map(({ id, management, accountValue, dailyChange, dailyReturn, annualReturn, cash, executions }) => (
-            <section key={id} className="portfolio-snapshot__account">
-              <h3>{language === "hu" ? `${id}. ${copy.portfolio.toLowerCase()}` : `${copy.portfolio} ${id}`} ({managementCopy[management]})</h3>
-              <dl className="portfolio-snapshot__stats">
-                <div><dt className="sr-only">{copy.accountValue}</dt><dd className="portfolio-snapshot__balance">{currency.format(accountValue)}</dd></div>
-                <div><dt>{copy.dailyChange}</dt><dd>{signedCurrency.format(dailyChange)} ({percent.format(dailyReturn)})</dd></div>
-                <div><dt>{copy.annualReturn}</dt><dd>{percent.format(annualReturn)}</dd></div>
-                <div><dt>{copy.cash}</dt><dd>{currency.format(cash)}</dd></div>
-              </dl>
-              <TradeBreakdown executions={executions} language={language} />
-            </section>
-          ))}
+          {["active", "passive"].map((management, index) => {
+            const id = index + 1;
+            const { accountValue, dailyChange, dailyReturnPct, annualReturnPct, cash,
+              longBuys, longSells, shortSells, shortCovers } = snapshot[management];
+            const executions = { longBuys, longSells, shortSells, shortCovers };
+            return (
+              <section key={id} className="portfolio-snapshot__account">
+                <h3>{language === "hu" ? `${id}. ${copy.portfolio.toLowerCase()}` : `${copy.portfolio} ${id}`} ({managementCopy[management]})</h3>
+                <dl className="portfolio-snapshot__stats">
+                  <div><dt className="sr-only">{copy.accountValue}</dt><dd className="portfolio-snapshot__balance">{currency.format(accountValue)}</dd></div>
+                  <div><dt>{copy.dailyChange}</dt><dd>{signedCurrency.format(dailyChange)} ({percent.format(dailyReturnPct / 100)})</dd></div>
+                  <div><dt>{copy.annualReturn}</dt><dd>{percent.format(annualReturnPct / 100)}</dd></div>
+                  <div><dt>{copy.cash}</dt><dd>{currency.format(cash)}</dd></div>
+                </dl>
+                <TradeBreakdown executions={executions} language={language} />
+              </section>
+            );
+          })}
         </div>
       </div>
     </article>

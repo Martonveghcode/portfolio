@@ -1087,7 +1087,9 @@ export default function App({ initialPathname }) {
   }, []);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0 });
+    const target = window.location.hash && document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView();
+    else window.scrollTo({ top: 0, left: 0 });
   }, [route.path]);
 
   const heatmapProps = useMemo(() => {
