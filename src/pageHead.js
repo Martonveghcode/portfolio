@@ -1,4 +1,4 @@
-import { PROJECTS_CONTENT } from "./content.js";
+import { PROJECTS_CONTENT, PUBLICATIONS } from "./content.js";
 import { getPageMetadata } from "./pageMetadata.js";
 import { getProjectImage } from "./projectMedia.js";
 import { getLocalizedPath, getProjectInfoPath, getRouteLanguageLinks, PRIMARY_PAGE_PATHS, resolveRoute } from "./routes.js";
@@ -58,6 +58,24 @@ function structuredData(route, { title, description, url }) {
       itemListElement: PROJECTS_CONTENT.map((item, index) => ({
         "@type": "ListItem", position: index + 1, name: item.translations[language].title,
         url: absoluteUrl(getProjectInfoPath(item.id, language)),
+      })),
+    };
+  }
+  if (page === "publications") {
+    webpage.mainEntity = {
+      "@type": "ItemList",
+      itemListElement: PUBLICATIONS.map(({ title, description, url }, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "CreativeWork",
+          name: title[language],
+          alternateName: language === "en" ? undefined : title.en,
+          description: description[language],
+          inLanguage: "en",
+          author: { "@id": person["@id"] },
+          url,
+        },
       })),
     };
   }

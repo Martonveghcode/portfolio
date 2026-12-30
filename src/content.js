@@ -492,7 +492,13 @@ export const PROJECTS_CONTENT = [
 
 export const PUBLICATIONS = [
   {
-    title: "Why a World Without Inequality and Suffering Cannot Exist",
+    title: {
+      en: "Why a World Without Inequality and Suffering Cannot Exist",
+      es: "Por qué no puede existir un mundo sin desigualdad ni sufrimiento",
+      fr: "Pourquoi un monde sans inégalités ni souffrance ne peut pas exister",
+      de: "Warum es keine Welt ohne Ungleichheit und Leid geben kann",
+      hu: "Miért nem létezhet egyenlőtlenség és szenvedés nélküli világ?",
+    },
     added: "2026-04-02",
     url: "https://docs.google.com/document/d/1G5LHGuydF6bf-0t5e3wA29iCAavrqbhzfU-rm3onV2I/edit?usp=sharing",
     description: {
@@ -504,7 +510,13 @@ export const PUBLICATIONS = [
     },
   },
   {
-    title: "Observer-Receiver Model",
+    title: {
+      en: "Observer-Receiver Model",
+      es: "Modelo del observador-receptor",
+      fr: "Modèle de l’observateur-récepteur",
+      de: "Beobachter-Empfänger-Modell",
+      hu: "Megfigyelő-befogadó modell",
+    },
     added: "2026-01-05",
     url: "https://docs.google.com/document/d/1WhN38fEUqHaLmpaMrAETql27EopbL355gEz_t12w-0Y/edit?usp=sharing",
     description: {
@@ -516,7 +528,13 @@ export const PUBLICATIONS = [
     },
   },
   {
-    title: "A critique on Famine, Affluence and Morality",
+    title: {
+      en: "A critique on Famine, Affluence and Morality",
+      es: "Una crítica de «Hambre, opulencia y moralidad»",
+      fr: "Une critique de « Famine, richesse et moralité »",
+      de: "Eine Kritik an „Hungersnot, Wohlstand und Moral“",
+      hu: "Az „Éhínség, jólét és erkölcs” című tanulmány kritikája",
+    },
     added: "2026-04-02",
     url: "https://docs.google.com/document/d/1NyIs5iayQ69dcyUi4G92bpA0n4TWqpYGQI6upaur6Nc/edit?usp=sharing",
     description: {

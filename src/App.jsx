@@ -786,13 +786,13 @@ function PublicationsPage({ copy, language }) {
         {PUBLICATIONS.map(({ title, added, description, url }) => (
           <li key={url}>
             <header>
-              <h2 lang="en">{title}</h2>
+              <h2>{title[language]}</h2>
               <span className="publication-date">
                 {copy.addedLabel} <time dateTime={added}>{dateFormat.format(new Date(added))}</time>
               </span>
             </header>
             <p className="muted">{description[language]}</p>
-            <a className="inline-link" href={url} target="_blank" rel="noreferrer" aria-label={`${copy.openDocument} — ${title}`}>
+            <a className="inline-link" href={url} hrefLang="en" target="_blank" rel="noreferrer" aria-label={`${copy.openDocument} — ${title[language]}`}>
               {copy.openDocument} <span aria-hidden="true">↗</span>
             </a>
           </li>

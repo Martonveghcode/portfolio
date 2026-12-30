@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { absoluteUrl } from "../src/pageHead.js";
+import { PUBLICATIONS } from "../src/content.js";
 import { getLocalizedPath, getPagePaths, getPageRedirects, getRouteLanguageLinks, PRIMARY_PAGE_PATHS, resolveRoute } from "../src/routes.js";
 import { PROFILE_LINKS } from "../src/siteData.js";
 
@@ -55,6 +56,17 @@ for (const path of paths) {
   }
   for (const name of ["title", "description", "image"]) {
     assert.ok(html.includes('name="twitter:' + name + '"') && html.includes('property="og:' + name + '"'), path);
+  }
+  if (route.page === "publications") {
+    const entries = page.mainEntity.itemListElement;
+    assert.equal(entries.length, PUBLICATIONS.length, path);
+    PUBLICATIONS.forEach(({ title, url }, index) => {
+      const localizedTitle = title[route.language];
+      assert.ok(localizedTitle && main.includes(`<h2>${localizedTitle}</h2>`), path);
+      assert.equal(entries[index].item.name, localizedTitle, path);
+      assert.equal(entries[index].item.url, url, path);
+      assert.ok(main.includes(`href="${url}"`), path);
+    });
   }
   if (route.project) {
     assert.ok(html.includes('<p class="case-study-summary">') && html.includes('rel="author"'), path);

@@ -24,23 +24,23 @@ const pageMetadata = {
   "projects": {
     "en": [
       "Software Projects",
-      "Screenshots, technical write-ups and source code for 11 projects, including a Razer synapse replacement, a Windows time tracker and a dart scorer."
+      "Explore Macro Deck for Echo Show, ClockR for Windows and KeyWeft for Razer keyboards, with screenshots, technical notes and source code."
     ],
     "es": [
       "Proyectos de software",
-      "Capturas, explicaciones técnicas y código fuente de 11 proyectos, incluidos un sustituto de Razer Synapse, un gestor de tiempo para Windows y un marcador de dardos."
+      "Descubre Macro Deck para Echo Show, ClockR para Windows y KeyWeft para teclados Razer con capturas, notas técnicas y código fuente."
     ],
     "fr": [
       "Projets logiciels",
-      "Captures, explications techniques et code source de 11 projets, dont un remplacement de Razer Synapse, un suivi du temps sous Windows et un compteur de fléchettes."
+      "Découvrez Macro Deck pour Echo Show, ClockR pour Windows et KeyWeft pour les claviers Razer avec captures d’écran, notes techniques et code source."
     ],
     "de": [
       "Softwareprojekte",
-      "Screenshots, technische Beschreibungen und Quellcode für 11 Projekte, darunter ein Ersatz für Razer Synapse, eine Windows-Zeiterfassung und eine Dartwertung."
+      "Screenshots, technische Details und Quellcode zu Macro Deck für Echo Show, ClockR für Windows und KeyWeft für Razer-Tastaturen."
     ],
     "hu": [
       "Szoftverprojektek",
-      "Képernyőképek, technikai leírások és forráskód 11 projekthez, köztük egy Razer Synapse-helyettesítőhöz, egy windowsos időmérőhöz és egy dartspontozóhoz."
+      "Az Echo Show-hoz készült Macro Deck, a Windowsra írt ClockR és a Razer billentyűzetekhez fejlesztett KeyWeft képernyőképei, műszaki leírásai és forráskódja."
     ]
   },
   "publications": {
