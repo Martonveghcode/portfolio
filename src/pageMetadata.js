@@ -87,6 +87,28 @@ const pageMetadata = {
       "Általános információk rólam, a motivációimról, valamint kedvenc festményeimről és könyveimről."
     ]
   },
+  "macro-deck": {
+    "en": [
+      "Macro Deck",
+      "A Go app that turns my Echo Show 11 into a Windows control panel with native shortcuts, AI prompts, Google Calendar and Home Assistant."
+    ],
+    "es": [
+      "Macro Deck",
+      "Una aplicación en Go que convierte mi Echo Show 11 en un panel de control para Windows con atajos nativos, IA, Google Calendar y Home Assistant."
+    ],
+    "fr": [
+      "Macro Deck",
+      "Une application en Go qui transforme mon Echo Show 11 en panneau de contrôle pour Windows avec raccourcis natifs, IA, Google Agenda et Home Assistant."
+    ],
+    "de": [
+      "Macro Deck",
+      "Eine Go-App, die meinen Echo Show 11 in ein Bedienfeld für Windows mit nativen Tastenkürzeln, KI-Prompts, Google Kalender und Home Assistant verwandelt."
+    ],
+    "hu": [
+      "Macro Deck",
+      "Go nyelvű alkalmazás, amellyel az Echo Show 11-ről vezérelhetem a PC-met, utasításokat küldhetek az MI-nek, és elérhetem a Google Naptárt és a Home Assistantot."
+    ]
+  },
   "keyweft": {
     "en": [
       "KeyWeft",

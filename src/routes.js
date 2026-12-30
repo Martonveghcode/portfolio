@@ -20,6 +20,7 @@ const aliases = {
 };
 
 const caseStudies = {
+  "macro-deck": { compact: true },
   keyweft: { compact: true, download: "latest/download/KeyWeft.exe" },
   clockr: {
     compact: true,

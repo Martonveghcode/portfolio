@@ -5,41 +5,42 @@ import { KEYBOARD_DEMO_POSTER } from "./projectMedia.js";
 
 export const PROJECTS_CONTENT = [
   {
-    id: "keyweft",
-    tech: ["Rust"],
-    links: { github: "https://github.com/Martonveghcode/KeyWeft" },
+    id: "macro-deck",
+    tech: ["Go", "Windows"],
+    links: { github: "https://github.com/Martonveghcode/Macro-Deck" },
     image: {
-      src: "/projects/keyweft.png",
-      alt: "KeyWeft keyboard layout with controls for key assignments and lighting",
+      src: "/projects/macro-deck.webp",
+      alt: "Macro Deck dashboard with app shortcuts, tabs, volume controls and Spotify artwork",
       altTranslations: {
-        es: "Distribución del teclado en KeyWeft con controles de asignación de teclas e iluminación",
-        fr: "Disposition du clavier dans KeyWeft avec des commandes pour les raccourcis et l’éclairage",
-        de: "Tastaturlayout in KeyWeft mit Einstellungen für Tastenbelegung und Beleuchtung",
-        hu: "A KeyWeft billentyűzetkiosztása a billentyűk hozzárendelésére és a világítás beállítására szolgáló vezérlőkkel",
+        es: "Panel de Macro Deck con accesos directos a aplicaciones, pestañas, controles de volumen y una portada de Spotify",
+        fr: "Tableau de bord de Macro Deck avec raccourcis d’applications, onglets, réglages du volume et pochette d’album Spotify",
+        de: "Macro Deck mit App-Verknüpfungen, Tabs, Lautstärkereglern und Spotify-Albumcover",
+        hu: "A Macro Deck vezérlőpultja alkalmazásikonokkal, fülekkel, hangerőszabályzóval és Spotify-albumborítóval",
       },
-      width: 1475,
-      height: 830,
+      width: 1364,
+      height: 835,
+      fit: "contain",
     },
     translations: {
       en: {
-        title: "KeyWeft",
-        summary: "A reverse-engineered port of Razer Synapse with only the features I need, written entirely in Rust. Runs 15% faster, uses about a tenth of the RAM, and removes trackers and\u00a0spam.",
+        title: "Macro Deck",
+        summary: "A custom macro deck I built in Go for my Echo Show 11. It supports custom native shortcuts, AI, calendar and Home Assistant integration. It uses almost no RAM on my PC.",
       },
       es: {
-        title: "KeyWeft",
-        summary: "Una adaptación de Razer Synapse mediante ingeniería inversa, escrita íntegramente en Rust y con solo las funciones que necesito. Funciona un 15 % más rápido, usa cerca de una décima parte de la RAM y elimina los rastreadores y el contenido no deseado.",
+        title: "Macro Deck",
+        summary: "Un panel de macros que programé en Go para mi Echo Show 11. Incluye atajos nativos personalizables e integración con IA, el calendario y Home Assistant. Apenas usa RAM en mi PC.",
       },
       fr: {
-        title: "KeyWeft",
-        summary: "Un portage de Razer Synapse réalisé par rétro-ingénierie, entièrement écrit en Rust et limité aux fonctions dont j’ai besoin. Il est 15 % plus rapide, utilise environ dix fois moins de RAM et supprime les traceurs et le spam.",
+        title: "Macro Deck",
+        summary: "J’ai créé ce panneau de macros en Go pour mon Echo Show 11. Il propose des raccourcis natifs personnalisables et intègre l’IA, mon agenda et Home Assistant. Il consomme très peu de RAM sur mon PC.",
       },
       de: {
-        title: "KeyWeft",
-        summary: "Eine per Reverse Engineering erstellte Portierung von Razer Synapse, komplett in Rust geschrieben und auf die Funktionen beschränkt, die ich brauche. Sie läuft 15 % schneller, benötigt etwa ein Zehntel des RAM und entfernt Tracker und Spam.",
+        title: "Macro Deck",
+        summary: "Ein Makropad, das ich in Go für meinen Echo Show 11 entwickelt habe. Es unterstützt eigene native Tastenkürzel und bindet KI, Kalender und Home Assistant ein. Auf meinem PC braucht es kaum Arbeitsspeicher.",
       },
       hu: {
-        title: "KeyWeft",
-        summary: "A Razer Synapse visszafejtésével készült, teljesen Rustban írt port, amely csak a számomra szükséges funkciókat tartalmazza. 15%-kal gyorsabb, körülbelül tizedannyi memóriát használ, és eltávolítja a követőket és a kéretlen tartalmakat.",
+        title: "Macro Deck",
+        summary: "Go nyelven írtam ezt a makrópanelt az Echo Show 11 készülékemhez. Egyéni natív gyorsbillentyűket, MI-funkciókat, naptárat és Home Assistant-integrációt kínál. A számítógépemen alig használ memóriát.",
       },
     },
   },
@@ -79,6 +80,45 @@ export const PROJECTS_CONTENT = [
       hu: {
         title: "ClockR",
         summary: "Asztali időkövető alkalmazás automatikus alkalmazás- és webhelykövetéssel, projektkezeléssel és jelentésekkel. Az automatikus átírással gyorsan rögzíthetem, mit csináltam a mért idő alatt.",
+      },
+    },
+  },
+  {
+    id: "keyweft",
+    tech: ["Rust"],
+    links: { github: "https://github.com/Martonveghcode/KeyWeft" },
+    image: {
+      src: "/projects/keyweft.png",
+      alt: "KeyWeft keyboard layout with controls for key assignments and lighting",
+      altTranslations: {
+        es: "Distribución del teclado en KeyWeft con controles de asignación de teclas e iluminación",
+        fr: "Disposition du clavier dans KeyWeft avec des commandes pour les raccourcis et l’éclairage",
+        de: "Tastaturlayout in KeyWeft mit Einstellungen für Tastenbelegung und Beleuchtung",
+        hu: "A KeyWeft billentyűzetkiosztása a billentyűk hozzárendelésére és a világítás beállítására szolgáló vezérlőkkel",
+      },
+      width: 1475,
+      height: 830,
+    },
+    translations: {
+      en: {
+        title: "KeyWeft",
+        summary: "A reverse-engineered port of Razer Synapse with only the features I need, written entirely in Rust. Runs 15% faster, uses about a tenth of the RAM, and removes trackers and\u00a0spam.",
+      },
+      es: {
+        title: "KeyWeft",
+        summary: "Una adaptación de Razer Synapse mediante ingeniería inversa, escrita íntegramente en Rust y con solo las funciones que necesito. Funciona un 15 % más rápido, usa cerca de una décima parte de la RAM y elimina los rastreadores y el contenido no deseado.",
+      },
+      fr: {
+        title: "KeyWeft",
+        summary: "Un portage de Razer Synapse réalisé par rétro-ingénierie, entièrement écrit en Rust et limité aux fonctions dont j’ai besoin. Il est 15 % plus rapide, utilise environ dix fois moins de RAM et supprime les traceurs et le spam.",
+      },
+      de: {
+        title: "KeyWeft",
+        summary: "Eine per Reverse Engineering erstellte Portierung von Razer Synapse, komplett in Rust geschrieben und auf die Funktionen beschränkt, die ich brauche. Sie läuft 15 % schneller, benötigt etwa ein Zehntel des RAM und entfernt Tracker und Spam.",
+      },
+      hu: {
+        title: "KeyWeft",
+        summary: "A Razer Synapse visszafejtésével készült, teljesen Rustban írt port, amely csak a számomra szükséges funkciókat tartalmazza. 15%-kal gyorsabb, körülbelül tizedannyi memóriát használ, és eltávolítja a követőket és a kéretlen tartalmakat.",
       },
     },
   },

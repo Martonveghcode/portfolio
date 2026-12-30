@@ -1,5 +1,28 @@
 // Update each date only when the corresponding write-up changes.
 const projectOverviews = {
+  "macro-deck": {
+    updated: "2026-12-30",
+    en: {
+      summary: "I built Macro Deck in Go so I could use my Echo Show 11 as a touchscreen for my Windows PC. The app runs in the system tray and uses almost no RAM on my PC. I pair the display through its browser and arrange the buttons on my computer.",
+      details: "I can tap a button to launch an app or run a custom native shortcut, or dictate an AI prompt through Alexa. My Google Calendar sits alongside the shortcuts, and the Home tab lets me adjust the lights and curtains through Home Assistant."
+    },
+    es: {
+      summary: "Programé Macro Deck en Go para usar mi Echo Show 11 como pantalla táctil de mi PC con Windows. La aplicación se ejecuta en la bandeja del sistema y apenas consume RAM en mi equipo. Vinculo la pantalla desde su navegador y organizo los botones en el PC.",
+      details: "Con un toque puedo abrir una aplicación o ejecutar un atajo nativo personalizado. También puedo dictar instrucciones para la IA con Alexa. Google Calendar aparece junto a los atajos y desde la pestaña de inicio controlo las luces y las cortinas con Home Assistant."
+    },
+    fr: {
+      summary: "J’ai développé Macro Deck en Go pour utiliser mon Echo Show 11 comme écran tactile pour mon PC Windows. L’application tourne dans la zone de notification et consomme très peu de RAM sur mon PC. Je connecte l’écran depuis son navigateur et je dispose les boutons sur l’ordinateur.",
+      details: "Il me suffit de toucher un bouton pour ouvrir une application ou exécuter un raccourci natif personnalisé. Je peux aussi dicter une consigne pour l’IA via Alexa. Google Agenda s’affiche à côté des raccourcis et l’onglet Maison me permet de régler les lumières et les rideaux via Home Assistant."
+    },
+    de: {
+      summary: "Ich habe Macro Deck in Go entwickelt, um meinen Echo Show 11 als Touchscreen für meinen Windows-PC zu nutzen. Die App läuft im Infobereich und braucht auf meinem PC kaum Arbeitsspeicher. Ich verbinde das Display über seinen Browser und ordne die Schaltflächen am PC an.",
+      details: "Per Fingertipp starte ich eine App oder führe ein eigenes natives Tastenkürzel aus. Über Alexa kann ich KI-Prompts diktieren. Neben den Tasten sehe ich meinen Google Kalender und im Home-Tab steuere ich Licht und Vorhänge über Home Assistant."
+    },
+    hu: {
+      summary: "A Macro Decket Go nyelven írtam, hogy az Echo Show 11 érintőképernyőjéről vezérelhessem a Windowsos PC-met. Az alkalmazás a tálcán fut, és a gépemen alig használ memóriát. A kijelzőt a saját böngészőjén keresztül párosítom, a gombokat pedig a számítógépen rendezem el.",
+      details: "Egy érintéssel elindíthatok egy alkalmazást vagy használhatok egy egyéni natív gyorsbillentyűt. Alexán keresztül utasításokat is diktálhatok az MI-nek. A gombok mellett látom a Google Naptáramat, a Home fülön pedig a Home Assistant segítségével vezérlem a lámpákat és a függönyöket."
+    }
+  },
   keyweft: {
     updated: "2026-12-23",
     en: {
