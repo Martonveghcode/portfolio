@@ -528,8 +528,30 @@ select:focus-visible {
   font-size: 0.9375rem;
 }
 
-.projects-heading { margin-bottom: 16px; }
+.projects-heading { align-items: center; margin-bottom: 16px; }
+.projects-heading__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 .projects-heading .page-heading { margin: 0; }
+.publications-button {
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--overlay-bg);
+  color: var(--text-strong);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+@media (max-width: 380px) {
+  .projects-heading__title { gap: 8px; }
+  .projects-heading .page-heading { font-size: min(1.25rem, 5.2vw); }
+  .publications-button { padding-inline: 8px; font-size: 0.75rem; }
+}
+
 .portfolio-links { margin-top: 24px; }
 .watch-page .portfolio-links { margin-top: 0; }
 .projects-heading a,

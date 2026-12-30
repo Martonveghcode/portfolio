@@ -751,7 +751,12 @@ function ProjectsPage({ copy, projects, language }) {
   return (
     <main className="site-main" aria-label={copy.projectsTitle}>
       <div className="projects-heading">
-        <h1 className="page-heading">{copy.projectsTitle}</h1>
+        <div className="projects-heading__title">
+          <h1 className="page-heading">{copy.projectsTitle}</h1>
+          <button className="publications-button" type="button" disabled>
+            {copy.publications}
+          </button>
+        </div>
         <PortfolioLink language={language} />
       </div>
       <div className="project-grid project-grid--full">

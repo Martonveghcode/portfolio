@@ -69,6 +69,7 @@ export const translations = {
     aboutBlurb:
       "I am a Pentalingual student based in Mallorca, Spain, focused on geopolitics, finance, and mathematics. I build useful tools in Rust, C++ and other languages for my daily workflows, and compete as a national-level athlete. I'm publishing two independent research papers, one in mathematics and one in finance. In my free time, I mostly learn about art, build projects, watch the news, and play sports.",
     projectsTitle: "Personal projects",
+    publications: "Publications",
     portfolioLink: "Marton Vegh’s portfolio",
     allProjects: "All projects",
     experienceTitle: "Experience",
@@ -113,6 +114,7 @@ export const translations = {
     aboutBlurb:
       "Soy estudiante, hablo cinco idiomas y vivo en Mallorca, España. Me interesan la geopolítica, las finanzas y las matemáticas. Creo herramientas en Rust, C++ y otros lenguajes para mis tareas diarias y compito como deportista a nivel nacional. Estoy publicando dos trabajos de investigación independientes, uno de matemáticas y otro de finanzas. En mi tiempo libre, suelo aprender sobre arte, desarrollar proyectos, ver las noticias y hacer deporte.",
     projectsTitle: "Proyectos personales",
+    publications: "Publicaciones",
     portfolioLink: "Portafolio de Marton Vegh",
     allProjects: "Todos los proyectos",
     experienceTitle: "Experiencia",
@@ -157,6 +159,7 @@ export const translations = {
     aboutBlurb:
       "Je suis étudiant, je parle cinq langues et je vis à Majorque, en Espagne. Je m’intéresse à la géopolitique, à la finance et aux mathématiques. Je développe des outils en Rust, en C++ et dans d’autres langages pour mes tâches quotidiennes et je participe à des compétitions sportives de niveau national. Je publie deux articles de recherche indépendants, l’un en mathématiques et l’autre en finance. Pendant mon temps libre, j’apprends surtout sur l’art, je développe des projets, je suis l’actualité et je fais du sport.",
     projectsTitle: "Projets personnels",
+    publications: "Publications",
     portfolioLink: "Portfolio de Marton Vegh",
     allProjects: "Tous les projets",
     experienceTitle: "Expérience",
@@ -201,6 +204,7 @@ export const translations = {
     aboutBlurb:
       "Ich bin Schüler, spreche fünf Sprachen und lebe auf Mallorca in Spanien. Meine Schwerpunkte sind Geopolitik, Finanzen und Mathematik. Für meine täglichen Abläufe entwickle ich Werkzeuge in Rust, C++ und anderen Sprachen und nehme als Sportler an nationalen Wettkämpfen teil. Ich veröffentliche zwei unabhängige Forschungsarbeiten, eine in Mathematik und eine im Finanzwesen. In meiner Freizeit beschäftige ich mich vor allem mit Kunst, arbeite an Projekten, verfolge die Nachrichten und treibe Sport.",
     projectsTitle: "Persönliche Projekte",
+    publications: "Publikationen",
     portfolioLink: "Portfolio von Marton Vegh",
     allProjects: "Alle Projekte",
     experienceTitle: "Erfahrung",
@@ -245,6 +249,7 @@ export const translations = {
     aboutBlurb:
       "Öt nyelven beszélő diák vagyok, és a spanyolországi Mallorcán élek. Elsősorban a geopolitika, a pénzügyek és a matematika érdekel. Rustban, C++-ban és más nyelveken készítek eszközöket a napi munkámhoz, és országos szinten versenyzem sportolóként. Két független kutatási tanulmányt publikálok, az egyiket matematikai, a másikat pénzügyi témában. Szabadidőmben főleg művészettel foglalkozom, projekteken dolgozom, híreket követek és sportolok.",
     projectsTitle: "Személyes projektek",
+    publications: "Publikációk",
     portfolioLink: "Marton Vegh portfóliója",
     allProjects: "Összes projekt",
     experienceTitle: "Tapasztalat",
