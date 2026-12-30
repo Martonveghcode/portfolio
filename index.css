@@ -1094,6 +1094,22 @@ select:focus-visible {
 }
 
 .case-study-description p + .case-study-project-links { margin-top: 16px; }
+
+[data-layout="case-study-macro-deck"] .case-study-project-links {
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
+[data-layout="case-study-macro-deck"] .case-study-project-links .button {
+  width: auto;
+  padding: 8px 12px;
+  font-size: 0.875rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+[data-layout="case-study-macro-deck"] .case-study-repository-link { flex-shrink: 0; }
+
 .case-study-gallery__caption { padding: 10px 14px; }
 
 .case-study-page--compact {
