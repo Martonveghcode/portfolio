@@ -43,6 +43,13 @@ const pageMetadata = {
       "Képernyőképek, technikai leírások és forráskód 11 projekthez, köztük egy Razer Synapse-helyettesítőhöz, egy windowsos időmérőhöz és egy dartspontozóhoz."
     ]
   },
+  "publications": {
+    "en": ["Publications — Marton Vegh", "Read Marton Vegh’s essays on inequality, consciousness and Peter Singer’s argument for giving."],
+    "es": ["Publicaciones — Marton Vegh", "Lee los ensayos de Marton Vegh sobre la desigualdad, la conciencia y el argumento de Peter Singer a favor de donar."],
+    "fr": ["Publications — Marton Vegh", "Les essais de Marton Vegh sur les inégalités, la conscience et les arguments de Peter Singer en faveur du don."],
+    "de": ["Publikationen — Marton Vegh", "Essays von Marton Vegh über Ungleichheit, Bewusstsein und Peter Singers Argument für die moralische Pflicht zu spenden."],
+    "hu": ["Publikációk — Marton Vegh", "Marton Vegh írásai az egyenlőtlenségről, a tudatról és Peter Singer adakozás melletti érveiről."]
+  },
   "experience": {
     "en": [
       "Work and Volunteering",

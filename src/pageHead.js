@@ -10,7 +10,7 @@ export const absoluteUrl = (path) => new URL(path, SITE_ORIGIN).href;
 function breadcrumbs(route) {
   const local = (path) => resolveRoute(getLocalizedPath(path, route.language));
   const trail = [local(PRIMARY_PAGE_PATHS.home)];
-  if (route.project || route.video) trail.push(local(PRIMARY_PAGE_PATHS.projects));
+  if (route.project || route.video || route.page === "publications") trail.push(local(PRIMARY_PAGE_PATHS.projects));
   if (route.video) trail.push(resolveRoute(getProjectInfoPath("ti-nspire-cxii-custom-keyboard-remap", route.language)));
   trail.push(route);
   return {
@@ -40,7 +40,7 @@ function structuredData(route, { title, description, url }) {
     author: { "@id": person["@id"] },
   };
   const webpage = {
-    "@type": { whoami: "ProfilePage", projects: "CollectionPage" }[page] ?? "WebPage",
+    "@type": { whoami: "ProfilePage", projects: "CollectionPage", publications: "CollectionPage" }[page] ?? "WebPage",
     "@id": url + "#webpage",
     url, name: title, description,
     inLanguage: language,

@@ -7,6 +7,7 @@ import { localizedUi } from "./localizedUi.js";
 export const PRIMARY_PAGE_PATHS = {
   home: "/",
   projects: "/projects/",
+  publications: "/publications/",
   experience: "/experience/",
   whoami: "/who-am-i/",
 };
@@ -139,7 +140,7 @@ export function resolveRoute(pathname) {
   const copy = translations[language];
   const ui = localizedUi[language];
   const heading = route.project?.translations[language].title
-    ?? { home: PROFILE.name, projects: copy.projectsTitle, experience: copy.experienceTitle, whoami: copy.whoAmITitle, privacy: ui.privacy.heading, video: ui.demo.heading }[route.page];
+    ?? { home: PROFILE.name, projects: copy.projectsTitle, publications: copy.publications, experience: copy.experienceTitle, whoami: copy.whoAmITitle, privacy: ui.privacy.heading, video: ui.demo.heading }[route.page];
   return { ...route, language, heading, path: localizePath(route.basePath, language) };
 }
 

@@ -536,20 +536,26 @@ select:focus-visible {
 }
 .projects-heading .page-heading { margin: 0; }
 .publications-button {
-  padding: 5px 10px;
+  padding: 9px 16px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--overlay-bg);
   color: var(--text-strong);
-  font-size: 0.8125rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.25;
+  transition: background-color 180ms ease, border-color 180ms ease;
 }
 
-@media (max-width: 380px) {
+.publications-button:hover {
+  background: var(--card-bg);
+  border-color: var(--accent);
+}
+
+@media (max-width: 400px) {
   .projects-heading__title { gap: 8px; }
-  .projects-heading .page-heading { font-size: min(1.25rem, 5.2vw); }
-  .publications-button { padding-inline: 8px; font-size: 0.75rem; }
+  .projects-heading__title .page-heading { font-size: min(1.25rem, 5vw); }
+  .publications-button { padding-inline: 10px; font-size: 0.875rem; }
 }
 
 .portfolio-links { margin-top: 24px; }
@@ -677,6 +683,45 @@ select:focus-visible {
 .timeline-item__card { padding: 28px; }
 .hero-card h1 { margin: 10px 0 0; letter-spacing: -0.04em; }
 .hero-card h1 { font-size: clamp(3.2rem, 8vw, 4.5rem); line-height: 1.02; }
+
+.publications-page { max-width: 880px; }
+.publications-page .publication-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 clamp(16px, 3vw, 28px);
+  border-radius: 16px;
+}
+.publication-list li { padding: clamp(18px, 3vw, 26px) 0; }
+.publication-list li + li { border-top: 1px solid var(--border); }
+.publication-list header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.publication-list h2 {
+  margin: 0;
+  font-size: clamp(1.0625rem, 2vw, 1.25rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.publication-date {
+  flex-shrink: 0;
+  text-align: right;
+  font-size: 0.8125rem;
+  color: var(--text);
+  line-height: 1.45;
+}
+.publication-date time { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.publication-list p { max-width: 72ch; margin: 10px 0 12px; line-height: 1.55; }
+.publication-list .inline-link { font-size: 0.9375rem; }
+
+@media (max-width: 640px) {
+  .publication-date { font-size: 0.75rem; }
+  .publication-date time { display: block; }
+}
 
 .section-header { display: flex; justify-content: space-between; gap: 16px; align-items: end; margin-bottom: 18px; }
 .section-header h2,

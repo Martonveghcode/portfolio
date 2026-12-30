@@ -490,6 +490,45 @@ export const PROJECTS_CONTENT = [
   },
 ];
 
+export const PUBLICATIONS = [
+  {
+    title: "Why a World Without Inequality and Suffering Cannot Exist",
+    added: "2026-04-02",
+    url: "https://docs.google.com/document/d/1G5LHGuydF6bf-0t5e3wA29iCAavrqbhzfU-rm3onV2I/edit?usp=sharing",
+    description: {
+      en: "I argue that even if everyone’s living conditions improved, we would still compare ourselves with others. Those comparisons would leave room for inequality and suffering.",
+      es: "Sostengo que, aunque todos viviéramos mejor, seguiríamos comparándonos con los demás. Esas comparaciones dejarían espacio para la desigualdad y el sufrimiento.",
+      fr: "Même si nos conditions de vie s’amélioraient à tous, nous continuerions à nous comparer aux autres. Ces comparaisons laisseraient subsister des inégalités et de la souffrance.",
+      de: "Ich argumentiere, dass wir uns selbst unter besseren Lebensbedingungen weiterhin miteinander vergleichen würden. Dadurch bliebe Raum für Ungleichheit und Leid.",
+      hu: "Amellett érvelek, hogy jobb életkörülmények között is másokhoz mérnénk magunkat. Ezek az összehasonlítások továbbra is egyenlőtlenséghez és szenvedéshez vezetnének.",
+    },
+  },
+  {
+    title: "Observer-Receiver Model",
+    added: "2026-01-05",
+    url: "https://docs.google.com/document/d/1WhN38fEUqHaLmpaMrAETql27EopbL355gEz_t12w-0Y/edit?usp=sharing",
+    description: {
+      en: "Can a system observe itself in full? I propose a model in which consciousness is an external observer that relies on the brain for sensory experience.",
+      es: "¿Puede un sistema observarse por completo? Propongo un modelo en el que la conciencia es un observador externo que depende del cerebro para la experiencia sensorial.",
+      fr: "Un système peut-il s’observer entièrement ? Je propose un modèle où la conscience joue le rôle d’un observateur extérieur qui dépend du cerveau pour ses expériences sensorielles.",
+      de: "Kann ein System sich selbst vollständig beobachten? In meinem Modell ist das Bewusstsein ein externer Beobachter, der für seine Sinneseindrücke auf das Gehirn angewiesen ist.",
+      hu: "Képes egy rendszer teljes egészében megfigyelni önmagát? Modellemben a tudat külső megfigyelő, amely az érzékszervi tapasztalatokhoz az agyra támaszkodik.",
+    },
+  },
+  {
+    title: "A critique on Famine, Affluence and Morality",
+    added: "2026-04-02",
+    url: "https://docs.google.com/document/d/1NyIs5iayQ69dcyUi4G92bpA0n4TWqpYGQI6upaur6Nc/edit?usp=sharing",
+    description: {
+      en: "How much should we give to help others? I examine why Peter Singer’s argument for giving is morally compelling yet difficult to follow in everyday life.",
+      es: "¿Cuánto deberíamos donar para ayudar a los demás? Analizo por qué el argumento de Peter Singer resulta convincente en teoría, pero difícil de aplicar en la vida cotidiana.",
+      fr: "Combien devrions-nous donner pour aider les autres ? J’examine pourquoi l’argument de Peter Singer est convaincant sur le plan moral, mais difficile à suivre au quotidien.",
+      de: "Wie viel sollten wir spenden, um anderen zu helfen? Ich untersuche, warum Peter Singers Argument moralisch überzeugt, sich im Alltag aber nur schwer umsetzen lässt.",
+      hu: "Mennyit adjunk mások megsegítésére? Azt vizsgálom, miért meggyőző erkölcsi szempontból Peter Singer érvelése, és miért nehéz mégis követni a mindennapokban.",
+    },
+  },
+];
+
 export const EXPERIENCE_CONTENT = [
   {
     id: "casal-escorxador",

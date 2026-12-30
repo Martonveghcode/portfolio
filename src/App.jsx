@@ -2,7 +2,7 @@ import { Fragment, startTransition, useEffect, useLayoutEffect, useMemo, useRef,
 import { flushSync } from "react-dom";
 import ContributionHeatmap from "./ContributionHeatmap";
 import ContactPanel from "./ContactPanel";
-import { EXPERIENCE_CONTENT, PROJECTS_CONTENT } from "./content";
+import { EXPERIENCE_CONTENT, PROJECTS_CONTENT, PUBLICATIONS } from "./content";
 import CookieConsentBanner from "./CookieConsentBanner";
 import PortfolioSnapshot from "./PortfolioSnapshot";
 import { WHO_AM_I_CONTENT } from "./WHO_AM_I_CONTENT";
@@ -753,9 +753,9 @@ function ProjectsPage({ copy, projects, language }) {
       <div className="projects-heading">
         <div className="projects-heading__title">
           <h1 className="page-heading">{copy.projectsTitle}</h1>
-          <button className="publications-button" type="button" disabled>
+          <a className="publications-button" href={getLocalizedPath(PRIMARY_PAGE_PATHS.publications, language)}>
             {copy.publications}
-          </button>
+          </a>
         </div>
         <PortfolioLink language={language} />
       </div>
@@ -767,6 +767,38 @@ function ProjectsPage({ copy, projects, language }) {
           </Fragment>
         ))}
       </div>
+    </main>
+  );
+}
+
+function PublicationsPage({ copy, language }) {
+  const dateFormat = new Intl.DateTimeFormat(language === "en" ? "en-GB" : language, {
+    dateStyle: "medium", timeZone: "UTC",
+  });
+
+  return (
+    <main className="site-main publications-page" aria-label={copy.publications}>
+      <div className="projects-heading">
+        <h1 className="page-heading">{copy.publications}</h1>
+        <ProjectsLink language={language} />
+      </div>
+      <ul className="surface-card publication-list">
+        {PUBLICATIONS.map(({ title, added, description, url }) => (
+          <li key={url}>
+            <header>
+              <h2 lang="en">{title}</h2>
+              <span className="publication-date">
+                {copy.addedLabel} <time dateTime={added}>{dateFormat.format(new Date(added))}</time>
+              </span>
+            </header>
+            <p className="muted">{description[language]}</p>
+            <a className="inline-link" href={url} target="_blank" rel="noreferrer" aria-label={`${copy.openDocument} — ${title}`}>
+              {copy.openDocument} <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div className="portfolio-links"><PortfolioLink language={language} /></div>
     </main>
   );
 }
@@ -1206,6 +1238,7 @@ export default function App({ initialPathname }) {
   );
 
   if (page === "projects") pageView = <ProjectsPage copy={copy} projects={localizedProjects} language={language} />;
+  if (page === "publications") pageView = <PublicationsPage copy={copy} language={language} />;
   if (page === "experience") pageView = <ExperiencePage copy={copy} experience={localizedExperience} language={language} />;
   if (page === "whoami") pageView = <WhoAmIPage copy={copy} whoAmI={localizedWhoAmI} language={language} />;
   if (page === "video") pageView = <VideoWatchPage route={route} />;
@@ -1216,7 +1249,7 @@ export default function App({ initialPathname }) {
     <div className="page-shell">
       <AppBackground paused={backgroundAnimationsPaused} />
       <SiteNav
-        page={page === "case-study" || page === "video" ? "projects" : page}
+        page={page === "case-study" || page === "video" || page === "publications" ? "projects" : page}
         onNavigate={handlePrimaryPageNavigate}
         onOpenContactPanel={() => setContactPanelOpenSignal((current) => current + 1)}
         language={language}
