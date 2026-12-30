@@ -17,8 +17,8 @@ export const PROJECTS_CONTENT = [
         de: "Macro Deck mit App-Verknüpfungen, Tabs, Lautstärkereglern und Spotify-Albumcover",
         hu: "A Macro Deck vezérlőpultja alkalmazásikonokkal, fülekkel, hangerőszabályzóval és Spotify-albumborítóval",
       },
-      width: 1364,
-      height: 835,
+      width: 1717,
+      height: 972,
       fit: "contain",
     },
     translations: {
